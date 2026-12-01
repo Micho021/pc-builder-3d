@@ -1,5 +1,5 @@
 // Compara dos versiones de una opción: las piezas y las etiquetas cortas deben valer lo mismo (aunque cambien las comillas)
-// y el resto del archivo ser idéntico. Uso: node datos-comparar.mjs antes.html despues.html [--espacios]
+// y el resto del archivo ser idéntico. Uso: node herramientas/datos-comparar.mjs antes.html despues.html [--espacios]
 //   --espacios: ignora los espacios al principio y al final de cada línea (sangrías distintas)
 import fs from 'fs';
 const args = process.argv.slice(2), espacios = args.includes('--espacios');

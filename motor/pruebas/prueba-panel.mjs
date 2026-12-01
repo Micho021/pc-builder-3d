@@ -4,7 +4,7 @@
 // Uso: node pruebas/prueba-panel.mjs [carpeta de capturas]
 import fs from 'fs';
 import { execFileSync } from 'child_process';
-import { escribirXlsx } from '../xlsx-lib.mjs';
+import { escribirXlsx } from '../herramientas/xlsx-lib.mjs';
 const capt = process.argv[2] || '.piezas-tmp/panel'; fs.mkdirSync(capt, { recursive: true });
 const tmp = '.piezas-tmp/panel-prueba'; fs.mkdirSync(tmp, { recursive: true });
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe', cwd = process.cwd().split('\\').join('/');
@@ -41,7 +41,7 @@ const txt = crudo.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g,
 fs.writeFileSync(`${tmp}/archivo.json`, txt); const J = JSON.parse(txt);
 console.log('archivo descargado:', J.productos.length, 'productos ·', Object.keys(J.perfil).join(', '));
 // importar con el importador de siempre
-console.log(execFileSync('node', ['catalogo-importar.mjs', '--tienda', 'ZZ Prueba Panel', `${tmp}/archivo.json`]).toString().trim().split('\n').slice(-6).join('\n'));
+console.log(execFileSync('node', ['herramientas/catalogo-importar.mjs', '--tienda', 'ZZ Prueba Panel', `${tmp}/archivo.json`]).toString().trim().split('\n').slice(-6).join('\n'));
 const P = JSON.parse(fs.readFileSync('tiendas/zz-prueba-panel/perfil.json', 'utf8')), C = JSON.parse(fs.readFileSync('tiendas/zz-prueba-panel/catalogo.json', 'utf8'));
 const ok = (c, t) => console.log((c ? 'ok    ' : 'FALLA ') + t);
 ok(P['Nombre de la tienda'] === 'Prueba Computo <b>SAS</b>', 'el nombre llega tal cual (se limpia al generar la página)');

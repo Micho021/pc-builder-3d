@@ -1,6 +1,6 @@
 // Baja la galería de fotos de la página de un producto (Cyberpuerta o WooCommerce) a refs/productos/<carpeta>/
 // y deja fuentes.json con la página, la fecha y el origen de cada foto.
-// Uso: node refs-galeria.mjs <carpeta> <url-del-producto> [máximo]
+// Uso: node herramientas/refs-galeria.mjs <carpeta> <url-del-producto> [máximo]
 import fs from 'fs';
 import path from 'path';
 const [,, carpeta, url, maxArg] = process.argv;

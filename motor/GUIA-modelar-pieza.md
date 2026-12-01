@@ -27,7 +27,7 @@ Archivo `componentes/<tipo>/<marca-modelo>.js` con este encabezado:
 ```
 
 - `//@@datos` es JSON en una sola línea: fuentes y fotos obligatorias (deben existir; si la tienda bloquea las fotos, `fotosNota` dice por qué no hay), medidas de la ficha y `detalle` (lo que lee el visor de detalle, ver §4).
-- La escena la inserta `generar.mjs` donde la escena de la opción dice `//@@usa <tipo>/<marca-modelo>`.
+- La escena la inserta `herramientas/generar.mjs` donde la escena de la opción dice `//@@usa <tipo>/<marca-modelo>`.
 - Tipos (una carpeta cada uno): `gabinete`, `board`, `cpu`, `disipador`, `ram`, `ssd`, `gpu`, `fuente`, `wifi`, `monitor`, `teclado`, `mouse`, `audifonos`, `pad`. Además: `base/` (lo común de todas las escenas), `cables/` (recorridos de una escena, no se compran) y `otros/`.
 
 ### Cómo se arma una escena (opciones 1–7)
@@ -101,8 +101,8 @@ La lee `buildGPU(sp)` desde `detalle` (y desde `DSPEC.gpu` de la build): `L`, `H
 ## 5. Comprobar
 
 1. **Que funcione en cualquier escena:** `node pruebas/prueba-piezas.mjs <tipo> [opciones]` (o `todos`) pone cada pieza de ese tipo en las escenas de las opciones indicadas (1, 6 y 7 si no se dice) en lugar de la que tenían, y revisa en Chrome que no haya errores (escena y visor), además de la ficha `//@@datos` y de lo que el tipo debe definir. Las combinaciones que no existen en la vida real se informan como «no compatible».
-   Si se reorganiza código sin querer cambiar lo que se ve: `node huella-escenas.mjs guardar antes.json` antes y `node huella-escenas.mjs comparar antes.json` después (mallas, triángulos, colores y posiciones de cada grupo).
-2. **Que se parezca a las fotos:** `node comparar-fotos.mjs salida.png N:gpu@refs/productos/…/2.png` (escena, desde abajo) y `node comparar-detalle.mjs salida.png N:gpu@…` (visor), con la foto que se indique al lado. Para una pieza que todavía no está en ninguna build: armar una versión de prueba de una opción con la pieza (escena y `detalle`), comparar y devolver todo como estaba. Corregir y repetir hasta que colores, ventiladores, franjas y logos coincidan.
+   Si se reorganiza código sin querer cambiar lo que se ve: `node herramientas/huella-escenas.mjs guardar antes.json` antes y `node herramientas/huella-escenas.mjs comparar antes.json` después (mallas, triángulos, colores y posiciones de cada grupo).
+2. **Que se parezca a las fotos:** `node herramientas/comparar-fotos.mjs salida.png N:gpu@refs/productos/…/2.png` (escena, desde abajo) y `node herramientas/comparar-detalle.mjs salida.png N:gpu@…` (visor), con la foto que se indique al lado. Para una pieza que todavía no está en ninguna build: armar una versión de prueba de una opción con la pieza (escena y `detalle`), comparar y devolver todo como estaba. Corregir y repetir hasta que colores, ventiladores, franjas y logos coincidan.
 3. **Que quepa:** el largo contra el máximo del gabinete (compatibilidad del JSON) y el conector contra la fuente.
 
 ## Lo que enseñó la primera prueba (RTX 5070 Ventus 3X, 28/11/2026)

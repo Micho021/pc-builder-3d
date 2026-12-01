@@ -1,5 +1,5 @@
 // Hoja de comparación: cada pieza sola en la escena 3D al lado de su foto de refs/productos/.
-// Uso: node comparar-fotos.mjs salida.png 1:gpu 2:gpu 7:case ...   (opción:id de la pieza)
+// Uso: node herramientas/comparar-fotos.mjs salida.png 1:gpu 2:gpu 7:case ...   (opción:id de la pieza)
 import fs from 'fs';
 import { execFileSync } from 'child_process';
 const [out, ...items] = process.argv.slice(2);

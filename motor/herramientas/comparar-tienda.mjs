@@ -1,6 +1,6 @@
 // Compara las piezas de las opciones con el catálogo importado de una tienda (tiendas/<tienda>/catalogo.json):
 // busca el mismo producto (marca + números de modelo) y muestra precio y existencias de las dos tiendas. No cambia nada.
-// Uso: node comparar-tienda.mjs <carpeta de tiendas/> [opciones=1,2,3,4,5,6,7,10]
+// Uso: node herramientas/comparar-tienda.mjs <carpeta de tiendas/> [opciones=1,2,3,4,5,6,7,10]
 import fs from 'fs';
 const [, , tienda, opsTxt = '1,2,3,4,5,6,7,10'] = process.argv;
 const C = JSON.parse(fs.readFileSync(`tiendas/${tienda}/catalogo.json`, 'utf8'));

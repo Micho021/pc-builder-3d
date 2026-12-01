@@ -7,7 +7,7 @@ description: Arma un PC (o varias opciones) con piezas reales de tiendas del pa�
 
 Convierte un pedido («quiero un PC para jugar con 4 millones») en una o varias opciones de PC con piezas que **sí se pueden comprar hoy**, cada dato con su fuente, y una página donde el equipo se ve en 3D, se arma pieza por pieza y se revisa antes de comprar.
 
-**Motor:** el proyecto (la carpeta de este repositorio). Ahí están la biblioteca de piezas 3D (`componentes/`), la plantilla de la página y los scripts. Antes de trabajar en él, leer su `CLAUDE.md`: tiene las trampas conocidas y dónde se cambia cada cosa. Sus opciones de PC no son referencia (ver la regla «Cada pedido se arma desde cero»).
+**Motor:** el proyecto la carpeta `motor/` de este repositorio. Ahí están la biblioteca de piezas 3D (`componentes/`), la plantilla de la página y los scripts. Antes de trabajar en él, leer su `CLAUDE.md`: tiene las trampas conocidas y dónde se cambia cada cosa. Sus opciones de PC no son referencia (ver la regla «Cada pedido se arma desde cero»).
 
 ## Reglas que no se negocian
 Estas reglas vienen de la persona. Romperlas es peor que entregar menos.
@@ -29,7 +29,7 @@ Seguir [references/cuestionario.md](references/cuestionario.md): hasta 4 rondas 
 Si quien pide es una tienda, ir a [references/modo-tienda.md](references/modo-tienda.md) antes de preguntar. La primera vez se carga su catálogo en el formato que tenga (plantilla de Excel, su propio Excel o CSV, su tienda en línea o una lista de enlaces) y queda guardado para las cotizaciones siguientes.
 
 ### 2. Elegir piezas y verificar precios
-- Buscar en **todas** las tiendas del país que se puedan encontrar, no solo en las conocidas. Las ya revisadas (Colombia), con lo que bloquea cada una, están en [references/tiendas.md](references/tiendas.md). Para otro país, o si la lista tiene más de un mes, seguir [references/buscar-tiendas.md](references/buscar-tiendas.md): descubrir tiendas con varias búsquedas, probar cuáles dejan leer su catálogo, compararlas con `comparar-tiendas.mjs` y revisar su confianza con señales comprobables (dirección, políticas, quejas). Junto a cada pieza va la marca de confianza de su tienda («comprobada», «reputación no verificada» o «con alertas»). Leer la página de cada producto: precio (schema.org `offers.price`), existencias y forma de pago si cambia el precio.
+- Buscar en **todas** las tiendas del país que se puedan encontrar, no solo en las conocidas. Las ya revisadas (Colombia), con lo que bloquea cada una, están en [references/tiendas.md](references/tiendas.md). Para otro país, o si la lista tiene más de un mes, seguir [references/buscar-tiendas.md](references/buscar-tiendas.md): descubrir tiendas con varias búsquedas, probar cuáles dejan leer su catálogo, compararlas con `herramientas/comparar-tiendas.mjs` y revisar su confianza con señales comprobables (dirección, políticas, quejas). Junto a cada pieza va la marca de confianza de su tienda («comprobada», «reputación no verificada» o «con alertas»). Leer la página de cada producto: precio (schema.org `offers.price`), existencias y forma de pago si cambia el precio.
 - Preferir piezas con existencias. Si una pieza está agotada, se cambia; no se deja con un precio viejo.
 - Si la tienda bloquea la lectura (Amazon, Alkosto, Homecenter, a veces Falabella), pedirle a la persona una captura de la página y no seguir con datos supuestos.
 - Comparar varias opciones solo con PassMark, sacado de la página de PassMark de cada pieza.
@@ -56,10 +56,10 @@ Antes de armar el 3D, revisar cada pieza con [references/control-de-calidad.md](
 Seguir [references/escena-3d.md](references/escena-3d.md):
 - Si la pieza ya está en `componentes/<tipo>/`, se usa directamente con `//@@usa <tipo>/<nombre>`.
 - **Si no está y la persona eligió modelos rápidos:** se usa la pieza de la biblioteca más parecida del mismo tipo (mismo tamaño o formato, misma cantidad de ventiladores, color parecido; para una gráfica, largo y ventiladores; para un gabinete, formato de board y color). Las medidas de la página son las de la ficha real, no las del modelo. En el JSON se agrega a la pieza `"modelo3d":"aproximado: se usa el de <pieza de la biblioteca>"` y al final de su `d` « · modelo 3D aproximado», y en las notas de «medida real y aproximado» se nombran las piezas aproximadas. No se modela nada nuevo.
-- **Si no está y la persona eligió modelos exactos, se modela desde cero.** Se buscan las fotos y la ficha de esa pieza exacta (no se reemplaza por una parecida) y se sigue `GUIA-modelar-pieza.md` del proyecto. Se compara con las fotos (`comparar-fotos.mjs`, `comparar-detalle.mjs`) y se prueba (`pruebas/prueba-piezas.mjs <tipo>`). La pieza queda en la biblioteca para la próxima vez.
+- **Si no está y la persona eligió modelos exactos, se modela desde cero.** Se buscan las fotos y la ficha de esa pieza exacta (no se reemplaza por una parecida) y se sigue `GUIA-modelar-pieza.md` del proyecto. Se compara con las fotos (`herramientas/comparar-fotos.mjs`, `herramientas/comparar-detalle.mjs`) y se prueba (`pruebas/prueba-piezas.mjs <tipo>`). La pieza queda en la biblioteca para la próxima vez.
 
 ### 5. Hacer la página
-Seguir [references/pagina.md](references/pagina.md): JSON de la build + escena, `generar.mjs`, pruebas en Chrome y una captura para revisar. La página trae todo lo que a la persona le gustó (ver ese archivo); no quitar funciones sin preguntar.
+Seguir [references/pagina.md](references/pagina.md): JSON de la build + escena, `herramientas/generar.mjs`, pruebas en Chrome y una captura para revisar. La página trae todo lo que a la persona le gustó (ver ese archivo); no quitar funciones sin preguntar.
 
 ### 6. Entregar
 - Primero confirmar si se publica como artefacto nuevo. Después publicar y dar el enlace.

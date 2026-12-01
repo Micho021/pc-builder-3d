@@ -2,7 +2,7 @@
 //   Opciones 1–7: plantilla/pc.html (lo común) + escenas/opcion-N.js (la escena 3D) + builds/opcion-N.json (los datos).
 //   Opciones 8 y 9: ambientes/opcion-N.html (su página, con su escena) + builds/opcion-N.json.
 //   En todas, «/*@@modulo nombre@@*/» se reemplaza por modulos/nombre.js (código idéntico en las 9 opciones).
-// Uso: node generar.mjs 6 [--salida archivo.html] [--tienda <carpeta de tiendas/> [--cotizacion número]] [--idioma <código>]
+// Uso: node herramientas/generar.mjs 6 [--salida archivo.html] [--tienda <carpeta de tiendas/> [--cotizacion número]] [--idioma <código>]
 import fs from 'fs';
 import { aplicar, leerBuild, tiendaDe } from './datos-lib.mjs';
 import { aplicar as traducir } from './idioma-lib.mjs';

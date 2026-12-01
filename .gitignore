@@ -4,7 +4,9 @@
 .chk.js
 *.png
 !docs/*.png
+# la página armada queda en index.html; la copia de trabajo de motor/ no se sube
+motor/pc-opcion-*.html
 # catálogos de cada tienda (privados): solo se publican la plantilla y la tienda de ejemplo
-tiendas/*/
-!tiendas/tienda-de-ejemplo/
+motor/tiendas/*/
+!motor/tiendas/tienda-de-ejemplo/
 node_modules/

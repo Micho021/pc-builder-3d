@@ -16,7 +16,7 @@ Preguntarle a la tienda cómo le queda más fácil enviarlo. Cualquiera sirve:
 
 Importar, en la carpeta del proyecto:
 ```
-node catalogo-importar.mjs --tienda "Nombre de la tienda" <archivo del panel .json | archivo.xlsx | archivo.csv | enlaces.txt | https://…> [más fuentes] [--max-paginas N]
+node herramientas/catalogo-importar.mjs --tienda "Nombre de la tienda" <archivo del panel .json | archivo.xlsx | archivo.csv | enlaces.txt | https://…> [más fuentes] [--max-paginas N]
 ```
 Deja `tiendas/<tienda>/catalogo.json` (y `perfil.json` si vino la hoja «Tienda»). Estos archivos son privados de la tienda: están fuera de git y no se publican ni se comparten con nadie más.
 
@@ -46,7 +46,7 @@ Cuando la tienda cambie precios o existencias, basta con volver a importar su ar
 
 ## 5. Generar la página con su marca
 ```
-node generar.mjs N --tienda <carpeta de tiendas/> [--cotizacion número] [--salida archivo.html]
+node herramientas/generar.mjs N --tienda <carpeta de tiendas/> [--cotizacion número] [--salida archivo.html]
 ```
 Toma los datos de `tiendas/<tienda>/perfil.json`. El logo, si es un archivo de esa carpeta, queda incrustado en la página. La página trae:
 - una barra con el logo, el nombre y la ciudad de la tienda, en su color (el texto encima se elige solo, negro o blanco, para que se lea);
@@ -67,7 +67,7 @@ Solo con lo que entregue la propia tienda (logo, colores, contacto). Nunca se ar
 Hecho y probado (28/11/2026): plantilla, importador (Excel, CSV, tienda en línea WooCommerce/Shopify, enlaces), informe de lo que falta, página con la marca, contacto y cotización en PDF.
 
 ## Seguridad (30/11/2026)
-El catálogo y el perfil los pone la tienda, así que se tratan como datos de afuera: `datos-lib.mjs` les quita < y > a los textos, rechaza enlaces que no sean http(s), colores que no sean como #0f766e y correos raros, y solo acepta un logo que sea un enlace https, una imagen incrustada o un archivo de imagen (PNG, JPG, WEBP, SVG) **dentro de la carpeta de la tienda**. Si algo se rechaza, la página no se genera y el error dice qué arreglar: pedírselo a la tienda, no saltarse la revisión. Prueba: `node pruebas/prueba-seguridad.mjs`.
+El catálogo y el perfil los pone la tienda, así que se tratan como datos de afuera: `herramientas/datos-lib.mjs` les quita < y > a los textos, rechaza enlaces que no sean http(s), colores que no sean como #0f766e y correos raros, y solo acepta un logo que sea un enlace https, una imagen incrustada o un archivo de imagen (PNG, JPG, WEBP, SVG) **dentro de la carpeta de la tienda**. Si algo se rechaza, la página no se genera y el error dice qué arreglar: pedírselo a la tienda, no saltarse la revisión. Prueba: `node pruebas/prueba-seguridad.mjs`.
 
 ## Lo que ve el cliente (30/11/2026)
 La caja de la cotización muestra el número, un aviso de cuántos días le quedan («Válida 5 días más»; si ya venció, lo dice y el botón pide una versión actualizada), el total (se actualiza si el cliente apaga periféricos o cambia la forma de pago), las condiciones con ✓ y los botones (WhatsApp grande; correo y PDF debajo). En el celular hay una barra fija abajo con el total y «Pedir por WhatsApp». El PDF trae las condiciones en un recuadro y un pie con el contacto y «Página N de M».

@@ -26,7 +26,7 @@ function ficha(tipo, p) {
   if (!d.nombre) prob.push('sin nombre');
   if (!d.fuentes || !d.fuentes.length) prob.push('sin fuentes');
   if (!(d.fotos || []).length && !d.fotosNota) prob.push('sin fotos (ni nota de por qué)');
-  // las fotos de referencia no están en el repositorio (son de sus dueños); refs-galeria.mjs las descarga desde los enlaces de refs/productos/
+  // las fotos de referencia no están en el repositorio (son de sus dueños); herramientas/refs-galeria.mjs las descarga desde los enlaces de refs/productos/
   if (['gpu', 'gabinete', 'board', 'fuente', 'ssd', 'ram'].includes(tipo) && !d.medidasMm) prob.push('faltan medidas');
   if (VISOR[tipo] && !d.detalle && !PERIF.includes(tipo)) prob.push('sin detalle para el visor');
   const code = txt.replace(/^\/\/.*$/mg, '');
@@ -67,7 +67,7 @@ for (const tipo of tipos) {
       try {
         fs.writeFileSync(`escenas/opcion-${n}.js`, L.join('\n'));
         if (VISOR[tipo] && d.detalle) { const D = JSON.parse(json); if (D.detalle) { D.detalle[VISOR[tipo]] = d.detalle; fs.writeFileSync(jsonF, JSON.stringify(D, null, 1) + '\n'); } }
-        execFileSync('node', ['generar.mjs', String(n), '--salida', `${tmp}/p.html`], { stdio: 'pipe' });
+        execFileSync('node', ['herramientas/generar.mjs', String(n), '--salida', `${tmp}/p.html`], { stdio: 'pipe' });
       } catch (e) { res.push(`op${n}: no se arma (${String(e.stderr || e.message).split('\n').find(x => /Error/.test(x)) || 'error'})`); continue; }
       finally { fs.writeFileSync(`escenas/opcion-${n}.js`, esc); fs.writeFileSync(jsonF, json); }
       const vis = VISOR[tipo] ? `try{DET.open('${VISOR[tipo]}')}catch(e){__e.push('visor: '+e.message)}` : '';

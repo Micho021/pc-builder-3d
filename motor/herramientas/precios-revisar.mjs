@@ -1,7 +1,7 @@
 // Vuelve a leer la página de cada producto (la que está citada en builds/opcion-N.json) y compara precio y existencias con lo guardado.
 // NO cambia ningún dato: escribe un informe en refs/precios-revision-AAAA-MM-DD.json y lo resume en pantalla.
 // Precio: el de los datos estructurados de la página (schema.org «offers.price»); existencias: el texto «stock» de WooCommerce.
-// Uso: node precios-revisar.mjs [opciones=1,…,9]   (ej.: node precios-revisar.mjs 10,11; el informe se guarda con el sufijo de las opciones si no son las 9)
+// Uso: node herramientas/precios-revisar.mjs [opciones=1,…,9]   (ej.: node herramientas/precios-revisar.mjs 10,11; el informe se guarda con el sufijo de las opciones si no son las 9)
 import fs from 'fs';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36';
 const hoy = new Date().toISOString().slice(0, 10);

@@ -1,5 +1,5 @@
 // Hoja de comparación del visor de detalle: cada pieza en el visor al lado de su foto de refs/productos/.
-// Uso: node comparar-detalle.mjs salida.png 1:gpu 6:gpu ...
+// Uso: node herramientas/comparar-detalle.mjs salida.png 1:gpu 6:gpu ...
 import fs from 'fs';
 import { execFileSync } from 'child_process';
 const [out, ...items] = process.argv.slice(2);

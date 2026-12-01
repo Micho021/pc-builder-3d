@@ -1,6 +1,6 @@
 # Escena 3D con la biblioteca de piezas
 
-Todo esto pasa en el proyecto (la carpeta de este repositorio). El paso a paso completo para modelar una pieza nueva está en su `GUIA-modelar-pieza.md`. Aquí va lo necesario para armar una escena.
+Todo esto pasa en el proyecto la carpeta `motor/` de este repositorio. El paso a paso completo para modelar una pieza nueva está en su `GUIA-modelar-pieza.md`. Aquí va lo necesario para armar una escena.
 
 ## Biblioteca
 `componentes/<tipo>/<marca-modelo>.js`. Los tipos son: gabinete, board, cpu, disipador, ram, ssd, gpu, fuente, wifi, monitor, teclado, mouse, audifonos y pad.
@@ -46,10 +46,10 @@ cerrarGabinete();
 2. Usar la pieza más parecida solo como esqueleto del código. La forma, los colores y las medidas salen de las fotos y de la ficha.
 3. Cumplir el contrato del tipo (qué lee y qué define): ver `GUIA-modelar-pieza.md`.
 4. Escribir el `detalle` para el visor. Si ningún estilo del visor dibuja un rasgo de la pieza, se agrega uno en `buildGPU`/`buildMB`/… de `plantilla/pc.html`.
-5. Comparar con las fotos (`comparar-fotos.mjs` para la escena, `comparar-detalle.mjs` para el visor) y corregir hasta que coincidan.
+5. Comparar con las fotos (`herramientas/comparar-fotos.mjs` para la escena, `herramientas/comparar-detalle.mjs` para el visor) y corregir hasta que coincidan.
 6. Probar con `node pruebas/prueba-piezas.mjs <tipo>`: la pone en otras escenas y revisa errores, la ficha y la compatibilidad.
 
 ## Comprobar
 - `node pruebas/prueba-piezas.mjs <tipo> [opciones]`: que la pieza funcione en otras escenas.
-- `node huella-escenas.mjs guardar|comparar <archivo>`: para reorganizar código sin cambiar lo que se ve.
+- `node herramientas/huella-escenas.mjs guardar|comparar <archivo>`: para reorganizar código sin cambiar lo que se ve.
 - Una captura con `pruebas/t4.mjs` para mirar el resultado (una o pocas: cada imagen consume bastante).

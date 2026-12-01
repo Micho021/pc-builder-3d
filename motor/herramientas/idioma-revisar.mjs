@@ -1,5 +1,5 @@
 // Revisa una página traducida: la abre en Chrome, abre pestañas, menús, el visor y el ensamblado, y lista los textos que siguen en
-// español y que no son datos del JSON (esos los escribe Claude en el idioma elegido). Uso: node idioma-revisar.mjs <página.html> <N> [todos.txt]
+// español y que no son datos del JSON (esos los escribe Claude en el idioma elegido). Uso: node herramientas/idioma-revisar.mjs <página.html> <N> [todos.txt]
 // Con un tercer argumento guarda todos los textos vistos (sirve para comparar una página antes y después de un cambio).
 import fs from 'fs';
 import { execFileSync } from 'child_process';

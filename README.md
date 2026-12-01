@@ -8,9 +8,24 @@ Interactive pages that show a desktop PC build part by part, with **real prices 
 
 The full video (90 s) is in the [Releases](../../releases) section.
 
-## What's in it
+## How to open it
 
-An example build for the United States: **a 1080p gaming PC with monitor and peripherals, $1,358.16** before tax and shipping, all new, all from Newegg (prices checked on Dec 1, 2026). Open `index.html` (or `pc-opcion-1.html`).
+**Just open `index.html`.** That's the whole page, in one file. To get it: green **Code** button → **Download ZIP**, unzip, double-click `index.html`.
+
+## What's in this repository
+
+| | What it is | Do you need it? |
+|---|---|---|
+| `index.html` | **The page** | **Yes: open this** |
+| `README.md`, `README.es.md` | This text | — |
+| `docs/` | The GIF above | No |
+| `skill/` | A Claude skill that builds a new PC page end to end: questionnaire, store search, price checks, quality control, 3D scene and page | Only if you use Claude |
+| `motor/` | The engine that builds the page: data, 3D parts library, tools, tests ([how it works](motor/README.md)) | Only to build your own PC page |
+| `LICENSE` | MIT license | — |
+
+## The example PC
+
+A build for the United States: **a 1080p gaming PC with monitor and peripherals, $1,358.16** before tax and shipping, all new, all from Newegg (prices checked on Dec 1, 2026).
 
 | Part | Price |
 |---|---|
@@ -26,63 +41,28 @@ An example build for the United States: **a 1080p gaming PC with monitor and per
 | Logitech G203 LIGHTSYNC (white) | $24.99 |
 | Logitech H111 headset | $24.29 |
 
-Six of these are sold by Newegg Marketplace sellers; the page says which ones. The demo GIF was recorded with another build made with the same engine.
+Six of these are sold by Newegg Marketplace sellers; the page says which ones. Prices change every week: check the date next to each one before buying. The demo GIF was recorded with another build made with the same engine.
 
-### Features
+## What the page does
 
-- 3D scene with three.js (r128): orbit, exploded view, cinematic tour, assembly step by step, airflow, cabling guide.
+- 3D scene (three.js r128): orbit, exploded view, cinematic tour, step-by-step assembly, airflow, cabling guide.
 - Quality levels (low / medium / high) and four visual styles (neon, minimal, blueprint, glass).
 - Compatibility checks (socket, DDR4/DDR5, GPU length vs. case, PSU, cooler…), with sources.
 - Power draw and monthly electricity cost.
 - Performance from **PassMark only** (CPU Mark, Single Thread, G3D Mark).
-- Shopping list with links, "does it fit on your desk?", shareable photo.
-- Reviews line under every part (quality check), with links to the reviews.
-- Store mode: a computer store can show its own logo, colors and contact, and export a quote as PDF (`tiendas/`).
-- Interface translations (`idiomas/`): English and French.
+- Reviews under every part (quality check), with links to the reviews.
+- Shopping list with links, "does it fit on your desk?", shareable photo, first-boot guide.
+- Store mode: a computer store can add its logo, colors and contact, and export a quote as PDF.
+- The interface can be built in English, Spanish or French (this page is in English).
 - "Ask Claude about this option": only appears when the page runs as a Claude artifact; elsewhere it stays hidden.
 
 ## The data rule
 
 **No made-up data.** Every price, stock status, size, power figure and score comes from a cited page, with a link and the date it was checked. Anything that could not be verified says so ("not found", "approximate"). When two sources disagree, both are shown. 3D models are built from real product photos; the source of each shape and size is written in the code, and anything not confirmed by a photo is marked as approximate.
 
-Prices change every week: check the date next to each one before buying.
+## Build your own
 
-## How to build
-
-Requirements: [Node.js](https://nodejs.org/) (developed with v26) and bash (on Windows, Git Bash). No `npm install` needed: there are no dependencies. three.js r128 loads from a CDN.
-
-```bash
-./build.sh                        # rebuilds pc-opcion-1.html (English interface)
-node generar.mjs 1                # the same page with the Spanish interface
-node generar.mjs 1 --idioma fr    # French interface
-```
-
-Open `index.html` in a browser. Since everything is static HTML, it also works on GitHub Pages.
-
-### Where things live
-
-| Path | What it is |
-|---|---|
-| `builds/opcion-N.json` | Data for each build: parts, prices, sources, reviews, compatibility, connections, notes |
-| `plantilla/pc.html` | Everything shared by every build page (interface, quality, tour, compatibility, shopping list…) |
-| `escenas/opcion-N.js` | The 3D scene of each build (mostly a list of library parts) |
-| `componentes/<type>/` | The 3D parts library: case, board, cpu, cooler, ram, ssd, gpu, psu, monitor, keyboard, mouse, headset, pad. Each part has a data block with sizes, sources and photo links |
-| `modulos/` | Shared code inserted into the pages |
-| `datos/passmark.json` | PassMark scores (with source) |
-| `refs/productos/` | Links to the reference photos used for each 3D part (the photos themselves belong to their owners and are not included; `refs-galeria.mjs` downloads them) |
-| `idiomas/` | Interface translations (`idioma.mjs`) |
-| `tiendas/` | Store mode: catalog template, store panel, a fictional example store |
-| `pruebas/` | Tests run in headless Chrome |
-| `skill/pc-builder-3d/` | A Claude skill that builds a new PC end to end: questionnaire, store search, price checks, quality control, 3D scene and page |
-| `GUIA-modelar-pieza.md` | How to model a new part from photos |
-
-The code comments and docs are mostly in Spanish.
-
-### Other tools
-
-- `node precios-revisar.mjs` re-reads every cited product page and writes a report; `node precios-aplicar.mjs <report>` applies what could be read.
-- `node catalogo-importar.mjs --tienda "Name" <file.xlsx|csv>` imports a store catalog.
-- `node pruebas/prueba-piezas.mjs <type>` puts every library part of a type into the scene and checks it.
+Everything needed is in [`motor/`](motor/README.md): it explains each folder and the commands (Node.js + bash, no dependencies). The code comments are mostly in Spanish.
 
 ## Contributing
 

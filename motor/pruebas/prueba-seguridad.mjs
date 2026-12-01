@@ -1,7 +1,7 @@
 // Uso: node pruebas/prueba-seguridad.mjs — prueba los arreglos de seguridad con datos malos a propósito (no toca nada del proyecto).
 import fs from 'fs';
-import { aplicar, tiendaDe, leerBuild } from '../datos-lib.mjs';
-process.chdir(new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));   // carpeta del repositorio
+import { aplicar, tiendaDe, leerBuild } from '../herramientas/datos-lib.mjs';
+process.chdir(new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));   // carpeta motor/
 const plantilla = fs.readFileSync('pc-opcion-1.html', 'utf8');
 const prueba = (nombre, f) => { try { const r = f(); console.log((r === false ? 'FALLA ' : 'ok    ') + nombre); } catch (e) { console.log('ok    ' + nombre + ' → bloqueado: ' + e.message.slice(0, 90)); } };
 // 1. nombre de pieza con código

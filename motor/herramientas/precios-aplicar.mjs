@@ -3,7 +3,7 @@
 //   · existencias: el texto de la página de hoy; si la tienda dice «agotado», se dice así
 //   · cada pieza revisada lleva «consultado el D mes AAAA» (lo lee el indicador de antigüedad de cada precio)
 //   · el total de la opción aclara si todas o solo algunas piezas se revisaron ese día
-// Uso: node precios-aplicar.mjs refs/precios-revision-2026-11-27.json
+// Uso: node herramientas/precios-aplicar.mjs refs/precios-revision-2026-11-27.json
 import fs from 'fs';
 const R = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const [y, m, d] = R.consultado.split('-'), MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'][+m - 1];

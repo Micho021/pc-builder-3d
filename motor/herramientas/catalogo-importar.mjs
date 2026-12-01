@@ -3,7 +3,7 @@
 //   · el enlace de su tienda en línea (WooCommerce o Shopify: se lee su catálogo público) · un .txt con enlaces de productos, o enlaces sueltos
 // No inventa nada: lo que no viene queda vacío y aparece en el informe como «falta». El tipo de pieza, si no viene, se adivina por el
 // nombre y queda marcado «tipoAdivinado» para confirmarlo. También dice qué productos ya tienen modelo 3D en componentes/.
-// Uso: node catalogo-importar.mjs --tienda "Nombre de la tienda" <archivo.xlsx|archivo.csv|enlaces.txt|https://…> [más fuentes] [--max-paginas 5]
+// Uso: node herramientas/catalogo-importar.mjs --tienda "Nombre de la tienda" <archivo.xlsx|archivo.csv|enlaces.txt|https://…> [más fuentes] [--max-paginas 5]
 import fs from 'fs';
 import path from 'path';
 import { leerXlsx } from './xlsx-lib.mjs';

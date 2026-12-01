@@ -1,7 +1,7 @@
 // Huella de las escenas 3D: para cada opción, cada grupo de piezas (groups.* y periféricos) con cantidad de mallas,
 // triángulos, caja que ocupa (0,1 mm) y colores de sus materiales. Sirve para reorganizar código sin cambiar lo que se ve.
-// Uso: node huella-escenas.mjs guardar <archivo.json> [opciones=1,2,3,4,5,6,7]
-//      node huella-escenas.mjs comparar <archivo.json> [opciones]
+// Uso: node herramientas/huella-escenas.mjs guardar <archivo.json> [opciones=1,2,3,4,5,6,7]
+//      node herramientas/huella-escenas.mjs comparar <archivo.json> [opciones]
 import fs from 'fs';
 import { execFileSync } from 'child_process';
 const [, , modo = 'comparar', archivo = '.piezas-tmp/huella.json', opsTxt = '1,2,3,4,5,6,7'] = process.argv;

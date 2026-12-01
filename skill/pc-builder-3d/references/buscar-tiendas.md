@@ -13,13 +13,13 @@ Hacer las búsquedas en el idioma del país y anotar cada tienda que aparezca, s
 
 ## 2. Probar si se puede leer
 Para cada tienda, probar en este orden y anotar el resultado:
-1. **WooCommerce:** `https://<sitio>/wp-json/wc/store/v1/products?per_page=1` responde JSON → se puede importar todo con `node catalogo-importar.mjs --tienda "Nombre" https://<sitio>`.
+1. **WooCommerce:** `https://<sitio>/wp-json/wc/store/v1/products?per_page=1` responde JSON → se puede importar todo con `node herramientas/catalogo-importar.mjs --tienda "Nombre" https://<sitio>`.
 2. **Shopify:** `https://<sitio>/products.json?limit=1` responde JSON → igual, se importa.
 3. **VTEX** (grandes cadenas): `/api/catalog_system/pub/products/search` suele estar detrás de Cloudflare y bloquearse. No insistir.
 4. **Si ninguna tienda grande se deja leer** (pasó en México): no rendirse ni inventar. Leer producto por producto en las que abran; para las bloqueadas, usar el navegador de la persona si está conectado (Claude in Chrome) o pedirle capturas de las 2 o 3 piezas más caras. Decirle desde el principio que en su país la búsqueda será más lenta.
 5. Si no: leer la página de producto (schema.org `offers.price` y existencias). Si también se bloquea, la tienda queda como «no se lee»: pedirle a la persona una captura solo si esa tienda es importante.
 
-Después de importar las que se leen, correr `node comparar-tiendas.mjs` (mismo modelo más barato con existencias, por encargo y variantes). Revisar el nombre exacto de cada coincidencia antes de proponer un cambio.
+Después de importar las que se leen, correr `node herramientas/comparar-tiendas.mjs` (mismo modelo más barato con existencias, por encargo y variantes). Revisar el nombre exacto de cada coincidencia antes de proponer un cambio.
 
 ## 3. ¿Es confiable? (señales que se pueden comprobar)
 Las reseñas automáticas casi nunca están: Trustpilot, Google Maps y los perfiles de vendedor de los marketplaces suelen bloquear la lectura, y la búsqueda de reseñas devuelve otras empresas con nombres parecidos. Por eso se miran señales que sí se pueden leer en la propia página, y se dice qué se encontró:

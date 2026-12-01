@@ -1,6 +1,6 @@
 # La página
 
-Se arma con el proyecto (la carpeta de este repositorio) (three.js r128: no actualizarlo).
+Se arma con el proyecto la carpeta `motor/` de este repositorio (three.js r128: no actualizarlo).
 
 ## Archivos de una opción
 - `builds/opcion-N.json`: todos los datos. Usar como modelo `builds/opcion-6.json`. Campos: `titulo`, `eyebrow`, `h1`, `preciosConsultados`, `totalTexto`, `pago` (si la tienda cobra distinto según la forma de pago), `grupos`, `piezas` (id, name, store, price, pt, d, url, st), `etiquetas`, `consumo` (vatios por pieza, con fuente en las notas), `compatibilidad`, `conexiones`, `detalle` (lo que dibuja el visor; copiar el `detalle` de la ficha de cada pieza), `rendimiento` (qué procesador y gráfica buscar en `datos/passmark.json`), `primerEncendido` y `notas`.
@@ -9,7 +9,7 @@ Se arma con el proyecto (la carpeta de este repositorio) (three.js r128: no actu
 - Control de calidad (paso 3b): cada pieza puede llevar `"q": {"tipo":"ok|info|alerta","texto":"…","fuentes":[["nombre","url"]]}`; la plantilla lo dibuja debajo de la pieza. Ver [control-de-calidad.md](control-de-calidad.md).
 
 ## Generar y probar
-1. `node generar.mjs N` → `pc-opcion-N.html` (plantilla + escena + datos).
+1. `node herramientas/generar.mjs N` → `pc-opcion-N.html` (plantilla + escena + datos).
 2. El primer encendido sale de `primerEncendido` del JSON (placa, tecla de arranque `boot`, perfil de la RAM `prof`, tipo de gráfica `gpu`: nvidia/amd/arc/igpu, y frecuencia del monitor `hz`). No hay que tocar la plantilla.
 3. Probar en Chrome sin ventana: `pruebas/t4.mjs` saca una captura con una acción. Revisar que no haya errores, que la escena se vea bien, que el visor de detalle abra cada pieza y que funcionen el ensamblado y las conexiones.
 4. La página principal de 9 opciones (`pc-opciones.html`) se arma con `./build.sh`. Una opción nueva fuera de esas 9 se entrega como su propia página (`pc-opcion-N.html`). Antes de publicarla, comprobar que funcione sola.
@@ -39,19 +39,19 @@ La página sale en el idioma que se eligió en el cuestionario. Hay dos partes:
 1. **Los textos de la build** (título, descripciones, notas, compatibilidad, conexiones, primer encendido, nombre en PassMark): se escriben directamente en ese idioma en `builds/opcion-N.json`. Los nombres de productos y tiendas no se traducen.
 2. **La interfaz** (botones, pestañas, paneles, visor, ensamblado, chat, PDF): la traduce Claude en la sesión, una sola vez por idioma, y queda guardada.
    ```
-   node idioma.mjs extraer              # textos actuales de la interfaz → idiomas/cadenas-es.json (+ contexto-es.json)
-   node idioma.mjs pendientes <código>  # idiomas/<código>-pendientes.json con lo que falta (si ya existe idiomas/<código>.json, solo lo nuevo)
+   node herramientas/idioma.mjs extraer              # textos actuales de la interfaz → idiomas/cadenas-es.json (+ contexto-es.json)
+   node herramientas/idioma.mjs pendientes <código>  # idiomas/<código>-pendientes.json con lo que falta (si ya existe idiomas/<código>.json, solo lo nuevo)
    (Claude llena las traducciones de ese archivo)
-   node idioma.mjs unir <código>        # las revisa y las agrega a idiomas/<código>.json
-   node generar.mjs N --idioma <código> [--tienda …]
-   node idioma-revisar.mjs <página.html> N   # abre la página en Chrome y lista lo que siga en español y no sea dato del JSON
+   node herramientas/idioma.mjs unir <código>        # las revisa y las agrega a idiomas/<código>.json
+   node herramientas/generar.mjs N --idioma <código> [--tienda …]
+   node herramientas/idioma-revisar.mjs <página.html> N   # abre la página en Chrome y lista lo que siga en español y no sea dato del JSON
    ```
    Reglas al traducir:
    - Mirar en `contexto-es.json` dónde va cada texto. Muchos son pedazos de una frase que se arma con datos («Paso ${…} de ${…} · », « cm de ancho»): la traducción debe encajar al unirse.
    - Conservar tal cual las `${…}` y las `{n}`/`{fecha}`, y los espacios del principio y del final.
    - No traducir nombres de productos, marcas, tiendas ni programas, ni siglas (BIOS, USB, RGB, PassMark, CPU Mark).
    - Las fechas de la cotización salen solas en el formato del idioma.
-   - Al terminar, correr `idioma-revisar.mjs` y mirar una captura.
+   - Al terminar, correr `herramientas/idioma-revisar.mjs` y mirar una captura.
 - Idiomas listos: francés (`idiomas/fr.json`, 28/11/2026) e inglés (`idiomas/en.json`, 1/12/2026, opción 14). Español es el original.
 - Página en inglés: en `formato` poner `"locale":"en-US"` (las fechas salen «Dec 1, 2026», porque 1/12/2026 se leería como 12 de enero) e `"idiomaRespuesta":"inglés (English)"` para que «Pregúntale a Claude» responda en inglés. En `st` escribir la fecha como «checked Dec 1, 2026» (el aviso de antigüedad de precios la entiende).
 

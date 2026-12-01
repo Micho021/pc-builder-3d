@@ -1,8 +1,8 @@
 // Traducción de la interfaz de la página (la hace Claude en la sesión; aquí se guarda y se revisa).
-//   node idioma.mjs extraer                     → idiomas/cadenas-es.json: todos los textos de la interfaz (plantilla y módulos)
-//   node idioma.mjs pendientes <código>         → idiomas/<código>-pendientes.json: textos sin traducir, para llenar
-//   node idioma.mjs unir <código> [archivo]     → agrega las traducciones (por defecto <código>-pendientes.json) a idiomas/<código>.json
-// Después: node generar.mjs N --idioma <código>. Los textos de cada build (título, notas, descripciones) van en su JSON, ya traducidos.
+//   node herramientas/idioma.mjs extraer                     → idiomas/cadenas-es.json: todos los textos de la interfaz (plantilla y módulos)
+//   node herramientas/idioma.mjs pendientes <código>         → idiomas/<código>-pendientes.json: textos sin traducir, para llenar
+//   node herramientas/idioma.mjs unir <código> [archivo]     → agrega las traducciones (por defecto <código>-pendientes.json) a idiomas/<código>.json
+// Después: node herramientas/generar.mjs N --idioma <código>. Los textos de cada build (título, notas, descripciones) van en su JSON, ya traducidos.
 import fs from 'fs';
 import { extraer, expresiones } from './idioma-lib.mjs';
 const [, , cmd, cod, archivo] = process.argv;

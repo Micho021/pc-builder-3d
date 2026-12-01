@@ -1,5 +1,5 @@
 // Crea tiendas/plantilla-catalogo.xlsx: el Excel que se le entrega a una tienda para que cargue sus datos y su catálogo.
-// Uso: node catalogo-plantilla.mjs
+// Uso: node herramientas/catalogo-plantilla.mjs
 import fs from 'fs';
 import { escribirXlsx } from './xlsx-lib.mjs';
 import { TIPOS } from './catalogo-comun.js';

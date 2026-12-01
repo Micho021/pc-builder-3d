@@ -19,4 +19,4 @@
 - En el código se anota de dónde salen la forma y cada medida, y qué es aproximado.
 
 ## Revisar precios después
-En el proyecto, `node precios-revisar.mjs` vuelve a leer la página de cada producto y deja un informe sin tocar datos. `node precios-aplicar.mjs <informe>` aplica solo lo que se pudo leer.
+En el proyecto, `node herramientas/precios-revisar.mjs` vuelve a leer la página de cada producto y deja un informe sin tocar datos. `node herramientas/precios-aplicar.mjs <informe>` aplica solo lo que se pudo leer.
