@@ -1,0 +1,4 @@
+{
+ "nota": "Tamaños de board que admite cada gabinete. Solo los confirmados con fuente; los que no están aquí se muestran como «no verificado».",
+ "Antec VCX100M Elite": {"boards": ["Micro-ATX", "ITX"], "fuente": "Ficha oficial de Antec (refs/case/fly4.png): «Motherboard Support: Micro-ATX, ITX»", "consultado": "2026-11-23"}
+}

@@ -1,0 +1,899 @@
+{
+ "opcion-1-cpu": {
+  "pieza": "AMD Ryzen 5 5600",
+  "tienda": "TigerTech",
+  "pagina": "https://tigercomputadores.com/producto/procesador-amd-ryzen-5-5600-am4/",
+  "foto": "https://tigercomputadores.com/wp-content/uploads/x1-53.webp",
+  "archivo": "opcion-1-cpu.webp",
+  "consultado": "2026-11-27"
+ },
+ "opcion-1-mb": {
+  "pieza": "Gigabyte B550M DS3H",
+  "tienda": "PC Masters Bogotá",
+  "pagina": "https://pcmastersbogota.com.co/producto/gigabyte-b550m-ds3h/",
+  "foto": "https://pcmastersbogota.com.co/wp-content/uploads/2023/07/imagen_2023-07-21_171333985.png",
+  "archivo": "opcion-1-mb.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-1-ram": {
+  "pieza": "Corsair Vengeance RS 16 GB (2×8) DDR4-3200 RGB",
+  "tienda": "PC Masters Bogotá",
+  "pagina": "https://pcmastersbogota.com.co/producto/corsair-vegeance-rs-2x8-16gb-ddr4-argb/",
+  "foto": "https://pcmastersbogota.com.co/wp-content/uploads/2026/06/imgi_22_VENGEANCE_RGB_RS_01-1.webp",
+  "archivo": "opcion-1-ram.webp",
+  "consultado": "2026-11-27"
+ },
+ "opcion-1-gpu": {
+  "pieza": "Gigabyte RTX 5060 WindForce OC 8 GB",
+  "tienda": "PC Masters Bogotá",
+  "pagina": "https://pcmastersbogota.com.co/producto/gigabyte-windforce-rtx-5060-8gb-oc-reserva/",
+  "foto": "https://pcmastersbogota.com.co/wp-content/uploads/2025/06/GeForce-RTX%E2%84%A2-5060-WINDFORCE-OC-8G-02.png",
+  "archivo": "opcion-1-gpu.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-1-ssd": {
+  "pieza": "Kingston NV3 1 TB NVMe",
+  "tienda": "TigerTech",
+  "pagina": "https://tigercomputadores.com/producto/disco-ssd-1tb-kingston-nv3-nvme/",
+  "foto": "https://tigercomputadores.com/wp-content/uploads/x3-2.jpg",
+  "archivo": "opcion-1-ssd.jpg",
+  "consultado": "2026-11-27"
+ },
+ "opcion-1-psu": {
+  "pieza": "Gigabyte 650 W 80 Plus Gold",
+  "tienda": "MIPS Colombia",
+  "pagina": "https://mipscolombia.com.co/producto/fuente-de-poder-gigabyte-650w-80-plus-gold/",
+  "foto": "https://vjdughsbkotqdjjyncrh.supabase.co/storage/v1/object/public/product-images/443ae3dc-0584-45e4-8311-545db29d6640/7bea82b1-cd30-4d1a-bfa8-08dbe0c99b2d-1784065655335.webp",
+  "archivo": "opcion-1-psu.webp",
+  "consultado": "2026-11-27"
+ },
+ "opcion-1-case": {
+  "pieza": "Antec CX200M Elite Black RGB",
+  "tienda": "PC Masters Bogotá",
+  "pagina": "https://pcmastersbogota.com.co/producto/antec-cx200m-elite-black-rgb/",
+  "foto": "https://pcmastersbogota.com.co/wp-content/uploads/2024/09/imagen_2024-09-19_215216445.png",
+  "archivo": "opcion-1-case.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-1-monitor": {
+  "pieza": "XPG Rift R27Q8",
+  "tienda": "Clones y Periféricos",
+  "pagina": "https://clonesyperifericos.com/comprar/monitor-gamer-rift-r27q8-ips-qhd-180-hz-1-ms/",
+  "foto": "https://clonesyperifericos.com/wp-content/uploads/2025/12/MONITOR_GAMER_RIFT_R27Q8_1.png",
+  "archivo": "monitor-xpg-rift-r27q8/1.png",
+  "consultado": "2026-11-30"
+ },
+ "opcion-1-kb": {
+  "pieza": "Teclado Logitech G Pro X TKL Lightspeed",
+  "tienda": "Amazon (EE. UU.)",
+  "pagina": "https://www.amazon.com/s?k=Logitech+G+Pro+X+TKL+Lightspeed",
+  "error": "no encontré la foto en la página",
+  "consultado": "2026-11-27"
+ },
+ "opcion-1-mouse": {
+  "pieza": "Mouse Logitech Pro X Superlight 2 SE (rojo)",
+  "tienda": "Amazon (EE. UU.)",
+  "pagina": "https://www.amazon.com/dp/B0FY45N1FQ",
+  "error": "no encontré la foto en la página",
+  "consultado": "2026-11-27"
+ },
+ "opcion-1-headset": {
+  "pieza": "Audífonos SteelSeries Arctis Nova 7 Wireless Gen 2",
+  "tienda": "Amazon (EE. UU.)",
+  "pagina": "https://www.amazon.com/dp/B0FRNR8Y11",
+  "error": "no encontré la foto en la página",
+  "consultado": "2026-11-27"
+ },
+ "opcion-1-pad": {
+  "pieza": "SteelSeries QcK Heavy L",
+  "tienda": "Clones y Periféricos",
+  "pagina": "https://clonesyperifericos.com/comprar/pad-mouse-steelseries-qck-heavy-l/",
+  "foto": "https://clonesyperifericos.com/wp-content/uploads/2026/02/QCk_HEAVY_l_4.png",
+  "archivo": "pad-steelseries-qck-heavy-l/1.png",
+  "consultado": "2026-11-30"
+ },
+ "opcion-2-cpu": {
+  "pieza": "AMD Ryzen 5 5600GT (con gráficos integrados)",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/procesadores/amd/procesador-amd-ryzen-5-5600gt-36-6-cores-radeon-am4/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2023/07/2075.png",
+  "archivo": "opcion-4-cpu.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-2-mb": {
+  "pieza": "ASUS Prime A520M-K",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/placas-madre/amd-placas-madre/board-asus-a520m-k-micro-32-hdmia-v-r-pciexp-2ddr4-ryz/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2020/10/34148.png",
+  "archivo": "opcion-2-mb.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-2-ram": {
+  "pieza": "2 × Patriot Viper Steel RGB 8 GB DDR4-3200",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/memorias-ram/memoria-ram-para-pc-ddr4-8gb-3200mhz-viper-patriot-steel-rgb/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2023/02/5358.png",
+  "archivo": "opcion-2-ram.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-2-gpu": {
+  "pieza": "MSI GeForce RTX 5060 Shadow 2X OC 8 GB",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/tarjetas-graficas/nvidia/tarjeta-de-video-msi-geforce-rtx-5060-shadow-2x-oc-8-gigas/",
+  "archivo": "opcion-2-gpu-rtx5060-shadow.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-2-ssd": {
+  "pieza": "Patriot P300 512 GB NVMe",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/unidades-ssd/m-2-nvme/unidad-de-estado-solido-m-2-512gb-patriot-p300-pcle-gen-3x4-1700-x-1100/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2023/02/13147.png",
+  "archivo": "opcion-2-ssd.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-2-psu": {
+  "pieza": "Corsair CX650 80 Plus Bronze",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/fuentes/fuente-corsair-650w-80-plus-cx650/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2025/03/14245.png",
+  "archivo": "opcion-2-psu.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-2-case": {
+  "pieza": "Antec VCX100M Elite",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/cajas/caja-antec-vcx100m-elite-vidrio-templado-5-rgb/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2026/02/1-1.jpeg",
+  "archivo": "opcion-4-case.jpg",
+  "consultado": "2026-11-27"
+ },
+ "opcion-2-monitor": {
+  "pieza": "AOC 24G4HE",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/monitores/monitor-led-aoc-24-fast-ips-fhd-05ms-200hz-24g4he/",
+  "archivo": "monitor-aoc-24g4he/1.jpeg",
+  "consultado": "2026-11-30"
+ },
+ "opcion-2-kb": {
+  "pieza": "Teclado HyperX Alloy Origins Core (TKL mecánico)",
+  "tienda": "Amazon (EE. UU.)",
+  "pagina": "https://www.amazon.com/dp/B07YMHGP86",
+  "error": "no encontré la foto en la página",
+  "consultado": "2026-11-27"
+ },
+ "opcion-2-mouse": {
+  "pieza": "Mouse Logitech G502 HERO",
+  "tienda": "Amazon (EE. UU.)",
+  "pagina": "https://www.amazon.com/dp/B07GBZ4Q68",
+  "error": "no encontré la foto en la página",
+  "consultado": "2026-11-27"
+ },
+ "opcion-2-headset": {
+  "pieza": "Audífonos HyperX Cloud II",
+  "tienda": "Amazon (EE. UU.)",
+  "pagina": "https://www.amazon.com/dp/B00SAYCVTQ",
+  "error": "no encontré la foto en la página",
+  "consultado": "2026-11-27"
+ },
+ "opcion-2-pad": {
+  "pieza": "Pad SteelSeries QcK Large",
+  "tienda": "Woot (tienda de Amazon)",
+  "pagina": "https://computers.woot.com/offers/steelseries-qck-large-gaming-mousepad-4",
+  "foto": "https://images-na.ssl-images-amazon.com/images/S/mediaservice.woot.com/1df66b5b-e599-4c59-870d-db2213837ccd._AC_SR882,441_.png",
+  "archivo": "opcion-2-pad.jpg",
+  "consultado": "2026-11-27"
+ },
+ "opcion-2-wifi": {
+  "pieza": "Adaptador WiFi USB TP-Link Archer T3U AC1300",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/redes/adaptador-usb-tp-link-ac1300-inalambrico-archer-t3u-5ghz/",
+  "archivo": "opcion-2-wifi-t3u.jpg",
+  "consultado": "2026-11-27"
+ },
+ "opcion-3-cpu": {
+  "pieza": "AMD Ryzen 5 5600GT (con gráficos integrados)",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/procesadores/amd/procesador-amd-ryzen-5-5600gt-36-6-cores-radeon-am4/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2023/07/2075.png",
+  "archivo": "opcion-3-cpu.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-3-mb": {
+  "pieza": "ASUS Prime A520M-K",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/placas-madre/amd-placas-madre/board-asus-a520m-k-micro-32-hdmia-v-r-pciexp-2ddr4-ryz/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2020/10/34148.png",
+  "archivo": "opcion-3-mb.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-3-ram": {
+  "pieza": "2 × Patriot Viper Steel RGB 8 GB DDR4-3200",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/memorias-ram/memoria-ram-para-pc-ddr4-8gb-3200mhz-viper-patriot-steel-rgb/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2023/02/5358.png",
+  "archivo": "opcion-3-ram.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-3-ssd": {
+  "pieza": "Patriot P300 512 GB NVMe",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/unidades-ssd/m-2-nvme/unidad-de-estado-solido-m-2-512gb-patriot-p300-pcle-gen-3x4-1700-x-1100/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2023/02/13147.png",
+  "archivo": "opcion-3-ssd.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-3-psu": {
+  "pieza": "Corsair CX650 80 Plus Bronze",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/fuentes/fuente-corsair-650w-80-plus-cx650/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2025/03/14245.png",
+  "archivo": "opcion-3-psu.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-3-case": {
+  "pieza": "Antec VCX100M Elite",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/cajas/caja-antec-vcx100m-elite-vidrio-templado-5-rgb/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2026/02/1-1.jpeg",
+  "archivo": "opcion-3-case.jpg",
+  "consultado": "2026-11-27"
+ },
+ "opcion-3-monitor": {
+  "pieza": "Monitor AOC 22B35HM23 21,5\" VA 120 Hz",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/monitores/monitor-led-aoc-22-va-full-hd-120hz-22b35hm23/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2026/01/15396.1.jpg",
+  "archivo": "opcion-3-monitor.jpg",
+  "consultado": "2026-11-27"
+ },
+ "opcion-3-kb": {
+  "pieza": "Combo Logitech MK235 (teclado + mouse inalámbricos)",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/combos-perifericos/combo-logitech-teclado-mouse-mk235-inalambrico/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2020/11/21008.png",
+  "archivo": "opcion-3-kb.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-3-mouse": {
+  "pieza": "Mouse del combo MK235",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/combos-perifericos/combo-logitech-teclado-mouse-mk235-inalambrico/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2020/11/21008.png",
+  "archivo": "opcion-3-mouse.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-3-headset": {
+  "pieza": "Diadema Logitech H111",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/diademas/diadema-logitech-h111/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2021/04/31016.png",
+  "archivo": "opcion-3-headset.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-3-pad": {
+  "pieza": "Mousepad Trust Bigfoot Gel negro",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/pad-mouse/pad-mouse-trust-bigfoot-gel-negro/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2026/02/46110_1.jpg",
+  "archivo": "opcion-3-pad.jpg",
+  "consultado": "2026-11-27"
+ },
+ "opcion-3-wifi": {
+  "pieza": "Adaptador WiFi USB TP-Link Archer T2U AC600",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/redes/adaptador-inalambrico-usb-tplk-archer-t2u-ac600-1ant/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2023/01/22032.png",
+  "archivo": "opcion-3-wifi.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-4-cpu": {
+  "pieza": "AMD Ryzen 5 5600GT (con gráficos integrados)",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/procesadores/amd/procesador-amd-ryzen-5-5600gt-36-6-cores-radeon-am4/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2023/07/2075.png",
+  "archivo": "opcion-4-cpu.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-4-mb": {
+  "pieza": "ASUS Prime A520M-K",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/placas-madre/amd-placas-madre/board-asus-a520m-k-micro-32-hdmia-v-r-pciexp-2ddr4-ryz/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2020/10/34148.png",
+  "archivo": "opcion-4-mb.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-4-ram": {
+  "pieza": "2 × Patriot Viper Steel RGB 8 GB DDR4-3200",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/memorias-ram/memoria-ram-para-pc-ddr4-8gb-3200mhz-viper-patriot-steel-rgb/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2023/02/5358.png",
+  "archivo": "opcion-4-ram.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-4-ssd": {
+  "pieza": "Patriot P300 512 GB NVMe",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/unidades-ssd/m-2-nvme/unidad-de-estado-solido-m-2-512gb-patriot-p300-pcle-gen-3x4-1700-x-1100/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2023/02/13147.png",
+  "archivo": "opcion-4-ssd.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-4-psu": {
+  "pieza": "Corsair CX650 80 Plus Bronze",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/fuentes/fuente-corsair-650w-80-plus-cx650/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2025/03/14245.png",
+  "archivo": "opcion-4-psu.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-4-gpu": {
+  "pieza": "MSI GeForce RTX 3050 LP OC 6 GB",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/tarjetas-graficas/nvidia/tarjeta-de-video-nvidia-geforce-msi-rtx-3050-lp-oc-bracket-incluido-6-gigas/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2024/03/3650.1.png",
+  "archivo": "opcion-4-gpu.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-4-case": {
+  "pieza": "Antec VCX100M Elite",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/cajas/caja-antec-vcx100m-elite-vidrio-templado-5-rgb/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2026/02/1-1.jpeg",
+  "archivo": "opcion-4-case.jpg",
+  "consultado": "2026-11-27"
+ },
+ "opcion-4-monitor": {
+  "pieza": "Monitor AOC 22B35HM23 21,5\" VA 120 Hz",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/monitores/monitor-led-aoc-22-va-full-hd-120hz-22b35hm23/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2026/01/15396.1.jpg",
+  "archivo": "opcion-4-monitor.jpg",
+  "consultado": "2026-11-27"
+ },
+ "opcion-4-kb": {
+  "pieza": "Combo Logitech MK235 (teclado + mouse inalámbricos)",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/combos-perifericos/combo-logitech-teclado-mouse-mk235-inalambrico/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2020/11/21008.png",
+  "archivo": "opcion-4-kb.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-4-mouse": {
+  "pieza": "Mouse del combo MK235",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/combos-perifericos/combo-logitech-teclado-mouse-mk235-inalambrico/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2020/11/21008.png",
+  "archivo": "opcion-4-mouse.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-4-headset": {
+  "pieza": "Diadema Logitech H111",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/diademas/diadema-logitech-h111/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2021/04/31016.png",
+  "archivo": "opcion-4-headset.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-4-pad": {
+  "pieza": "Mousepad Trust Bigfoot Gel negro",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/pad-mouse/pad-mouse-trust-bigfoot-gel-negro/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2026/02/46110_1.jpg",
+  "archivo": "opcion-4-pad.jpg",
+  "consultado": "2026-11-27"
+ },
+ "opcion-4-wifi": {
+  "pieza": "Adaptador WiFi USB TP-Link Archer T2U AC600",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/redes/adaptador-inalambrico-usb-tplk-archer-t2u-ac600-1ant/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2023/01/22032.png",
+  "archivo": "opcion-4-wifi.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-5-cpu": {
+  "pieza": "AMD Ryzen 5 5600GT (con gráficos integrados)",
+  "tienda": "TigerTech",
+  "pagina": "https://tigercomputadores.com/producto/procesador-amd-ryzen-5-5600gt-am4/",
+  "foto": "https://tigercomputadores.com/wp-content/uploads/x1-720.webp",
+  "archivo": "opcion-5-cpu.webp",
+  "consultado": "2026-11-27"
+ },
+ "opcion-5-mb": {
+  "pieza": "ASUS Prime A520M-K",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/placas-madre/amd-placas-madre/board-asus-a520m-k-micro-32-hdmia-v-r-pciexp-2ddr4-ryz/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2020/10/34148.png",
+  "archivo": "opcion-5-mb.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-5-ram": {
+  "pieza": "2 × DTECHCO 8 GB DDR4-3200 (escritorio)",
+  "tienda": "Mundo Tech Colombia",
+  "pagina": "https://mundotechcolombia.com/producto/memoria-ram-dtechco-ddr4-8gb-3200mhz-1-2v-escritorio/",
+  "foto": "https://mundotechcolombia.com/wp-content/uploads/2026/08/ddr4-pc-8gb-3200mhz-mesa-de-trabajo-1-cuadrada.webp",
+  "archivo": "opcion-5-ram.webp",
+  "consultado": "2026-11-27"
+ },
+ "opcion-5-ssd": {
+  "pieza": "Patriot P300 500 GB NVMe",
+  "tienda": "TigerTech",
+  "pagina": "https://tigercomputadores.com/producto/disco-ssd-500gb-patriot-p300-m2-nvme/",
+  "foto": "https://tigercomputadores.com/wp-content/uploads/2026/09/P300.webp",
+  "archivo": "opcion-5-ssd.webp",
+  "consultado": "2026-11-27"
+ },
+ "opcion-5-psu": {
+  "pieza": "Corsair CX650 80 Plus Bronze",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/fuentes/fuente-corsair-650w-80-plus-cx650/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2025/03/14245.png",
+  "archivo": "opcion-5-psu.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-5-case": {
+  "pieza": "Antec VCX100M Elite",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/cajas/caja-antec-vcx100m-elite-vidrio-templado-5-rgb/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2026/02/1-1.jpeg",
+  "archivo": "opcion-5-case.jpg",
+  "consultado": "2026-11-27"
+ },
+ "opcion-5-monitor": {
+  "pieza": "Monitor AOC 22B35HM23 21,5\" VA 120 Hz",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/monitores/monitor-led-aoc-22-va-full-hd-120hz-22b35hm23/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2026/01/15396.1.jpg",
+  "archivo": "opcion-5-monitor.jpg",
+  "consultado": "2026-11-27"
+ },
+ "opcion-5-kb": {
+  "pieza": "Combo Genius SlimStar C126 (teclado + mouse con cable)",
+  "tienda": "TigerTech",
+  "pagina": "https://tigercomputadores.com/producto/combo-teclado-y-mouse-genius-slimstar-c126/",
+  "foto": "https://tigercomputadores.com/wp-content/uploads/genius.avif",
+  "archivo": "opcion-5-kb.img",
+  "consultado": "2026-11-27"
+ },
+ "opcion-5-mouse": {
+  "pieza": "Mouse del combo Genius C126",
+  "tienda": "TigerTech",
+  "pagina": "https://tigercomputadores.com/producto/combo-teclado-y-mouse-genius-slimstar-c126/",
+  "foto": "https://tigercomputadores.com/wp-content/uploads/genius.avif",
+  "archivo": "opcion-5-mouse.img",
+  "consultado": "2026-11-27"
+ },
+ "opcion-5-headset": {
+  "pieza": "Diadema Logitech H111",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/diademas/diadema-logitech-h111/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2021/04/31016.png",
+  "archivo": "opcion-5-headset.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-5-pad": {
+  "pieza": "Mousepad Trust Bigfoot Gel negro",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/pad-mouse/pad-mouse-trust-bigfoot-gel-negro/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2026/02/46110_1.jpg",
+  "archivo": "opcion-5-pad.jpg",
+  "consultado": "2026-11-27"
+ },
+ "opcion-5-wifi": {
+  "pieza": "Adaptador WiFi USB 600 Mbps doble banda",
+  "tienda": "TigerTech",
+  "pagina": "https://tigercomputadores.com/producto/usb-wifi-600mbps-plug-and-play-pc/",
+  "foto": "https://tigercomputadores.com/wp-content/uploads/USB-WIFI-SENCILLA-png.avif",
+  "archivo": "opcion-5-wifi.img",
+  "consultado": "2026-11-27"
+ },
+ "opcion-6-cpu": {
+  "pieza": "AMD Ryzen 5 5600",
+  "tienda": "TigerTech",
+  "pagina": "https://tigercomputadores.com/producto/procesador-amd-ryzen-5-5600-am4/",
+  "foto": "https://tigercomputadores.com/wp-content/uploads/x1-53.webp",
+  "archivo": "opcion-6-cpu.webp",
+  "consultado": "2026-11-27"
+ },
+ "opcion-6-mb": {
+  "pieza": "ASUS Prime A520M-K",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/placas-madre/amd-placas-madre/board-asus-a520m-k-micro-32-hdmia-v-r-pciexp-2ddr4-ryz/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2020/10/34148.png",
+  "archivo": "opcion-6-mb.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-6-ram": {
+  "pieza": "2 × DTECHCO 8 GB DDR4-3200 (escritorio)",
+  "tienda": "Mundo Tech Colombia",
+  "pagina": "https://mundotechcolombia.com/producto/memoria-ram-dtechco-ddr4-8gb-3200mhz-1-2v-escritorio/",
+  "foto": "https://mundotechcolombia.com/wp-content/uploads/2026/08/ddr4-pc-8gb-3200mhz-mesa-de-trabajo-1-cuadrada.webp",
+  "archivo": "opcion-6-ram.webp",
+  "consultado": "2026-11-27"
+ },
+ "opcion-6-ssd": {
+  "pieza": "Patriot P300 500 GB NVMe",
+  "tienda": "TigerTech",
+  "pagina": "https://tigercomputadores.com/producto/disco-ssd-500gb-patriot-p300-m2-nvme/",
+  "foto": "https://tigercomputadores.com/wp-content/uploads/2026/09/P300.webp",
+  "archivo": "opcion-6-ssd.webp",
+  "consultado": "2026-11-27"
+ },
+ "opcion-6-psu": {
+  "pieza": "Corsair CX650 80 Plus Bronze",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/fuentes/fuente-corsair-650w-80-plus-cx650/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2025/03/14245.png",
+  "archivo": "opcion-6-psu.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-6-gpu": {
+  "pieza": "ASRock RX 7600 Challenger 8GB OC",
+  "tienda": "GTech Systems",
+  "pagina": "https://gtech.systems/producto/tarjetas-de-video/tarjeta-grafica-asrock-radeon-rx-7600-challenger-8gb-oc/",
+  "foto": "https://gtech.systems/wp-content/uploads/2026/06/Radeon-RX-7600-Challenger-8GB-OCL2.png",
+  "archivo": "gpu-asrock-rx-7600-challenger-8g/3.png",
+  "consultado": "2026-11-30"
+ },
+ "opcion-6-case": {
+  "pieza": "Antec VCX100M Elite",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/cajas/caja-antec-vcx100m-elite-vidrio-templado-5-rgb/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2026/02/1-1.jpeg",
+  "archivo": "opcion-6-case.jpg",
+  "consultado": "2026-11-27"
+ },
+ "opcion-6-monitor": {
+  "pieza": "Monitor AOC 22B35HM23 21,5\" VA 120 Hz",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/monitores/monitor-led-aoc-22-va-full-hd-120hz-22b35hm23/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2026/01/15396.1.jpg",
+  "archivo": "opcion-6-monitor.jpg",
+  "consultado": "2026-11-27"
+ },
+ "opcion-6-kb": {
+  "pieza": "Combo Genius SlimStar C126 (teclado + mouse con cable)",
+  "tienda": "TigerTech",
+  "pagina": "https://tigercomputadores.com/producto/combo-teclado-y-mouse-genius-slimstar-c126/",
+  "foto": "https://tigercomputadores.com/wp-content/uploads/genius.avif",
+  "archivo": "opcion-6-kb.img",
+  "consultado": "2026-11-27"
+ },
+ "opcion-6-mouse": {
+  "pieza": "Mouse del combo Genius C126",
+  "tienda": "TigerTech",
+  "pagina": "https://tigercomputadores.com/producto/combo-teclado-y-mouse-genius-slimstar-c126/",
+  "foto": "https://tigercomputadores.com/wp-content/uploads/genius.avif",
+  "archivo": "opcion-6-mouse.img",
+  "consultado": "2026-11-27"
+ },
+ "opcion-6-headset": {
+  "pieza": "Diadema Logitech H111",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/diademas/diadema-logitech-h111/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2021/04/31016.png",
+  "archivo": "opcion-6-headset.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-6-pad": {
+  "pieza": "Mousepad Trust Bigfoot Gel negro",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/pad-mouse/pad-mouse-trust-bigfoot-gel-negro/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2026/02/46110_1.jpg",
+  "archivo": "opcion-6-pad.jpg",
+  "consultado": "2026-11-27"
+ },
+ "opcion-6-wifi": {
+  "pieza": "Adaptador WiFi USB 600 Mbps doble banda",
+  "tienda": "TigerTech",
+  "pagina": "https://tigercomputadores.com/producto/usb-wifi-600mbps-plug-and-play-pc/",
+  "foto": "https://tigercomputadores.com/wp-content/uploads/USB-WIFI-SENCILLA-png.avif",
+  "archivo": "opcion-6-wifi.img",
+  "consultado": "2026-11-27"
+ },
+ "opcion-7-cpu": {
+  "pieza": "AMD Ryzen 9 9950X3D",
+  "tienda": "TigerTech",
+  "pagina": "https://tigercomputadores.com/producto/procesador-amd-ryzen-9-9950x3d-am5/",
+  "foto": "https://tigercomputadores.com/wp-content/uploads/x1-26-1.avif",
+  "archivo": "opcion-7-cpu.img",
+  "consultado": "2026-11-27"
+ },
+ "opcion-7-mb": {
+  "pieza": "MSI PRO X870E-S EVO WIFI",
+  "tienda": "Cometware",
+  "pagina": "https://cometware.com/tienda/msi-pro-x870e-s-evo-wifi-bt/",
+  "foto": "https://cometware.com/wp-content/uploads/2026/09/VISTA-FRONTAL-MSI-PRO-X870E-S-EVO-WIFI-BT.webp",
+  "archivo": "board-msi-pro-x870e-s-evo-wifi/3.webp",
+  "consultado": "2026-11-30"
+ },
+ "opcion-7-ram": {
+  "pieza": "Corsair Vengeance RGB DDR5 64 GB (2 × 32 GB) 6000 MHz",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/memorias-ram/kit-ddr5-64g-6000-corsair-vengeance-rgb-32x2/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2026/05/5515_1.jpg",
+  "archivo": "opcion-7-ram.jpg",
+  "consultado": "2026-11-27"
+ },
+ "opcion-7-ssd": {
+  "pieza": "Samsung 9100 Pro 2 TB NVMe PCIe 5.0",
+  "tienda": "TigerTech",
+  "pagina": "https://tigercomputadores.com/producto/disco-ssd-2tb-samsung-9100-pro-nvme/",
+  "foto": "https://tigercomputadores.com/wp-content/uploads/2025/12/disco-ssd-2tb-samsung-9100-pro-nvme.webp",
+  "archivo": "opcion-7-ssd.webp",
+  "consultado": "2026-11-27"
+ },
+ "opcion-7-psu": {
+  "pieza": "Antec MEGA 1000W",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/fuentes/fuente-antec-mega-1000w-pcie-5-1-80p-gold-full-modular/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2026/07/14280_5.jpg",
+  "archivo": "fuente-antec-mega-1000w/5.jpg",
+  "consultado": "2026-11-30"
+ },
+ "opcion-7-gpu": {
+  "pieza": "ASUS ROG Astral GeForce RTX 5090 OC 32 GB",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/tarjetas-graficas/nvidia/tarjeta-de-video-nvidia-geforce-asus-rog-astral-rtx-5090-oc-32-gigas/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2025/03/3708.png",
+  "archivo": "opcion-7-gpu.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-7-aio": {
+  "pieza": "Corsair Nautilus 360 ARGB (refrigeración líquida)",
+  "tienda": "TigerTech",
+  "pagina": "https://tigercomputadores.com/producto/watercooler-corsair-nautilus-360-argb/",
+  "foto": "https://tigercomputadores.com/wp-content/uploads/2026/07/x2-59.webp",
+  "archivo": "opcion-7-aio.webp",
+  "consultado": "2026-11-27"
+ },
+ "opcion-7-case": {
+  "pieza": "ASUS ROG Hyperion GR701",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/cajas/caja-asus-rog-hyperion-gr701-vidrio-templado-4-fan-negro/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2023/08/16448.png",
+  "archivo": "opcion-7-case.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-7-monitor": {
+  "pieza": "Monitor LG UltraGear OLED 45\" 5K2K curvo (45GX950A-B)",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/monitores/monitor-oled-lg-45-wuhd-curvo-5k2k-003ms-330hz-45gx950a-b/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2026/02/15410_1.jpg",
+  "archivo": "opcion-7-monitor.jpg",
+  "consultado": "2026-11-27"
+ },
+ "opcion-7-kb": {
+  "pieza": "Teclado Corsair K100 RGB óptico",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/teclados/teclado-corsair-k100-rgb-optico-negro/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2025/01/20114.png",
+  "archivo": "opcion-7-kb.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-7-mouse": {
+  "pieza": "Mouse Logitech G Pro X Superlight 2 negro",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/mouse/mouse-gamer-logitech-g-pro-x-superlight-2-negro-inalambrico/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2023/11/19221.png",
+  "archivo": "opcion-7-mouse.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-7-headset": {
+  "pieza": "Diadema Logitech G Pro X 2 Lightspeed blanca",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/diademas/diadema-gamer-logitech-g-pro-x-2-lightspeed-bluetooth-blanco/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2024/04/31253.4.png",
+  "archivo": "opcion-7-headset.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-7-pad": {
+  "pieza": "Mousepad SteelSeries QcK Prism XXXL RGB",
+  "tienda": "TigerTech",
+  "pagina": "https://tigercomputadores.com/producto/mousepad-steelseries-qck-prism-xxxl-rgb/",
+  "foto": "https://tigercomputadores.com/wp-content/uploads/PAD-MOUSE-XXL-STEELS.png",
+  "archivo": "opcion-7-pad.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-8-xbox": {
+  "pieza": "Xbox Series S 1 TB negra + 1 control inalámbrico",
+  "tienda": "Alkosto",
+  "pagina": "https://www.alkosto.com/consola-xbox-series-s-1tb-1-control-inalambrico-negro/p/196388179954",
+  "error": "no encontré la foto en la página",
+  "consultado": "2026-11-27"
+ },
+ "opcion-8-tv": {
+  "pieza": "Televisor Volker 32\" HD Smart TV (TV32HEL2F4)",
+  "tienda": "Homecenter",
+  "pagina": "https://www.homecenter.com.co/homecenter-co/product/904186/televisor-smart-tv-32-pulgadas-hd-tv32hel2f4-negro/904186/",
+  "error": "no encontré la foto en la página",
+  "consultado": "2026-11-27"
+ },
+ "opcion-8-chair": {
+  "pieza": "Sillón reclinable Beilty gris",
+  "tienda": "Homecenter",
+  "pagina": "https://www.homecenter.com.co/homecenter-co/product/920712/sillon-reclinable-beilty-81x965x61-cm-gris-just-home-collection/920712/",
+  "error": "no encontré la foto en la página",
+  "consultado": "2026-11-27"
+ },
+ "opcion-9-xbox": {
+  "pieza": "Xbox Series S 1 TB negra + 1 control inalámbrico",
+  "tienda": "Alkosto",
+  "pagina": "https://www.alkosto.com/consola-xbox-series-s-1tb-1-control-inalambrico-negro/p/196388179954",
+  "error": "no encontré la foto en la página",
+  "consultado": "2026-11-27"
+ },
+ "opcion-9-tv": {
+  "pieza": "Televisor Volker 32\" HD Smart TV (TV32HEL2F4)",
+  "tienda": "Homecenter",
+  "pagina": "https://www.homecenter.com.co/homecenter-co/product/904186/televisor-smart-tv-32-pulgadas-hd-tv32hel2f4-negro/904186/",
+  "error": "no encontré la foto en la página",
+  "consultado": "2026-11-27"
+ },
+ "opcion-9-mount": {
+  "pieza": "Soporte articulado de pared X-400 para TV de 32 a 55\" (doble brazo)",
+  "tienda": "Homecenter (Big Machine)",
+  "pagina": "https://www.homecenter.com.co/homecenter-co/product/3060122/soporte-pared-tv-32-a-55-giratorio-doble-brazo-x400/3060122",
+  "error": "no encontré la foto en la página",
+  "consultado": "2026-11-27"
+ },
+ "opcion-9-chair": {
+  "pieza": "Silla ergonómica de malla Homesale (HS-SIOFNY01BK)",
+  "tienda": "Homecenter (Homesale)",
+  "pagina": "https://www.homecenter.com.co/homecenter-co/product/3060608/silla-de-oficina-gerencial-ejecutiva-ergonomica-en-malla-regulable/3060608/",
+  "error": "no encontré la foto en la página",
+  "consultado": "2026-11-27"
+ },
+ "opcion-9-wifi": {
+  "pieza": "Adaptador WiFi USB TP-Link Archer T2U AC600 (opcional)",
+  "tienda": "Speed Logic",
+  "pagina": "https://speedlogic.com.co/tienda/redes/adaptador-inalambrico-usb-tplk-archer-t2u-ac600-1ant/",
+  "foto": "https://speedlogic.com.co/wp-content/uploads/2023/01/22032.png",
+  "archivo": "opcion-9-wifi.png",
+  "consultado": "2026-11-27"
+ },
+ "opcion-10-cpu": {
+  "pieza": "AMD Ryzen 3 3200G",
+  "tienda": "TigerTech",
+  "pagina": "https://tigercomputadores.com/producto/procesador-amd-ryzen-3-3200g-am4-2/",
+  "foto": "https://tigercomputadores.com/wp-content/uploads/2026/04/PROCESADOR-AMD-REYZEN-3-3200G-AM4.webp",
+  "archivo": "cpu-amd-ryzen-3-3200g/tigertech-1.webp",
+  "consultado": "2026-11-29",
+  "nota": "Se compra en PC Masters; sus fotos (pcmasters-1/2.jpg) son de la caja de un 2200G"
+ },
+ "opcion-10-ram": {
+  "pieza": "DTECHCO 8 GB DDR4-2666",
+  "tienda": "Mundo Tech Colombia",
+  "pagina": "https://mundotechcolombia.com/producto/memoria-ram-dtechco-ddr4-8gb-2666mhz-1-2v-escritorio/",
+  "foto": "https://mundotechcolombia.com/wp-content/uploads/2026/08/ddr4-pc-8gb-2666mhz-mesa-de-trabajo-1-2-cuadrada.webp",
+  "archivo": "ram-dtechco-ddr4-2666-8gb/mundotech-1.webp",
+  "consultado": "2026-11-29"
+ },
+ "opcion-10-ssd": {
+  "pieza": "DTECHCO M.2 NVMe 256 GB",
+  "tienda": "Mundo Tech Colombia",
+  "pagina": "https://mundotechcolombia.com/producto/discos-solidos-nvme-pcie-256gb/",
+  "foto": "https://mundotechcolombia.com/wp-content/uploads/2026/09/disco-solido-dtechco-m2-nvme-2280-256gb-v2.webp",
+  "archivo": "ssd-dtechco-nvme-256gb/mundotech-1.webp",
+  "consultado": "2026-11-29"
+ },
+ "gabinete-antec-vx100m-argb": {
+  "pieza": "Antec VX100M ARGB",
+  "tienda": "Cyberpuerta",
+  "pagina": "https://www.cyberpuerta.mx/Computo-Hardware/Componentes/Gabinetes/Gabinete-Antec-VX100M-ARGB-Mini-Tower-Micro-ATX-Mini-ITX-USB-2-0-3-0-sin-Fuente-3-Ventiladores-Instalados-Negro.html",
+  "fotos": [
+   "gabinete-antec-vx100m-argb/1.jpg",
+   "gabinete-antec-vx100m-argb/2.jpg"
+  ],
+  "consultado": "2026-11-30"
+ },
+ "gpu-gigabyte-rtx-3050-windforce-oc-v2-6": {
+  "pieza": "Gigabyte RTX 3050 WINDFORCE OC V2 6G",
+  "tienda": "Cyberpuerta",
+  "pagina": "https://www.cyberpuerta.mx/Computo-Hardware/Componentes/Tarjetas-de-Video/Tarjeta-de-Video-Gigabyte-NVIDIA-GeForce-RTX-3050-WINDFORCE-OC-V2-6GB-96-bit-GDDR6-PCI-Express-4-0-Min-550W.html",
+  "fotos": [
+   "gpu-gigabyte-rtx-3050-windforce-oc-v2-6/1.jpg",
+   "gpu-gigabyte-rtx-3050-windforce-oc-v2-6/2.jpg",
+   "gpu-gigabyte-rtx-3050-windforce-oc-v2-6/3.jpg",
+   "gpu-gigabyte-rtx-3050-windforce-oc-v2-6/4.jpg",
+   "gpu-gigabyte-rtx-3050-windforce-oc-v2-6/5.jpg",
+   "gpu-gigabyte-rtx-3050-windforce-oc-v2-6/6.jpg",
+   "gpu-gigabyte-rtx-3050-windforce-oc-v2-6/7.jpg"
+  ],
+  "consultado": "2026-11-30"
+ },
+ "ssd-stylos-stmssdm21b-512gb": {
+  "pieza": "Stylos NV2 512 GB",
+  "tienda": "Cyberpuerta",
+  "pagina": "https://www.cyberpuerta.mx/Computo-Hardware/Discos-Duros-SSD-NAS/SSD/SSD-Stylos-STMSSDM21B-NVMe-512GB-M-2-PCI-Express-3-0-2500-MB-s-Escritura-3000-MB-s-Lectura.html",
+  "fotos": [
+   "ssd-stylos-stmssdm21b-512gb/1.png",
+   "ssd-stylos-stmssdm21b-512gb/2.png",
+   "ssd-stylos-stmssdm21b-512gb/3.png",
+   "ssd-stylos-stmssdm21b-512gb/4.png"
+  ],
+  "consultado": "2026-11-30"
+ },
+ "monitor-acer-ek241y-ebi": {
+  "pieza": "Acer EK241Y (UM.QE1AA.009)",
+  "tienda": "Cyberpuerta",
+  "pagina": "https://www.cyberpuerta.mx/Computo-Hardware/Monitores/Monitores/Monitor-Acer-EK241Y-Ebi-LED-IPS-23-8-1920x1080-Full-HD-FreeSync-144Hz-HDMI-Negro.html",
+  "fotos": [
+   "monitor-acer-ek241y-ebi/1.png",
+   "monitor-acer-ek241y-ebi/2.png",
+   "monitor-acer-ek241y-ebi/3.png",
+   "monitor-acer-ek241y-ebi/4.png",
+   "monitor-acer-ek241y-ebi/5.png"
+  ],
+  "consultado": "2026-11-30"
+ },
+ "teclado-acteck-ac-928984": {
+  "pieza": "Kit Acteck AC-928984",
+  "tienda": "Cyberpuerta",
+  "pagina": "https://www.cyberpuerta.mx/Computo-Hardware/Dispositivos-de-Entrada/Kits-de-Teclado-y-Mouse/Kit-de-Teclado-y-Mouse-Acteck-AC-928984-Alambrico-USB-Negro.html",
+  "fotos": [
+   "teclado-acteck-ac-928984/1.jpg"
+  ],
+  "consultado": "2026-11-30"
+ },
+ "audifonos-hyperx-cloudx-stinger-core": {
+  "pieza": "HyperX CloudX Stinger Core",
+  "tienda": "Cyberpuerta",
+  "pagina": "https://www.cyberpuerta.mx/Audio-y-Video/Audio/Audifonos/HyperX-Audifonos-Gamer-con-Microfono-CloudX-Stinger-Core-Alambrico-3-5mm-para-Multiplataforma-Negro-Verde.html",
+  "fotos": [
+   "audifonos-hyperx-cloudx-stinger-core/1.jpg",
+   "audifonos-hyperx-cloudx-stinger-core/2.jpg",
+   "audifonos-hyperx-cloudx-stinger-core/3.jpg",
+   "audifonos-hyperx-cloudx-stinger-core/4.png"
+  ],
+  "consultado": "2026-11-30"
+ },
+ "ram-kingston-fury-beast-ddr4-3200-16": {
+  "pieza": "Kingston FURY Beast 16 GB DDR4-3200",
+  "tienda": "PCMIG",
+  "pagina": "https://pcmig.com.mx/producto/memoria-kingston-fury-beast-ddr4-16gb-3200-mhz/",
+  "fotos": [
+   "ram-kingston-fury-beast-ddr4-3200-16/1.jpg"
+  ],
+  "consultado": "2026-11-30"
+ },
+ "fuente-xpg-pylon-550": {
+  "pieza": "XPG PYLON 550W",
+  "tienda": "PCMIG",
+  "pagina": "https://pcmig.com.mx/producto/fuente-de-poder-xpg-pylon-550w-80-plus-bronze-24-pin-atx-120mm/",
+  "fotos": [
+   "fuente-xpg-pylon-550/1.png",
+   "fuente-xpg-pylon-550/2.png",
+   "fuente-xpg-pylon-550/3.png"
+  ],
+  "consultado": "2026-11-30"
+ },
+ "mouse-logitech-g203-negro": {
+  "pieza": "Logitech G203 LIGHTSYNC negro",
+  "tienda": "PCMIG",
+  "pagina": "https://pcmig.com.mx/producto/logitech-g203-rgb-lightsync-bk/",
+  "fotos": [
+   "mouse-logitech-g203-negro/1.jpg",
+   "mouse-logitech-g203-negro/2.jpg",
+   "mouse-logitech-g203-negro/3.jpg",
+   "mouse-logitech-g203-negro/4.jpg",
+   "mouse-logitech-g203-negro/5.jpg"
+  ],
+  "consultado": "2026-11-30"
+ },
+ "gabinete-thermaltake-versa-h17": {
+  "pieza": "Thermaltake Versa H17",
+  "tienda": "Enjoy Videogames",
+  "pagina": "https://enjoyvideogames.com.co/product/chasis-thermaltake-versa-h17-mini-tower-micro-atx-acero-1-ventilador-negro/",
+  "fotos": [
+   "gabinete-thermaltake-versa-h17/1.jpg",
+   "gabinete-thermaltake-versa-h17/2.jpg",
+   "gabinete-thermaltake-versa-h17/3.jpg",
+   "gabinete-thermaltake-versa-h17/4.jpg",
+   "gabinete-thermaltake-versa-h17/5.jpg",
+   "gabinete-thermaltake-versa-h17/6.jpg",
+   "gabinete-thermaltake-versa-h17/7.jpg",
+   "gabinete-thermaltake-versa-h17/8.jpg"
+  ],
+  "consultado": "2026-11-30"
+ }
+}

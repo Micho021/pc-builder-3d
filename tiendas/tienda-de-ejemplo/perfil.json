@@ -1,0 +1,16 @@
+{
+ "tienda": "Tienda de ejemplo",
+ "Nombre de la tienda": "Tienda de ejemplo (ficticia)",
+ "País": "Colombia",
+ "Ciudad": "Bogotá",
+ "Moneda": "COP",
+ "WhatsApp": "570000000000",
+ "Correo": "ventas@example.com",
+ "Logo": "logo.svg",
+ "Color principal": "#0f766e",
+ "Validez de la cotización (días)": 5,
+ "Formas de pago": "efectivo, transferencia y tarjeta",
+ "¿El precio cambia con tarjeta?": "No",
+ "Garantía": "ejemplo: 1 año en piezas",
+ "Armado y envío": "ejemplo: armado incluido"
+}

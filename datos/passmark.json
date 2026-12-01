@@ -1,0 +1,87 @@
+{
+ "fuente": "PassMark PerformanceTest: cpubenchmark.net y videocardbenchmark.net (promedios publicados)",
+ "consultado": "2026-11-26",
+ "cpu": {
+  "r5600": {
+   "n": "Ryzen 5 5600",
+   "m": 21487,
+   "s": 3254,
+   "k": 16804,
+   "u": "https://www.cpubenchmark.net/cpu.php?cpu=AMD+Ryzen+5+5600&id=4811"
+  },
+  "r5500": {
+   "n": "Ryzen 5 5500",
+   "m": 19245,
+   "s": 3062,
+   "k": 18375,
+   "u": "https://www.cpubenchmark.net/cpu.php?cpu=AMD+Ryzen+5+5500&id=4807",
+   "consultado": "2026-11-29"
+  },
+  "r5600gt": {
+   "n": "Ryzen 5 5600GT",
+   "m": 20067,
+   "s": 3332,
+   "k": 3171,
+   "u": "https://www.cpubenchmark.net/cpu.php?cpu=AMD+Ryzen+5+5600GT"
+  },
+  "r9950x3d": {
+   "n": "Ryzen 9 9950X3D",
+   "m": 70109,
+   "s": 4736,
+   "k": 13209,
+   "u": "https://www.cpubenchmark.net/cpu.php?cpu=AMD+Ryzen+9+9950X3D&id=6549"
+  },
+  "r3200g": {
+   "n": "Ryzen 3 3200G",
+   "m": 6968,
+   "s": 2180,
+   "k": 5210,
+   "u": "https://www.cpubenchmark.net/cpu.php?cpu=AMD+Ryzen+3+3200G&id=3497",
+   "consultado": "2026-11-29"
+  }
+ },
+ "gpu": {
+  "g5090": {
+   "n": "RTX 5090",
+   "v": 39039,
+   "u": "https://www.videocardbenchmark.net/gpu.php?gpu=GeForce+RTX+5090&id=5725"
+  },
+  "g5060": {
+   "n": "RTX 5060",
+   "v": 20577,
+   "u": "https://www.videocardbenchmark.net/gpu.php?gpu=GeForce+RTX+5060&id=5602"
+  },
+  "gb570": {
+   "n": "Arc B570",
+   "v": 14220,
+   "u": "https://www.videocardbenchmark.net/gpu.php?gpu=Intel+Arc+B570&id=5652"
+  },
+  "g3050": {
+   "n": "RTX 3050 6 GB",
+   "v": 10737,
+   "u": "https://www.videocardbenchmark.net/gpu.php?gpu=GeForce+RTX+3050+6GB&id=5069"
+  },
+  "igpu": {
+   "n": "Gráficos del 5600GT",
+   "v": 2201,
+   "u": "https://www.videocardbenchmark.net/gpu.php?gpu=Ryzen+5+5600GT+with+Radeon+Graphics&id=5070"
+  },
+  "igpu3200g": {
+   "n": "Gráficos del 3200G (Vega 8)",
+   "v": 1691,
+   "u": "https://www.videocardbenchmark.net/gpu.php?gpu=Radeon+Vega+8+Ryzen+3+3200G&id=4673",
+   "consultado": "2026-11-29"
+  },
+  "g1660s": {
+   "n": "GTX 1660 SUPER",
+   "v": 12654,
+   "u": "https://www.videocardbenchmark.net/gpu.php?gpu=GeForce+GTX+1660+SUPER&id=4159",
+   "consultado": "2026-11-29"
+  },
+  "grx7600": {
+   "n": "Radeon RX 7600",
+   "v": 16435,
+   "u": "https://www.videocardbenchmark.net/gpu.php?gpu=Radeon+RX+7600&id=4832"
+  }
+ }
+}

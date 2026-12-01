@@ -1,0 +1,627 @@
+{
+ "opcion": 1,
+ "pais": "US",
+ "moneda": "USD",
+ "idioma": "en-US",
+ "formato": {
+  "locale": "en-US",
+  "decimal": ".",
+  "paisNombre": "Estados Unidos",
+  "textoPrecios": "Precios en dólares estadounidenses (USD), con coma de miles y centavos (ej.: $1,347.16), antes del impuesto de venta.",
+  "idiomaRespuesta": "inglés (English)"
+ },
+ "luz": {
+  "precioKwh": 0.1817,
+  "paso": 0.01,
+  "nota": "Price per kWh: U.S. average residential price, 18.17 cents per kWh in September 2026 (EIA, Electric Power Monthly, Table 5.6.A, released Nov 24, 2026; preliminary). Your state's rate can be quite different: change it to the one on your electric bill. Does not include the monitor."
+ },
+ "titulo": "PC Builder 3D (United States)",
+ "eyebrow": "United States · all new, about $1,360 with monitor and peripherals · 1080p gaming · Newegg",
+ "h1": "1080p gaming PC with an RTX 5060, monitor included, for about $1,360",
+ "preciosConsultados": "2026-12-01",
+ "totalTexto": "Total in U.S. dollars, with prices and stock checked on {fecha} at Newegg. Before sales tax and shipping.",
+ "grupos": {
+  "pc": "Computer",
+  "per": "Peripherals"
+ },
+ "periféricos": {
+  "apagadosAlInicio": [],
+  "claveGuardado": "per-on-14"
+ },
+ "piezas": [
+  {
+   "id": "cpu",
+   "name": "AMD Ryzen 5 5600 (boxed, 100-100000927BOX)",
+   "store": "Newegg (seller: SenyTech Global)",
+   "price": 135.99,
+   "d": "AM4 · 6 cores · 3.5 GHz base · 65 W · no integrated graphics (needs a graphics card) · boxed version. Cooler: not confirmed on an official spec sheet. Micro Center's listing title for the boxed 5600 (seen in search results; its page showed a bot check) says «Wraith Stealth Cooler Included» and Newegg buyer reviews mention it, but this Newegg page's specs don't say it · the cheaper $124.99 listing is the tray version (100-000000927), without cooler",
+   "url": "https://www.newegg.com/amd-ryzen-5-5000-series-ryzen-5-5600-vermeer-socket-am4-desktop-cpu-processor/p/N82E16819113736",
+   "st": "In stock (Add to cart) · Newegg Marketplace seller, reputation not verified · checked Dec 1, 2026",
+   "q": {
+    "tipo": "ok",
+    "texto": "Reviewers call it a strong budget gaming chip: «great value» (Club386), «punches above its grade» (TechRadar); TechPowerUp says it makes up for its price with cheaper motherboards. Tom's Hardware, at its 2022 launch price, preferred Intel for new builds.",
+    "fuentes": [
+     [
+      "TechPowerUp",
+      "https://techpowerup.com/review/amd-ryzen-5-5600/22.html"
+     ],
+     [
+      "Club386",
+      "https://www.club386.com/amd-ryzen-5-5600-review"
+     ],
+     [
+      "Tom's Hardware",
+      "https://www.tomshardware.com/reviews/amd-ryzen-5-5600-and-ryzen-5-5500-review"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mb",
+   "name": "GIGABYTE B550M DS3H",
+   "store": "Newegg (seller: Tenay-Thousand speed)",
+   "price": 87.99,
+   "d": "Micro-ATX · AM4, B550 · 4 DDR4 slots (up to 128 GB) · 1 PCIe 4.0 x16 slot for the graphics card · 2 M.2 (one PCIe 4.0 x4 with Ryzen 5000) · Realtek Gigabit LAN, no Wi-Fi · rear: HDMI, DVI-D, 4 USB 3.2 Gen 1, 4 USB 2.0, 3 audio jacks",
+   "url": "https://www.newegg.com/gigabyte-b550m-ds3h-micro-atx-amd-motherboard-amd-b550-am4/p/N82E16813145210",
+   "st": "In stock (Add to cart) · Newegg Marketplace seller, reputation not verified · checked Dec 1, 2026",
+   "q": {
+    "tipo": "ok",
+    "texto": "Basic but fine for a 65 W Ryzen 5 at stock: Tom's Hardware's budget B550 test ran a 12-core chip at stock speeds on it, with little overclocking headroom (5+3 power stages). Check the revision: the «B550M DS3H R2» is a different board.",
+    "fuentes": [
+     [
+      "Tom's Hardware",
+      "https://www.tomshardware.com/features/cheap-AMD-b550-motherboards-tested"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ram",
+   "name": "Corsair Vengeance LPX 16 GB (2 × 8 GB) DDR4-3200 CL16 (CMK16GX4M2D3200C16)",
+   "store": "Newegg (seller: Toinniker)",
+   "price": 119,
+   "d": "Two 8 GB modules (dual channel) · 3200 MHz · CL16 (16-19-19-36) · 1.35 V · black low-profile heat spreader, no lighting · RAM prices are very high right now (this same kit's page also shows $129.99 and $159.99 offers)",
+   "url": "https://www.newegg.com/corsair-vengeance-lpx-16gb-ddr4-3200-cas-latency-cl16-desktop-memory-black/p/N82E16820236196",
+   "st": "In stock (Add to cart) · Newegg Marketplace seller, reputation not verified · checked Dec 1, 2026",
+   "q": {
+    "tipo": "ok",
+    "texto": "Tom's Hardware found this kit stable at its rated 3200 MHz and 1.35 V and called it value-priced, with no extra overclocking room. Its low height leaves space for big coolers.",
+    "fuentes": [
+     [
+      "Tom's Hardware",
+      "https://www.tomshardware.com/reviews/corsair-vengeance-lpx-16gb-ddr4-3200,4354-2.html"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ssd",
+   "name": "Kingston NV3 1 TB NVMe (SNV3S/1000G)",
+   "store": "Newegg (seller: PlatinumMicro)",
+   "price": 155.99,
+   "d": "M.2 2280 · PCIe 4.0 x4 · up to 6,000 MB/s according to the listing · SSD prices are also high right now",
+   "url": "https://www.newegg.com/kingston-1tb-snv3s/p/N82E16820242902",
+   "st": "In stock (Add to cart) · Newegg Marketplace seller, reputation not verified · checked Dec 1, 2026",
+   "q": {
+    "tipo": "info",
+    "texto": "Good reviews («a solid, affordable SSD», Tom's Hardware; TechPowerUp says it beats many older TLC drives), but Kingston changes the controller and memory chips between batches: the unit you get may be the slower QLC version. Fine for games and Windows.",
+    "fuentes": [
+     [
+      "Tom's Hardware",
+      "https://www.tomshardware.com/pc-components/ssds/kingston-nv3-ssd-review"
+     ],
+     [
+      "TechPowerUp",
+      "https://techpowerup.com/review/kingston-nv3"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "gpu",
+   "name": "GIGABYTE GeForce RTX 5060 WINDFORCE OC 8 GB (GV-N5060WF2OC-8GD)",
+   "store": "Newegg",
+   "price": 499.99,
+   "d": "8 GB GDDR7 · 199 × 116 × 40 mm · 2 fans · one 8-pin power connector · 145 W TDP and 450 W recommended PSU (Newegg's specs) · PCI Express 5.0 · 1 HDMI 2.1b and 3 DisplayPort 2.1b · launched at $299; today's prices are much higher (the cheapest new RTX 5060 seen was $499)",
+   "url": "https://www.newegg.com/gigabyte-windforce-gv-n5060wf2oc-8gd-geforce-rtx-5060-8gb-graphics-card-double-fans/p/N82E16814932804",
+   "st": "In stock (Add to cart) · sold and shipped by Newegg · the page also shows «Click To See Extra Discount» (not included here) · checked Dec 1, 2026",
+   "q": {
+    "tipo": "alerta",
+    "texto": "Fast when games fit in its 8 GB of video memory, but reviewers warn 8 GB is getting tight: TechSpot saw stutter at ultra settings, and newer games may need lower texture settings even at 1080p. And today's $499 is far above its $299 launch price.",
+    "fuentes": [
+     [
+      "TechSpot",
+      "https://www.techspot.com/review/2992-nvidia-geforce-rtx-5060/"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "psu",
+   "name": "Corsair CX650 80 PLUS Bronze",
+   "store": "Newegg",
+   "price": 77.99,
+   "d": "650 W · 80 PLUS Bronze · non-modular · 1 × 24-pin, 1 × 8-pin (4+4) CPU, 2 × 8-pin (6+2) PCIe, SATA · +12 V at 52 A · 4.92 × 5.91 × 3.39 in (≈ 125 × 150 × 86 mm) · one 120 mm fan",
+   "url": "https://www.newegg.com/corsair-cx-series-atx-650-w-80-plus-bronze-certified-power-supplies-cx650/p/N82E16817139322",
+   "st": "In stock (Add to cart) · sold and shipped by Newegg · checked Dec 1, 2026",
+   "q": {
+    "tipo": "info",
+    "texto": "Plenty of power for this PC (650 W vs. about 254 W maximum). Forum users place the current CX650 (2023) in a lower-middle tier of community PSU lists, below Corsair's older CX650 that Tom's Hardware reviewed well; that ranking wasn't confirmed on the official list.",
+    "fuentes": [
+     [
+      "Tom's Hardware forum",
+      "https://forums.tomshardware.com/threads/msi-a650bn-vs-corsair-cx650-2023-new-model-for-ryzen-3600-and-rtx-3060.3839095"
+     ],
+     [
+      "Tom's Hardware (older CX650)",
+      "https://www.tomshardware.com/reviews/corsair-cx650-power-supply-review"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "case",
+   "name": "GameMax Defender Mesh (Defender MB)",
+   "store": "Newegg",
+   "price": 60.99,
+   "d": "Micro-ATX and Mini-ITX · mesh front panel · perforated metal top · tempered glass left side · 4 × 120 mm ARGB fans included (3 front, 1 rear) · graphics cards up to 410 mm, CPU coolers up to 165 mm, power supplies up to 265 mm · 415 × 210 × 435 mm (L × W × H) · dust filters on the bottom, right side and top",
+   "url": "https://www.newegg.com/gamemax-micro-atx-front-panel-abs-mesh-top-panel-metal-cover-side-panel-left-tempered-glass-right-metal-cover-computer-case-black-defender-mb/p/N82E16811445056",
+   "st": "In stock (Add to cart) · sold and shipped by Newegg · checked Dec 1, 2026",
+   "medidasMm": {
+    "fondo": 415,
+    "ancho": 210,
+    "alto": 435,
+    "fuente": "Newegg: (L) 415 × (W) 210 × (H) 435 mm"
+   },
+   "q": {
+    "tipo": "info",
+    "texto": "Chosen in the quality check for airflow: the air comes in through a full mesh front, pushed by 3 fans. The two cases considered before have solid fronts that only breathe through narrow slits on the edges (Versa H17 owners mention weak front airflow). No independent temperature test of this case was found; only its Newegg listing.",
+    "fuentes": [
+     [
+      "Newegg listing",
+      "https://www.newegg.com/gamemax-micro-atx-front-panel-abs-mesh-top-panel-metal-cover-side-panel-left-tempered-glass-right-metal-cover-computer-case-black-defender-mb/p/N82E16811445056"
+     ],
+     [
+      "Versa H17 owner reviews",
+      "https://ca.pcpartpicker.com/product/JtWfrH/reviews/thermaltake-versa-h17-microatx-mini-tower-case-ca-1j1-00s1nn-00?rating=4"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "monitor",
+   "cat": "per",
+   "name": "Acer AOpen 24KG1Y X3bip 23.8\" 200 Hz IPS",
+   "store": "Newegg",
+   "price": 90.99,
+   "d": "1920 × 1080 · IPS · 200 Hz · AMD FreeSync Premium · 1 DisplayPort 1.2 and 1 HDMI 2.0 · tilt only · VESA 100 × 100 · 4.74 lb · the outside dimensions and power use aren't published on Newegg or found at Acer, so the 3D model's frame, stand and base are approximate",
+   "url": "https://www.newegg.com/p/N82E16824011533",
+   "st": "In stock (Add to cart) · sold and shipped by Newegg · checked Dec 1, 2026",
+   "q": {
+    "tipo": "info",
+    "texto": "No independent review was found (Newegg first listed it in January 2026), so only its spec sheet is known. Similar-looking Acer Nitro models use a VA panel: this one is listed as IPS.",
+    "fuentes": [
+     [
+      "Newegg listing",
+      "https://www.newegg.com/p/N82E16824011533"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "kb",
+   "cat": "per",
+   "name": "HyperX Alloy Origins Core (4P5P1AA, HX Aqua, US layout)",
+   "store": "Newegg (seller: Electronics Club)",
+   "price": 79.95,
+   "d": "Tenkeyless (no number pad) mechanical keyboard · HX Aqua switches · RGB lighting · aluminum top plate · USB cable",
+   "url": "https://www.newegg.com/hp-hyperx-alloy-origins-core-mechanical-gaming-keyboard-hx-aqua-hyperx-aqua-black/p/N82E16823700319",
+   "st": "In stock (Add to cart) · Newegg Marketplace seller, reputation not verified · checked Dec 1, 2026",
+   "q": {
+    "tipo": "info",
+    "texto": "Well reviewed (TweakTown gave it a perfect score; Legit Reviews' only complaint was the required NGENUITY software). It's a premium choice: at $79.95 it's the most expensive peripheral after the monitor, and a basic keyboard would also work for gaming (cheaper keyboards weren't compared in this check).",
+    "fuentes": [
+     [
+      "TweakTown",
+      "https://www.tweaktown.com/reviews/9543/hyperx-alloy-origins-core-mechanical-gaming-keyboard/index.html"
+     ],
+     [
+      "Legit Reviews",
+      "https://www.legitreviews.com/hyperx-alloy-origins-core-gaming-keyboard-review_227223/2"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mouse",
+   "cat": "per",
+   "name": "Logitech G203 LIGHTSYNC, white (910-005791)",
+   "store": "Newegg",
+   "price": 24.99,
+   "d": "Wired USB · 8,000 DPI · RGB lighting · 116.6 × 62.15 × 38.2 mm (Logitech) · the black version is the same price but backordered (ETA Dec 2, 2026), so the white one is used",
+   "url": "https://www.newegg.com/logitech-910-005791-g203-lightsync-usb-wired/p/N82E16826197391",
+   "st": "In stock (Add to cart) · sold and shipped by Newegg · checked Dec 1, 2026",
+   "q": {
+    "tipo": "ok",
+    "texto": "A common value pick: PC Gamer calls it dependable, responsive and light; GamesRadar «the best bang for buck». Tom's Hardware notes its shape doesn't suit every hand.",
+    "fuentes": [
+     [
+      "PC Gamer",
+      "https://www.pcgamer.com/logitech-g203-lightsync-review-performance/"
+     ],
+     [
+      "Tom's Hardware",
+      "https://www.tomshardware.com/reviews/logitech-g203-lightsync-mouse-review-basic-cutie"
+     ],
+     [
+      "RTINGS",
+      "https://www.rtings.com/mouse/reviews/logitech/g203-lightsync"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "headset",
+   "cat": "per",
+   "name": "Logitech H111 headset (3.5 mm)",
+   "store": "Newegg (seller: Volt X)",
+   "price": 24.29,
+   "d": "Stereo headset with microphone · one 3.5 mm plug (headphones and mic on the same plug) · basic: for voice chat and calls, not a gaming headset",
+   "url": "https://www.newegg.com/logitech-h111/p/N82E16826197474",
+   "st": "In stock (Add to cart) · Newegg Marketplace seller, reputation not verified · checked Dec 1, 2026",
+   "q": {
+    "tipo": "alerta",
+    "texto": "A basic office headset, not a gaming one: buyers praise comfort and clear calls, but some report static, and reviews are mixed (Best Buy Canada 4.3/5, CDW 3.2/5). Fine for voice chat; for game audio, a gaming headset would be noticeably better.",
+    "fuentes": [
+     [
+      "Best Buy Canada reviews",
+      "https://www.bestbuy.ca/en-ca/product/logitech-logitech-h111-headset-with-microphone-981-000612/10382543/review"
+     ],
+     [
+      "CDW reviews",
+      "https://www.cdw.com/product/logitech-h111-binaural-wired-headset-with-3.5mm-audio-jack-black/3712695?pfm=srh"
+     ]
+    ]
+   }
+  }
+ ],
+ "etiquetas": {
+  "cpu": "Ryzen 5 5600",
+  "mb": "B550M DS3H",
+  "ram": "Vengeance LPX 16 GB",
+  "ssd": "Kingston NV3 1 TB",
+  "gpu": "RTX 5060 WINDFORCE",
+  "psu": "Corsair CX650",
+  "case": "GameMax Defender Mesh",
+  "kb": "HyperX Alloy Origins Core",
+  "mouse": "Logitech G203",
+  "headset": "Logitech H111",
+  "monitor": "Acer AOpen 200 Hz"
+ },
+ "consumo": {
+  "cpu": 65,
+  "gpu": 145,
+  "psu": 650,
+  "board": 35,
+  "ram": 6,
+  "ssd": 6,
+  "fans": 3
+ },
+ "compatibilidad": [
+  {
+   "t": "Processor and motherboard",
+   "s": "ok",
+   "ids": [
+    "cpu",
+    "mb"
+   ],
+   "d": "Both use the AM4 socket, and Newegg's specs for the B550M DS3H list Ryzen 5000 series support.",
+   "src": [
+    "Newegg specs (motherboard)",
+    "https://www.newegg.com/gigabyte-b550m-ds3h-micro-atx-amd-motherboard-amd-b550-am4/p/N82E16813145210"
+   ]
+  },
+  {
+   "t": "BIOS version",
+   "s": "info",
+   "ids": [
+    "mb"
+   ],
+   "d": "Newegg's specs say Ryzen 5000 support comes «with BIOS UPDATE». Boards made in the last few years usually ship updated, but it isn't confirmed for this unit. If there's no picture on first boot, the BIOS may need updating (GIGABYTE's Q-Flash, or a shop can do it)."
+  },
+  {
+   "t": "Memory",
+   "s": "ok",
+   "ids": [
+    "ram",
+    "mb",
+    "cpu"
+   ],
+   "d": "DDR4 on the motherboard and on the kit. Two modules go in slots A2 and B2 so they run in dual channel; the board supports DDR4-3200.",
+   "src": [
+    "Newegg specs (motherboard)",
+    "https://www.newegg.com/gigabyte-b550m-ds3h-micro-atx-amd-motherboard-amd-b550-am4/p/N82E16813145210"
+   ]
+  },
+  {
+   "t": "Motherboard size",
+   "s": "ok",
+   "ids": [
+    "mb",
+    "case"
+   ],
+   "d": "The B550M DS3H is Micro-ATX (9.6″ × 9.6″) and the Defender Mesh supports Micro-ATX and Mini-ITX.",
+   "src": [
+    "Newegg specs (case)",
+    "https://www.newegg.com/gamemax-micro-atx-front-panel-abs-mesh-top-panel-metal-cover-side-panel-left-tempered-glass-right-metal-cover-computer-case-black-defender-mb/p/N82E16811445056"
+   ]
+  },
+  {
+   "t": "Graphics card length",
+   "s": "ok",
+   "ids": [
+    "gpu",
+    "case"
+   ],
+   "gpu": [
+    199,
+    410
+   ],
+   "d": "The RTX 5060 WINDFORCE is 199 mm long and the case takes cards up to 410 mm (with no front radiator).",
+   "src": [
+    "Newegg specs (case)",
+    "https://www.newegg.com/gamemax-micro-atx-front-panel-abs-mesh-top-panel-metal-cover-side-panel-left-tempered-glass-right-metal-cover-computer-case-black-defender-mb/p/N82E16811445056"
+   ]
+  },
+  {
+   "t": "Graphics card power",
+   "s": "ok",
+   "ids": [
+    "gpu",
+    "psu"
+   ],
+   "d": "The card needs one 8-pin connector and recommends a 450 W power supply; the CX650 is 650 W and has two 8-pin (6+2) PCIe cables.",
+   "src": [
+    "Newegg specs (power supply)",
+    "https://www.newegg.com/corsair-cx-series-atx-650-w-80-plus-bronze-certified-power-supplies-cx650/p/N82E16817139322"
+   ]
+  },
+  {
+   "t": "CPU cooler height",
+   "s": "ok",
+   "ids": [
+    "cpu",
+    "case"
+   ],
+   "cool": [
+    54,
+    165
+   ],
+   "d": "The Wraith Stealth that comes with the boxed Ryzen 5 5600 is about 54 mm tall; the case fits coolers up to 165 mm.",
+   "src": [
+    "LanOC measurement",
+    "https://lanoc.org/review/cooling/ryzen-itx-cooler-roundup?start=1"
+   ]
+  },
+  {
+   "t": "Power supply length",
+   "s": "ok",
+   "ids": [
+    "psu",
+    "case"
+   ],
+   "d": "The CX650 is about 125 mm deep (4.92 in) and the case fits power supplies up to 265 mm.",
+   "src": [
+    "Newegg specs (case)",
+    "https://www.newegg.com/gamemax-micro-atx-front-panel-abs-mesh-top-panel-metal-cover-side-panel-left-tempered-glass-right-metal-cover-computer-case-black-defender-mb/p/N82E16811445056"
+   ]
+  },
+  {
+   "t": "SSD",
+   "s": "ok",
+   "ids": [
+    "ssd",
+    "mb"
+   ],
+   "d": "The NV3 is M.2 2280 PCIe 4.0; the board's first M.2 slot (M2A_CPU) runs PCIe 4.0 x4 with Ryzen 5000.",
+   "src": [
+    "Newegg specs (motherboard)",
+    "https://www.newegg.com/gigabyte-b550m-ds3h-micro-atx-amd-motherboard-amd-b550-am4/p/N82E16813145210"
+   ]
+  },
+  {
+   "t": "Graphics card slot",
+   "s": "info",
+   "ids": [
+    "gpu",
+    "mb"
+   ],
+   "d": "The card is PCI Express 5.0 and the board's slot is PCIe 4.0 x16: it works, at PCIe 4.0 speed. (That's why this build uses a B550 board and the Ryzen 5 5600 instead of an A520 board or a Ryzen 5 5500, which only run PCIe 3.0.)"
+  },
+  {
+   "t": "Video output",
+   "s": "warn",
+   "ids": [
+    "mb",
+    "cpu",
+    "monitor"
+   ],
+   "d": "The motherboard's HDMI and DVI ports won't work with this processor (no integrated graphics). Plug the monitor into the graphics card."
+  },
+  {
+   "t": "Monitor at 200 Hz",
+   "s": "info",
+   "ids": [
+    "monitor",
+    "gpu"
+   ],
+   "d": "The monitor has DisplayPort 1.2 and HDMI 2.0, and the card has both. Not verified: which cable comes in the box, and whether 200 Hz works over HDMI or only over DisplayPort. Use DisplayPort if you can, then pick 200 Hz in Windows."
+  },
+  "power"
+ ],
+ "conexiones": {
+  "io": [
+   "HyperX keyboard: USB cable to any USB port.",
+   "Logitech G203 mouse: USB cable to any USB port.",
+   "Logitech H111 headset: one 3.5 mm plug for headphones and mic together. The motherboard's rear has separate jacks; the case's top audio jack type isn't listed (not verified), so you may need a 3.5 mm splitter (not included).",
+   "Internet: Ethernet cable to the motherboard's LAN port (the board has no Wi-Fi; a Wi-Fi adapter is not included).",
+   "The motherboard's HDMI and DVI ports don't work with this processor (no integrated graphics)."
+  ],
+  "gpu": [
+   "Acer AOpen monitor: DisplayPort (preferred) or HDMI cable to the RTX 5060."
+  ],
+  "psu": {
+   "t": "Power supply",
+   "L": [
+    "Power cord from the power supply to a wall outlet or surge protector.",
+    "Turn on the power supply's switch (I = on) before pressing the case's power button.",
+    "The monitor plugs into its own outlet."
+   ]
+  }
+ },
+ "detalle": {
+  "cpu": {
+   "am5": false,
+   "l1": "RYZEN 5",
+   "l2": "5600",
+   "wraith": true
+  },
+  "mb": {
+   "W": 244,
+   "H": 244,
+   "am5": false,
+   "dimm": 4,
+   "name": "B550M DS3H",
+   "hs": 1513499,
+   "sx": 133,
+   "vrm": "lado",
+   "sinCubiertaIO": true,
+   "sinDisipadorM2": true,
+   "ranurasIguales": true,
+   "slot": 1710878,
+   "acc": 15254044
+  },
+  "ram": {
+   "h": 34,
+   "color": 1250068,
+   "accent": 1250068,
+   "rgb": false,
+   "brand": "VENGEANCE LPX",
+   "peine": true,
+   "lpx": true
+  },
+  "gpu": {
+   "L": 199,
+   "H": 116,
+   "T": 40,
+   "fans": 2,
+   "conn": 8,
+   "brand": "GIGABYTE",
+   "edge": "GeForce RTX 5060",
+   "hub": "GIGABYTE",
+   "accent": 9278363,
+   "style": "windforce"
+  },
+  "ssd": {
+   "brand": "KINGSTON",
+   "model": "NV3",
+   "cap": "1 TB",
+   "labelBg": "#1e1f22",
+   "labelFg": "#f0f0f0"
+  },
+  "psu": {
+   "L": 125,
+   "brand": "CORSAIR CX650",
+   "watt": "650 W",
+   "cert": "80 Plus Bronze",
+   "amps": 52,
+   "modular": false
+  },
+  "mouse": {
+   "kind": "g203",
+   "L": 116.6,
+   "W": 62.15,
+   "H": 38.2,
+   "name": "G203",
+   "color": 15592942
+  },
+  "kb": {
+   "W": 360,
+   "D": 133,
+   "H": 37,
+   "layout": "tkl",
+   "color": 1974308,
+   "alu": true,
+   "rgb": true,
+   "cable": true,
+   "brand": "HyperX"
+  },
+  "headset": {
+   "type": "onear",
+   "color": 5922405,
+   "accent": 9080726,
+   "band": 10133672,
+   "metal": true,
+   "mic": true,
+   "cable": true
+  }
+ },
+ "rendimiento": {
+  "cpu": "r5600",
+  "gpu": "g5060",
+  "nombreGpu": "RTX 5060",
+  "nota": "PassMark averages as saved on Nov 26, 2026: Ryzen 5 5600 with 21,487 CPU Mark and 3,254 Single Thread, RTX 5060 with 20,577 G3D Mark.",
+  "consultado": "2026-11-26"
+ },
+ "primerEncendido": {
+  "mb": "GIGABYTE B550M DS3H",
+  "boot": "F12",
+  "prof": "XMP (GIGABYTE's BIOS calls it «Extreme Memory Profile (X.M.P.)»), so the RAM runs at 3200 MHz",
+  "gpu": "nvidia",
+  "hz": "200 Hz"
+ },
+ "notas": [
+  {
+   "titulo": "What is it good for?",
+   "puntos": [
+    "1080p gaming: the RTX 5060 scores 20,577 in PassMark's G3D Mark and the Ryzen 5 5600 21,487 in CPU Mark and 3,254 in Single Thread. It's a solid mid-range pair for 1080p. GTA 6 has no published PC requirements yet, so nobody can promise how it will run there. Details in the «Performance» tab.",
+    "Also fine for school, work, browsing and streaming video.",
+    "<b>Upgrades later:</b> 1) two more 8 GB DDR4 modules (the board has 4 slots) or a 2 × 16 GB kit; 2) a second SSD in the free M.2 slot; 3) the 650 W power supply and the case (cards up to 410 mm, mesh front, room for more fans) leave room for a faster graphics card."
+   ]
+  },
+  {
+   "titulo": "Quality check",
+   "puntos": [
+    "Each part has a line with what reviewers and buyers say about it, with links. Nothing is rated from memory: where no independent review was found (the case and the monitor), it says so.",
+    "<b>Changed after the check:</b> the case. The first choice (Thermaltake Versa H17, $49.99, 1 fan) and a cheaper one with 3 fans (DIYPC DIY-S05-BK, $34.98) both have a solid front that only breathes through narrow slits, so it became the GameMax Defender Mesh ($60.99, mesh front, 4 fans), sold by Newegg.",
+    "<b>Worth knowing before buying:</b> the RTX 5060 has only 8 GB of video memory (reviewers warn it's getting tight), the Kingston NV3 can come with different chips, and the Logitech H111 is an office headset."
+   ]
+  },
+  {
+   "titulo": "Why it costs more than $1,000",
+   "puntos": [
+    "Graphics cards, RAM and SSDs are selling far above their launch prices right now. On Newegg on Dec 1, 2026 the cheapest new RTX 5060 was $499 (it launched at $299), an RTX 5050 was $566, a new Arc B580 $499 and an RX 9060 XT 16 GB $729; 16 GB of DDR5 started at $279.",
+    "That's why this build uses AM4 with DDR4 (16 GB DDR4 for $119 instead of DDR5) and still lands around $1,360 with the monitor and peripherals.",
+    "Below $499, the only cards were old ones that can't handle current games, or refurbished ones (for example a refurbished Arc B580 at $189.99): those weren't used, because the request was for all-new parts."
+   ]
+  },
+  {
+   "titulo": "Before you buy",
+   "puntos": [
+    "<b>Sales tax and shipping are not included.</b> Sales tax depends on your state. Newegg showed free shipping on the graphics card; check the cart for the rest.",
+    "<b>Six parts are sold by Newegg Marketplace sellers</b> (processor, motherboard, RAM, SSD, keyboard and headset), not by Newegg itself: their reputation wasn't verified. Check each seller's rating and return policy on the product page before ordering, or look for the same part sold by Newegg.",
+    "<b>Processor cooler:</b> buy the boxed version (100-100000927BOX). The listing for the tray version (100-000000927) is cheaper but has no cooler.",
+    "<b>Other stores weren't checked:</b> Best Buy, Micro Center, B&H and Amazon block automated reading (Micro Center showed a bot check), so every price here is from Newegg. The same parts may be cheaper elsewhere.",
+    "Prices change daily right now: confirm price and stock before buying."
+   ]
+  },
+  {
+   "titulo": "Exact size vs. approximate",
+   "puntos": [
+    "The 3D parts are modeled from their product photos. The monitor's frame, stand and base are approximate because its outside dimensions aren't published; the RAM height (≈ 34 mm) and its number of fins come from the photo.",
+    "The case: its size is from Newegg (415 × 210 × 435 mm); the height of its power supply cover and the position of its fans and top ports are approximate."
+   ]
+  }
+ ],
+ "pie": "Prices checked on Dec 1, 2026 on each product's Newegg page, in U.S. dollars, before sales tax and shipping. They change often: confirm price and stock before buying."
+}

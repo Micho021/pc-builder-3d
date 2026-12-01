@@ -1,0 +1,2 @@
+/* ══ RESEÑAS: línea de reseñas bajo cada pieza (borde verde = buenas, gris = a tener en cuenta, ámbar = ojo) */
+.rev{margin:4px 2px 10px;font-size:12px;line-height:1.45;color:var(--muted);border-left:3px solid var(--line);padding:2px 0 2px 8px}.rev b{color:var(--fg);font-weight:600}.rev-ok{border-color:#3ddc97}.rev-alerta{border-color:var(--warn)}.rev a{color:inherit;text-decoration:underline;white-space:nowrap}

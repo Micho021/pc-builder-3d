@@ -1,0 +1,10 @@
+# temporales de las pruebas y del armado
+.piezas-tmp/
+.cmp-tmp/
+.chk.js
+*.png
+!docs/*.png
+# catálogos de cada tienda (privados): solo se publican la plantilla y la tienda de ejemplo
+tiendas/*/
+!tiendas/tienda-de-ejemplo/
+node_modules/
