@@ -19,5 +19,9 @@ const f = '../index.html'; let s = fs.readFileSync(f, 'utf8');
 if (!s.includes('</title>')) throw new Error('index.html no tiene <title>');
 s = s.replace(/<meta (name="description"|property="og:[^"]*"|name="twitter:[^"]*")[^>]*>\n?/g, '');   // si ya estaban, se reemplazan
 s = s.replace('</title>', '</title>\n' + meta);
+// La página sale de generar.mjs sin esqueleto (en los artefactos de Claude el visor lo pone). Fuera de ahí hace falta:
+// doctype (modo estándar), charset (tildes y «·» bien al abrir el archivo) y viewport (sin él, el celular la dibuja a ~980 px
+// de ancho y no se activa el diseño para celular).
+if (!/^<!doctype/i.test(s)) s = '<!doctype html>\n<html lang="en">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n' + s;
 fs.writeFileSync(f, s);
 console.log('Vista previa del enlace lista en index.html');
