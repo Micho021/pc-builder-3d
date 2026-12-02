@@ -466,7 +466,15 @@
   "Tapa lateral": "Panneau latéral",
   "Ojo:": "Attention :",
   "Para tener en cuenta:": "À savoir :",
-  "Reseñas:": "Avis :"
+  "Reseñas:": "Avis :",
+  "En el modelo, todo junto ocupa ${cm(ancho)} × ${cm(fondo)} cm (ancho × fondo); tu escritorio mide ${cm(w)} × ${cm(d)} cm.": "Dans le modèle, l'ensemble occupe ${cm(ancho)} × ${cm(fondo)} cm (largeur × profondeur) ; votre bureau mesure ${cm(w)} × ${cm(d)} cm.",
+  "Faltan ${cm(ancho-w)} cm de ancho.": "Il manque ${cm(ancho-w)} cm de largeur.",
+  "Faltan ${cm(fondo-d)} cm de fondo.": "Il manque ${cm(fondo-d)} cm de profondeur.",
+  "Puedes probar con la torre en el piso o con el monitor en un brazo de pared.": "Vous pouvez essayer de poser la tour au sol ou de fixer l'écran sur un bras mural.",
+  "Sobran ${cm(d-fondo)} cm de fondo.": "Il reste ${cm(d-fondo)} cm de profondeur.",
+  "Sobran ${cm(w-ancho)} cm de ancho.": "Il reste ${cm(w-ancho)} cm de largeur.",
+  "Escribe las medidas de tu escritorio o mueble. Se compara con lo que ocupan en el modelo la torre, el monitor, el teclado, el mouse y el pad, con la torre y el monitor contra la pared (medidas de las fichas; algunas formas son aproximadas).": "Indiquez les dimensions de votre bureau ou meuble. Elles sont comparées à l'espace qu'occupent dans le modèle la tour, l'écran, le clavier, la souris et le tapis, avec la tour et l'écran contre le mur (dimensions des fiches techniques ; certaines formes sont approximatives).",
+  "Quitar escritorio": "Retirer le bureau"
  },
- "actualizado": "2026-11-30"
+ "actualizado": "2026-12-02"
 }

@@ -437,7 +437,15 @@
   "Tapa lateral": "Side panel",
   "Ojo:": "Watch out:",
   "Para tener en cuenta:": "Good to know:",
-  "Reseñas:": "Reviews:"
+  "Reseñas:": "Reviews:",
+  "En el modelo, todo junto ocupa ${cm(ancho)} × ${cm(fondo)} cm (ancho × fondo); tu escritorio mide ${cm(w)} × ${cm(d)} cm.": "In the model, everything together takes up ${cm(ancho)} × ${cm(fondo)} cm (width × depth); your desk measures ${cm(w)} × ${cm(d)} cm.",
+  "Faltan ${cm(ancho-w)} cm de ancho.": "It's ${cm(ancho-w)} cm too narrow.",
+  "Faltan ${cm(fondo-d)} cm de fondo.": "It's ${cm(fondo-d)} cm too shallow.",
+  "Puedes probar con la torre en el piso o con el monitor en un brazo de pared.": "You could try the tower on the floor or the monitor on a wall arm.",
+  "Sobran ${cm(d-fondo)} cm de fondo.": "${cm(d-fondo)} cm of depth to spare.",
+  "Sobran ${cm(w-ancho)} cm de ancho.": "${cm(w-ancho)} cm of width to spare.",
+  "Escribe las medidas de tu escritorio o mueble. Se compara con lo que ocupan en el modelo la torre, el monitor, el teclado, el mouse y el pad, con la torre y el monitor contra la pared (medidas de las fichas; algunas formas son aproximadas).": "Enter the size of your desk or table. It's compared with the space the tower, monitor, keyboard, mouse and pad take up in the model, with the tower and the monitor against the wall (sizes from the spec sheets; some shapes are approximate).",
+  "Quitar escritorio": "Remove desk"
  },
- "actualizado": "2026-12-01"
+ "actualizado": "2026-12-02"
 }

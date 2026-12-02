@@ -2444,7 +2444,7 @@ function loop(now){
   explode+=(explodeTarget-explode)*Math.min(1,dt*5);
   const e=explode*explode*(3-2*explode);
   Object.entries(EXPLODE).forEach(([k,v])=>groups[k].position.copy(v).multiplyScalar(e));
-  groups.cables.visible=explode<.05;for(const k in extraOf)extraOf[k].visible=groups[k].visible;groups.panel.visible=panelOn&&explode<.5;
+  groups.cables.visible=explode<.05;for(const k in extraOf)extraOf[k].visible=groups[k].visible&&!window.__escritorio;groups.panel.visible=panelOn&&explode<.5;
   if(focus){controls.target.lerp(focus,Math.min(1,dt*6));if(controls.target.distanceTo(focus)<.5)focus=null}
   if(helper&&selected&&explode!==explodeTarget)helper.box.copy(boxOf(groups[selected]));
   QUAL.render(mueve);
@@ -2763,24 +2763,37 @@ const CATALOGO=[];
 (()=>{const pn=document.getElementById('panelComp');if(!pn||typeof groups==='undefined')return;
   const ids=['case','monitor','kb','mouse','pad'].filter(k=>groups[k]);if(ids.length<2)return;
   const box=document.createElement('section');box.className='desk';
-  box.innerHTML='<h3 class="ph">Does it fit on your desk?</h3><p class="small">Enter the size of your desk or table. It’s compared with the space the tower, monitor, keyboard, mouse and pad take up in the model, placed as shown (sizes from the spec sheets; some shapes are approximate).</p>'+
-    '<div class="desk-in"><label for="deskW">Width (cm)<input id="deskW" type="number" min="30" max="400" step="1" inputmode="numeric"></label><label for="deskD">Depth (cm)<input id="deskD" type="number" min="20" max="200" step="1" inputmode="numeric"></label><button class="tb" type="button" id="deskGo">View in 3D</button></div><p class="desk-out" id="deskOut" aria-live="polite"></p>';
+  box.innerHTML='<h3 class="ph">Does it fit on your desk?</h3><p class="small">Enter the size of your desk or table. It’s compared with the space the tower, monitor, keyboard, mouse and pad take up in the model, with the tower and the monitor against the wall (sizes from the spec sheets; some shapes are approximate).</p>'+
+    '<div class="desk-in"><label for="deskW">Width (cm)<input id="deskW" type="number" min="30" max="400" step="1" inputmode="numeric"></label><label for="deskD">Depth (cm)<input id="deskD" type="number" min="20" max="200" step="1" inputmode="numeric"></label><button class="tb" type="button" id="deskGo">View in 3D</button><button class="tb" type="button" id="deskOff" hidden>Remove desk</button></div><p class="desk-out" id="deskOut" aria-live="polite"></p>';
   pn.appendChild(box);
   const W=document.getElementById('deskW'),D=document.getElementById('deskD'),out=document.getElementById('deskOut');
   try{const v=JSON.parse(localStorage.getItem('desk-cm')||'null');if(v){W.value=v[0];D.value=v[1]}}catch(e){}
-  const ocupa=()=>{scene.updateMatrixWorld(true);const b=new THREE.Box3();ids.forEach(k=>{if(!groups[k].visible)return;groups[k].traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.type!=='TubeGeometry')b.expandByObject(o)})});return b};
-  let mesa=null;const cm=x=>Math.round(x/10).toLocaleString('en-US');
+  // caja de una pieza sin cables: ni los tubos ni los conectores diminutos (<12 mm) que algunos cables dejan junto a la torre
+  const cajaDe=k=>{const b=new THREE.Box3(),s=new THREE.Vector3();groups[k].traverse(o=>{if(!o.isMesh||!o.geometry||o.geometry.type==='TubeGeometry')return;const c=new THREE.Box3().setFromObject(o);c.getSize(s);if(Math.max(s.x,s.y,s.z)>=12)b.union(c)});return b};
+  const ocupa=()=>{scene.updateMatrixWorld(true);const b=new THREE.Box3();ids.forEach(k=>{if(groups[k].visible)b.union(cajaDe(k))});return b};
+  // En la escena la torre queda más atrás que el monitor. Para medir como en un escritorio real, la torre y el monitor van contra la
+  // pared: los periféricos se corren en x hasta que el fondo del monitor quede alineado con el de la torre (sus cables se ocultan).
+  const PER=['monitor','kb','mouse','pad','headset'].filter(k=>groups[k]);let corrido=0;
+  const devolver=()=>{PER.forEach(k=>groups[k].position.x-=corrido);corrido=0;window.__escritorio=false};
+  const contraLaPared=()=>{devolver();if(!groups.case||!groups.monitor)return;scene.updateMatrixWorld(true);const t=cajaDe('case'),m=cajaDe('monitor');if(t.isEmpty()||m.isEmpty())return;
+    corrido=t.max.x-m.max.x;PER.forEach(k=>groups[k].position.x+=corrido);window.__escritorio=true};
+  let mesa=null;const cm=x=>Math.round(x/10).toLocaleString('en-US'),off=document.getElementById('deskOff');
   function ver(){const w=(+W.value)*10,d=(+D.value)*10;if(!(w>0&&d>0)){out.textContent='Enter the width and depth in centimeters.';return}
     try{localStorage.setItem('desk-cm',JSON.stringify([W.value,D.value]))}catch(e){}
-    const b=ocupa();if(b.isEmpty()){out.textContent='There are no visible parts to measure.';return}
+    contraLaPared();const b=ocupa();if(b.isEmpty()){devolver();out.textContent='There are no visible parts to measure.';return}
     const s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),ancho=s.z,fondo=s.x,ok=ancho<=w&&fondo<=d;
-    out.innerHTML='<b class="'+(ok?'ok':'no')+'">'+(ok?'✓ It fits.':'✗ It doesn’t fit.')+'</b> In the model, everything together takes up '+cm(ancho)+' × '+cm(fondo)+' cm (width × depth); your desk measures '+cm(w)+' × '+cm(d)+' cm: '+
-      (ancho<=w?'sobran '+cm(w-ancho)+' cm wide':'faltan '+cm(ancho-w)+' cm wide')+' y '+(fondo<=d?'sobran '+cm(d-fondo)+' cm deep.':'faltan '+cm(fondo-d)+' cm deep.')+
-      (ok?'':' You could try the tower on the floor or the monitor on a wall arm.');
+    // cada frase completa (no armada con +) para que el traductor de idioma.mjs la encuentre entera
+    const veredicto=ok?'✓ It fits.':'✗ It doesn’t fit.';
+    const medida=`In the model, everything together takes up ${cm(ancho)} × ${cm(fondo)} cm (width × depth); your desk measures ${cm(w)} × ${cm(d)} cm.`;
+    const deAncho=ancho<=w?`${cm(w-ancho)} cm of width to spare.`:`It's ${cm(ancho-w)} cm too narrow.`;
+    const deFondo=fondo<=d?`${cm(d-fondo)} cm of depth to spare.`:`It's ${cm(fondo-d)} cm too shallow.`;
+    const consejo=ok?'':'You could try the tower on the floor or the monitor on a wall arm.';
+    out.innerHTML=`<b class="${ok?'ok':'no'}">${veredicto}</b> ${medida} ${deAncho} ${deFondo} ${consejo}`;
     if(mesa)scene.remove(mesa);
-    // el borde de adelante del escritorio queda 2 cm delante de lo más cercano a la persona; lo que sobra de fondo va hacia atrás
+    // el borde de atrás del escritorio va contra la pared (el fondo de la torre y del monitor); lo que sobra de fondo queda adelante
     mesa=new THREE.Mesh(new THREE.BoxGeometry(d,18,w),new THREE.MeshStandardMaterial({color:new THREE.Color(ok?'#3d8a5a':'#b0503c').convertSRGBToLinear(),transparent:true,opacity:.5,roughness:.85,depthWrite:false}));
-    mesa.position.set(b.min.x-20+d/2,b.min.y-9.5,c.z);mesa.receiveShadow=true;mesa.renderOrder=-1;scene.add(mesa);if(window.__redraw)__redraw(1200)}
+    mesa.position.set(b.max.x-d/2,b.min.y-9.5,c.z);mesa.receiveShadow=true;mesa.renderOrder=-1;scene.add(mesa);off.hidden=false;if(window.__redraw)__redraw(1200)}
+  off.onclick=()=>{if(mesa)scene.remove(mesa);mesa=null;devolver();off.hidden=true;out.textContent='';if(window.__redraw)__redraw(1200)};
   document.getElementById('deskGo').onclick=ver;[W,D].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')ver()}));
 })();
 // ══ ORDEN DE LA INTERFAZ: 4 botones a la vista y el resto en «Explorar»; 3 pestañas; tarjetas que se expanden al tocarlas; aviso de uso que se va solo
