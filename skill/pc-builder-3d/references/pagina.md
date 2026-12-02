@@ -12,7 +12,16 @@ Se arma con la carpeta `motor/` del repositorio https://github.com/Micho021/pc-b
 1. `node herramientas/generar.mjs N` → `pc-opcion-N.html` (plantilla + escena + datos).
 2. El primer encendido sale de `primerEncendido` del JSON (placa, tecla de arranque `boot`, perfil de la RAM `prof`, tipo de gráfica `gpu`: nvidia/amd/arc/igpu, y frecuencia del monitor `hz`). No hay que tocar la plantilla.
 3. Probar en Chrome sin ventana: ver «Cómo probar» en `motor/CLAUDE.md`. Revisar que no haya errores, que la escena se vea bien, que el visor de detalle abra cada pieza y que funcionen el ensamblado y las conexiones.
-4. Cada PC nuevo se entrega como su propia página (`pc-opcion-N.html`); `./build.sh` solo arma la del ejemplo (`../index.html`). Antes de publicarla, comprobar que funcione sola.
+4. **Una sola opción:** se entrega como su propia página (`pc-opcion-N.html`). Antes de publicarla, comprobar que funcione sola.
+5. **Varias opciones (2 o más) van juntas en un solo artefacto**, con menú arriba y «Comparar opciones» (tabla de precios, piezas, PassMark, consumo y existencias; gabinetes a escala; y «Ver los gabinetes en 3D», las torres completas lado a lado a escala real):
+   ```
+   node herramientas/juntar-opciones.mjs 15 16 17 --titulo "PCs para jugar en 1080p" [--sub "Colombia · precios del 2 dic 2026"] [--idioma en] [--tienda <carpeta>] --salida pc-varias.html
+   ```
+   - Cada opción se arma primero como siempre (JSON + escena); la herramienta las genera con el mismo idioma y tienda y las junta.
+   - En cada `builds/opcion-N.json` poner `"menu":{"titulo":"Económica","sub":"lo justo para jugar"}`: es el nombre corto del menú y del comparador (sin él usa el `h1`, que suele ser largo).
+   - El gabinete necesita `medidasMm` (`{"ancho":…,"fondo":…,"alto":…,"fuente":"…"}`, de la ficha) para salir en el dibujo a escala y en el 3D; la herramienta avisa si falta.
+   - Probar: abrir la página, cambiar de opción en el menú, abrir «Comparar opciones» y «Ver los gabinetes en 3D» (tarda unos segundos por opción la primera vez). Con varias opciones se publica **un solo artefacto**, no uno por opción.
+   - `./build.sh` solo arma la página del ejemplo (`../index.html`): no tiene que ver con esto.
 
 **Ensayo antes de entregar:** abrir la página en Chrome sin ventana y revisar que no haya errores; `node pruebas/prueba-accesible.mjs pc-opcion-N.html` y, si hay piezas nuevas, `node pruebas/prueba-piezas.mjs <tipo> N`. Si falla, el problema está en el motor y hay que arreglarlo antes de seguir.
 

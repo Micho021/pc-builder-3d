@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITULO@@</title>
+<!-- Página con varias opciones (la arma juntar-opciones.mjs): menú arriba, la opción elegida en el marco y «Comparar opciones»
+     (tabla, gabinetes a escala y en 3D). Cada opción es su página completa, hecha con generar.mjs, guardada abajo como texto. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#e9ecf0;--panel:#f6f7f9;--fg:#16191e;--muted:#5b6370;--line:#d3d8df;--accent:#2f62c9;--accent-soft:#dfe7f8;--price:#1d6b45;--warn:#9a5b00;
+  --display:"Space Grotesk",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root{--bg:#14171c;--panel:#1b1f25;--fg:#e7eaef;--muted:#9aa3b0;--line:#2c323b;--accent:#7ea2ef;--accent-soft:#233150;--price:#6fcf9b;--warn:#e7b25a}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:14px/1.5 var(--body)}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.top .ttl{min-width:0;flex:0 1 auto}
+.top h1{font:600 17px/1.2 var(--display);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .ttl p{margin:2px 0 0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu{display:flex;gap:6px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:thin;padding:2px}
+.opt{font:inherit;cursor:pointer;text-align:left;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:9px;padding:6px 11px;max-width:260px;flex:0 0 auto}
+.opt b{display:block;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opt span{display:block;font-size:12px;color:var(--price);font-variant-numeric:tabular-nums}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt:focus-visible,.cmp-open:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+#frame{flex:1 1 auto;width:100%;border:0;min-height:0;display:block}
+.cmp-open{font:inherit;cursor:pointer;background:var(--accent);color:var(--panel);border:1px solid var(--accent);border-radius:8px;padding:8px 14px;font-weight:600;white-space:nowrap;flex:0 0 auto}
+@media (max-width:760px){.top{flex-wrap:wrap;gap:8px;padding:8px 10px}.top .ttl{flex:1 1 60%}.menu{order:3;flex-basis:100%}.cmp-open{padding:7px 11px}}
+.cmp{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;padding:24px 16px;overflow:auto}
+.cmp-card{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:18px;width:min(1100px,100%)}
+.cmp-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.cmp-top h2{font-family:var(--display);margin:0;font-size:20px}
+.cmp-pick{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.cmp-pick label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}
+.cmp-pick input{accent-color:var(--accent)}
+.cmp-wrap{overflow-x:auto}
+.cmp table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp thead th{font-family:var(--display);font-size:14px}
+.cmp tbody th{color:var(--muted);font-weight:500;white-space:nowrap}
+.cmp .num{font-variant-numeric:tabular-nums;font-weight:600}
+.cmp .best{color:var(--price)}
+.cmp .bar{height:6px;border-radius:3px;background:var(--line);margin-top:5px;overflow:hidden}
+.cmp .bar i{display:block;height:100%;background:var(--accent)}
+.cmp-note{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+.cmp-esc h3,.cmp-3d h3{font-family:var(--display);font-size:15px;margin:16px 0 6px}
+.cmp-esc .esc-w{overflow-x:auto}.cmp-esc svg{width:100%;min-width:520px;height:auto;display:block}
+.esc-f{fill:color-mix(in srgb,var(--accent) 22%,transparent);stroke:var(--accent);stroke-width:1.5}
+.esc-c{fill:color-mix(in srgb,var(--muted) 18%,transparent);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+.esc-t{font:600 11px var(--body),sans-serif;fill:var(--fg)}.esc-s{font:10px var(--body),sans-serif;fill:var(--muted)}
+.esc-p{stroke:var(--line);stroke-width:1}
+.cmp-3d iframe{display:block;width:100%;height:min(460px,62vh);border:1px solid var(--line);border-radius:10px;margin-top:8px;background:transparent}
+.cmp-x{font:inherit;font-weight:700;cursor:pointer;background:var(--accent-soft);color:var(--fg);border:1.5px solid var(--accent);border-radius:8px;padding:6px 12px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="ttl"><h1>@@TITULO@@</h1><p>@@SUB@@</p></div>
+  <nav class="menu" id="menu" aria-label="Opciones"></nav>
+  <button class="cmp-open" id="cmpOpen" type="button">Comparar opciones</button>
+</header>
+<iframe id="frame" title="Modelo 3D de la opción elegida"></iframe>
+<div class="cmp" id="cmp" hidden><div class="cmp-card" role="dialog" aria-label="Comparar opciones">
+  <div class="cmp-top"><h2>Comparar opciones</h2><button class="cmp-x" id="cmpX" type="button">Cerrar ✕</button></div>
+  <p class="cmp-note">Elige 2 o 3 opciones para verlas lado a lado.</p>
+  <div class="cmp-pick" id="cmpPick"></div>
+  <div class="cmp-wrap"><table id="cmpT"></table></div>
+  <div class="cmp-esc" id="cmpEsc"></div>
+  <div class="cmp-3d"><h3>Los gabinetes en 3D, lado a lado</h3><button class="cmp-x" id="cmp3dGo" type="button" aria-pressed="false">Ver los gabinetes en 3D</button><p class="cmp-note" id="cmp3dSt" aria-live="polite"></p><iframe id="cmp3dV" title="Torres de las opciones elegidas en 3D, a escala" hidden></iframe></div>
+  <p class="cmp-note">Precios de la ficha de cada tienda, con la fecha de consulta que muestra cada opción. Consumo máximo según los fabricantes; jugando suele ser menor.</p>
+</div></div>
+<!--@@PAGINAS@@-->
+<script>
+const CMP=/*@@DATOS@@*/[];
+const OPTS={},BASE='<!doctype html><html lang="'+document.documentElement.lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
+  '<style>*,*::before,*::after{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>';
+CMP.forEach(d=>OPTS[d.k]=d.id);
+const __pag={};function paginaDe(id){return __pag[id]||(__pag[id]=JSON.parse(document.getElementById(id).textContent))}
+const frame=document.getElementById('frame'),menu=document.getElementById('menu');
+const precio=(d,n)=>'$'+n.toLocaleString(d.loc,{minimumFractionDigits:d.dec,maximumFractionDigits:d.dec});
+const escH=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// menú: una tarjeta por opción (nombre y total con periféricos)
+CMP.forEach(d=>{const b=document.createElement('button');b.type='button';b.className='opt';b.dataset.k=d.k;b.title=d.sub||d.t;
+  b.innerHTML='<b>'+escH(d.t)+'</b><span>'+precio(d,d.pc+d.per)+'</span>';b.onclick=()=>{location.hash=d.k};menu.appendChild(b)});
+let current=null;
+function show(key){if(!OPTS[key])key=CMP[0].k;if(key===current)return;current=key;
+  menu.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===key));
+  frame.srcdoc=BASE+paginaDe(OPTS[key])+'</body></html>'}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+// los colores de la cabecera siguen a la opción abierta (tema claro u oscuro y estilo elegido en ella)
+const VARS=['--bg','--panel','--fg','--muted','--line','--accent','--accent-soft','--price','--warn','--display','--body'];
+function colores(){try{const r=frame.contentDocument&&frame.contentDocument.documentElement;if(!r)return;const cs=getComputedStyle(r);VARS.forEach(v=>{const x=cs.getPropertyValue(v).trim();if(x)document.documentElement.style.setProperty(v,x)})}catch(e){}}
+let obs=null;frame.addEventListener('load',()=>{colores();setTimeout(colores,600);try{if(obs)obs.disconnect();obs=new MutationObserver(()=>setTimeout(colores,30));obs.observe(frame.contentDocument.documentElement,{attributes:true});obs.observe(frame.contentDocument.body,{attributes:true})}catch(e){}});
+// la opción pide volver a armarse (cambio de calidad): se recarga el marco
+addEventListener('message',e=>{if(e.source===frame.contentWindow&&e.data&&e.data.pcb==='reload'){const v=frame.srcdoc;frame.removeAttribute('srcdoc');frame.srcdoc=v}});
+show(location.hash.slice(1));
+
+// comparador: tabla, gabinetes a escala (medidas de la ficha) y en 3D
+{const dlg=document.getElementById('cmp'),pick=document.getElementById('cmpPick'),tb=document.getElementById('cmpT');let sel=CMP.slice(0,3).map(d=>d.k);
+ CMP.forEach(d=>{const l=document.createElement('label');l.innerHTML='<input type="checkbox" value="'+d.k+'"> '+escH(d.t);pick.appendChild(l)});
+ function draw(){pick.querySelectorAll('input').forEach(i=>{i.checked=sel.includes(i.value);i.disabled=!i.checked&&sel.length>=3});
+  const D=sel.map(k=>CMP.find(d=>d.k===k));if(!D.length){tb.innerHTML='<tbody><tr><td>Elige al menos una opción.</td></tr></tbody>';document.getElementById('cmpEsc').innerHTML='';return}
+  const mismaMoneda=D.every(d=>d.moneda===D[0].moneda),minPc=Math.min(...D.map(d=>d.pc)),minTot=Math.min(...D.map(d=>d.pc+d.per)),maxW=Math.max(...D.map(d=>d.max)),varias=D.length>1&&mismaMoneda;
+  const row=(label,fn)=>'<tr><th>'+label+'</th>'+D.map(d=>'<td>'+fn(d)+'</td>').join('')+'</tr>';
+  tb.innerHTML='<thead><tr><th></th>'+D.map(d=>'<th>'+escH(d.t)+(d.sub?'<div class="cmp-note" style="margin:2px 0 0">'+escH(d.sub)+'</div>':'')+'</th>').join('')+'</tr></thead><tbody>'+
+   row('Precio del PC',d=>'<span class="num'+(varias&&d.pc===minPc?' best':'')+'">'+precio(d,d.pc)+'</span> '+d.moneda)+
+   row('Con periféricos',d=>'<span class="num'+(varias&&d.pc+d.per===minTot?' best':'')+'">'+precio(d,d.pc+d.per)+'</span> '+d.moneda)+
+   row('Procesador',d=>escH(d.cpu))+row('Tarjeta gráfica',d=>d.gpu?escH(d.gpu):'<span style="color:var(--muted)">Gráficos integrados del procesador</span>')+row('Memoria RAM',d=>escH(d.ram))+row('Disco',d=>escH(d.ssd))+
+   row('Refrigeración',d=>d.cool?escH(d.cool):'Disipador incluido con el procesador')+row('Fuente',d=>escH(d.psu))+row('Gabinete',d=>escH(d.case))+
+   row('PassMark procesador',d=>d.pmC?'<span class="num">'+d.pmC+'</span> CPU Mark':'')+row('PassMark gráfica',d=>d.pmG?'<span class="num">'+d.pmG+'</span> G3D Mark':'')+
+   row('Consumo máximo',d=>'<span class="num">'+`${d.max} W de ${d.psuW} W (${d.margin} % de margen)`+'</span>'+'<div class="bar"><i style="width:'+Math.round(d.max/maxW*100)+'%"></i></div>')+
+   row('Existencias',d=>d.agot.length?'<span style="color:var(--warn)">'+(d.agot.length>1?`${d.agot.length} piezas agotadas`:'1 pieza agotada')+': '+escH(d.agot.join(', '))+'</span>':(d.resv?(d.resv>1?`${d.resv} piezas en reserva o preventa`:'1 pieza en reserva o preventa'):'Sin piezas agotadas'))+
+   row('Tiendas',d=>escH(d.stores))+row('',d=>'<a href="#'+d.k+'" data-go="'+d.k+'" style="color:var(--accent);font-weight:600">Ver en 3D →</a>')+'</tbody>';
+  const esc=document.getElementById('cmpEsc'),C=D.filter(d=>d.caja);if(!C.length){esc.innerHTML='';return}
+  const corta=(t,px)=>{const n=Math.max(8,Math.floor(px/6.4));return t.length>n?t.slice(0,n-1).trimEnd()+'…':t};
+  const altoMax=Math.max(...C.map(d=>d.caja.alto)),k=200/altoMax,base=244,g=[];let x=12;
+  C.forEach(d=>{const c=d.caja,w=c.ancho*k,fo=c.fondo*k,h=c.alto*k;
+    g.push('<rect x="'+x+'" y="'+(base-h)+'" width="'+w+'" height="'+h+'" rx="3" class="esc-f"/><rect x="'+(x+w+10)+'" y="'+(base-h)+'" width="'+fo+'" height="'+h+'" rx="3" class="esc-c"/>',
+      '<text x="'+(x+w/2)+'" y="'+(base+14)+'" text-anchor="middle" class="esc-s">'+`ancho ${c.ancho} mm`+'</text><text x="'+(x+w+10+fo/2)+'" y="'+(base+14)+'" text-anchor="middle" class="esc-s">'+`fondo ${c.fondo} mm`+'</text>',
+      '<text x="'+x+'" y="'+(base-h-22)+'" class="esc-t">'+escH(corta(d.t,w+fo+60))+'</text><text x="'+x+'" y="'+(base-h-8)+'" class="esc-s">'+escH(corta(d.cajaN.split(' (')[0],w+fo+60))+'</text><text x="'+(x-4)+'" y="'+(base-h/2)+'" text-anchor="end" class="esc-s" transform="rotate(-90 '+(x-4)+' '+(base-h/2)+')">'+`alto ${c.alto} mm`+'</text>');
+    x+=w+fo+10+60});
+  esc.innerHTML='<h3>Tamaño de los gabinetes, a escala</h3><div class="esc-w"><svg viewBox="0 0 '+Math.max(320,x)+' '+(base+26)+'" role="img" aria-label="Frente y costado de cada gabinete a la misma escala, en milímetros">'+g.join('')+'<line x1="0" y1="'+base+'" x2="'+Math.max(320,x)+'" y2="'+base+'" class="esc-p"/></svg></div><p class="cmp-note">Contorno exterior en milímetros, con las medidas de la ficha de cada gabinete.</p>'}
+ pick.addEventListener('change',e=>{const v=e.target.value;sel=e.target.checked?[...sel,v].slice(-3):sel.filter(x=>x!==v);draw()});
+ tb.addEventListener('click',e=>{if(e.target.closest('[data-go]'))dlg.hidden=true});
+ document.getElementById('cmpOpen').onclick=()=>{draw();dlg.hidden=false};document.getElementById('cmpX').onclick=()=>dlg.hidden=true;
+ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.hidden=true});addEventListener('keydown',e=>{if(e.key==='Escape')dlg.hidden=true})}
+/*@@modulo comparador-3d@@*/
+</script>
+</body>
+</html>

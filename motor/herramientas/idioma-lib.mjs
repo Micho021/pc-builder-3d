@@ -4,7 +4,7 @@
 // aplicar(s, dic): reemplaza en la página cada texto por su traducción, solo donde aparece como texto (entre comillas o entre etiquetas).
 import fs from 'fs';
 
-const FUENTES = () => ['plantilla/pc.html', ...fs.readdirSync('modulos').filter(f => f.endsWith('.js')).map(f => 'modulos/' + f), 'herramientas/datos-lib.mjs'];   // datos-lib escribe el panel de PassMark
+const FUENTES = () => ['plantilla/pc.html', 'plantilla/varias.html', ...fs.readdirSync('modulos').filter(f => f.endsWith('.js')).map(f => 'modulos/' + f), 'herramientas/datos-lib.mjs'];   // datos-lib escribe el panel de PassMark
 // palabras que son código aunque parezcan texto (teclas, fuentes, eventos)
 const CODIGO = new Set(['Escape', 'Enter', 'Tab', 'Home', 'End', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Shift', 'Control', 'Alt', 'Meta',
   'Inter', 'Arial', 'Helvetica', 'Calibri', 'DOMContentLoaded', 'Backspace', 'Delete', 'Space', 'Infinity', 'NaN']);

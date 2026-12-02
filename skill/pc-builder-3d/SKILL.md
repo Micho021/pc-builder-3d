@@ -59,10 +59,10 @@ Seguir [references/escena-3d.md](references/escena-3d.md):
 - **Si no está y la persona eligió modelos exactos, se modela desde cero.** Se buscan las fotos y la ficha de esa pieza exacta (no se reemplaza por una parecida) y se sigue `GUIA-modelar-pieza.md` del proyecto. Se compara con las fotos (`herramientas/comparar-fotos.mjs`, `herramientas/comparar-detalle.mjs`) y se prueba (`pruebas/prueba-piezas.mjs <tipo>`). La pieza queda en la biblioteca para la próxima vez.
 
 ### 5. Hacer la página
-Seguir [references/pagina.md](references/pagina.md): JSON de la build + escena, `herramientas/generar.mjs`, pruebas en Chrome y una captura para revisar. La página trae todo lo que a la persona le gustó (ver ese archivo); no quitar funciones sin preguntar.
+Seguir [references/pagina.md](references/pagina.md): JSON de la build + escena, `herramientas/generar.mjs`, pruebas en Chrome y una captura para revisar. **Si son varias opciones, van juntas en un solo artefacto con `herramientas/juntar-opciones.mjs`** (menú y comparador con tabla, gabinetes a escala y en 3D). La página trae todo lo que a la persona le gustó (ver ese archivo); no quitar funciones sin preguntar.
 
 ### 6. Entregar
-- Primero confirmar si se publica como artefacto nuevo. Después publicar y dar el enlace.
+- Primero confirmar si se publica como artefacto nuevo. Después publicar y dar el enlace. Varias opciones = un solo artefacto (la página de `herramientas/juntar-opciones.mjs`).
 - Resumir en pocas líneas: las opciones con su total, qué quedó sin verificar y qué conviene revisar antes de comprar (precios que cambian, piezas con pocas existencias).
 
 ## Agregar una pieza a la biblioteca (sin armar un PC)

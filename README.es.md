@@ -57,6 +57,7 @@ Seis de estas piezas las venden vendedores del Marketplace de Newegg; la página
 - Rendimiento **solo de PassMark** (CPU Mark, Single Thread, G3D Mark).
 - Reseñas bajo cada pieza (control de calidad), con enlaces a las reseñas.
 - Lista de compras con enlaces, «¿Cabe en tu escritorio?», foto para compartir y guía del primer encendido.
+- Varias opciones en una página: un menú para pasar de una a otra y **Comparar opciones** (precios, piezas, PassMark, consumo, existencias, los gabinetes dibujados a escala y las torres completas en 3D, lado a lado y a escala real).
 - Modo tienda: una tienda de computadores puede poner su logo, sus colores y su contacto, y sacar la cotización en PDF.
 - La interfaz se puede armar en inglés, español o francés (esta página está en inglés).
 - «Pregúntale a Claude sobre esta opción»: **no está disponible en este sitio.** Solo aparece cuando la página se abre como artefacto dentro de Claude, y ahí cada pregunta usa la cuenta de Claude de quien pregunta.

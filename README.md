@@ -57,6 +57,7 @@ Six of these are sold by Newegg Marketplace sellers; the page says which ones. P
 - Performance from **PassMark only** (CPU Mark, Single Thread, G3D Mark).
 - Reviews under every part (quality check), with links to the reviews.
 - Shopping list with links, "does it fit on your desk?", shareable photo, first-boot guide.
+- Several builds in one page: a menu to switch between them and **Compare options** (prices, parts, PassMark, power, stock, the cases drawn to scale, and the complete towers in 3D side by side at real scale).
 - Store mode: a computer store can add its logo, colors and contact, and export a quote as PDF.
 - The interface can be built in English, Spanish or French (this page is in English).
 - "Ask Claude about this option": **not available on this site.** It only appears when the page is opened as an artifact inside Claude, and then each question uses the Claude account of the person asking.

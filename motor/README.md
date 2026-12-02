@@ -12,6 +12,7 @@ cd motor
 ./build.sh                                   # builds the page and copies it to ../index.html
 node herramientas/generar.mjs 1              # the same page with the Spanish interface (motor/pc-opcion-1.html)
 node herramientas/generar.mjs 1 --idioma fr  # French interface
+node herramientas/juntar-opciones.mjs 1 2 --titulo "My PCs" --idioma en --salida pcs.html   # several builds in one page, with menu and comparison (table, cases to scale and in 3D)
 ```
 
 Run every command from inside `motor/`.
@@ -48,6 +49,7 @@ cd motor
 ./build.sh                                   # arma la página y la copia en ../index.html
 node herramientas/generar.mjs 1              # la misma página con la interfaz en español (motor/pc-opcion-1.html)
 node herramientas/generar.mjs 1 --idioma fr  # interfaz en francés
+node herramientas/juntar-opciones.mjs 1 2 --titulo "Mis PCs" --salida pcs.html   # varias opciones en una página, con menú y comparador (tabla, gabinetes a escala y en 3D)
 ```
 
 Corre todos los comandos desde dentro de `motor/`.
