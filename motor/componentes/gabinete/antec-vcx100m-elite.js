@@ -18,7 +18,7 @@ B(-CX+30,CX-30,CY,CY+.8,-CZ+18,CZ-18,M.topMesh,'case');          // rejilla supe
 B(-CX-3,-CX,-CY,shY,-CZ,CZ,M.shell,'case');B(-CX,-CX+t,-CY,shY,-CZ,CZ,M.shellIn,'case');
 {const fg=B(-CX-3,-CX,shY,CY,-CZ,CZ,GLASS,'case');fg.castShadow=false;fg.renderOrder=5}
 B(-CX-3,-CX,CY-4,CY,-CZ,CZ,M.shell,'case');
-{const t=canvasTex(256,64,g=>{g.clearRect(0,0,256,64);g.fillStyle='#c9ccd1';g.font='italic 700 40px Inter,Arial';g.textAlign='center';g.fillText('Antec',128,46)});
+{const t=canvasTex(256,64,g=>{g.clearRect(0,0,256,64);g.translate(256,0);g.scale(-1,1);   /* en espejo: el armado está reflejado */g.fillStyle='#c9ccd1';g.font='italic 700 40px Inter,Arial';g.textAlign='center';g.fillText('Antec',128,46)});
  const p=new THREE.Mesh(new THREE.PlaneGeometry(48,12),new THREE.MeshStandardMaterial({map:t,transparent:true,depthWrite:false,roughness:.5}));p.rotation.y=-Math.PI/2;p.position.set(-CX-3.1,shY-22,-CZ+40);groups.case.add(p)}
 // patas
 [[-CX+28,-CZ+22],[-CX+28,CZ-22],[CX-28,-CZ+22],[CX-28,CZ-22]].forEach(([x,z])=>{Cyl(12,8,M.rubber,'case',V(x,-CY-5,z));Cyl(14,2,M.plastic,'case',V(x,-CY-1,z))});

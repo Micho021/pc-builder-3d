@@ -10,7 +10,7 @@
 {const m=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#0b0b0c';g.fillRect(0,0,w,h);   // malla de agujeros redondos en tresbolillo: los agujeros son transparentes
    for(let y=6,r=0;y<h;y+=11,r++)for(let x=(r%2?11:5.5);x<w;x+=11){g.clearRect(x-3.4,y-3.4,6.8,6.8)}},[6,7]);   // (agujero cuadrado en la textura; a esta escala se ve redondo)
  M.vxMesh=std(0xffffff,.75,.25,{map:m,transparent:true,alphaTest:.5,side:THREE.DoubleSide,envMapIntensity:.4});
- const t=canvasTex(256,64,g=>{g.clearRect(0,0,256,64);g.fillStyle='#c9ccd1';g.font='italic 700 40px Inter,Arial';g.textAlign='center';g.fillText('Antec',128,46)});
+ const t=canvasTex(256,64,g=>{g.clearRect(0,0,256,64);g.translate(256,0);g.scale(-1,1);   /* en espejo: el armado está reflejado */g.fillStyle='#c9ccd1';g.font='italic 700 40px Inter,Arial';g.textAlign='center';g.fillText('Antec',128,46)});
  M.vxLogo=new THREE.MeshStandardMaterial({map:t,transparent:true,depthWrite:false,roughness:.5});}
 const OFF=new THREE.Vector3(-24,-14,7.3);inside.position.copy(OFF);   // dónde queda la board dentro de este gabinete
 const CX=162.5,CY=194,CZ=97.5,t=1.2,shY=-102;
