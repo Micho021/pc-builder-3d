@@ -1,4 +1,4 @@
-//@@pieza gabinete/asus-rog-hyperion-gr701 — la usan las opciones 7
+//@@pieza gabinete/asus-rog-hyperion-gr701 — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"gabinete","nombre":"ASUS ROG Hyperion GR701","medidasMm":{"fondo":639,"ancho":268,"alto":659,"fuente":"ficha de Speed Logic (exterior, con el marco en X y las asas)"},"graficaMaxMm":460,"radiadorTechoMm":420,"fuentes":["https://speedlogic.com.co/tienda/cajas/caja-asus-rog-hyperion-gr701-vidrio-templado-4-fan-negro/"],"fotos":["refs/productos/opcion-7-case.png"],"anclas":{"OFF":[111.8,16.5,-10],"FUENTE":[-300,10],"RAD_TECHO":[-16.5,271,10],"ranuras":7}}
 // ══ GABINETE ASUS ROG Hyperion GR701: medidas exteriores 639 (prof.) × 268 (ancho) × 659 (alto) mm (ficha de Speed Logic),
 //    que incluyen el marco en X y las asas. El cuerpo interior es más pequeño (medida aproximada). Frente = -x, vidrio = +z

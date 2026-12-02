@@ -1,4 +1,4 @@
-//@@pieza ssd/stylos-stmssdm21b-512gb — la usa la opción 12
+//@@pieza ssd/stylos-stmssdm21b-512gb — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"ssd","nombre":"Stylos NV2 512 GB NVMe (STMSSDM21B)","formato":"M.2 2280","medidasMm":{"largo":80,"ancho":22,"fuente":"formato M.2 2280 (la foto de la caja dice «M.2 2280»)"},"fuentes":["https://www.cyberpuerta.mx/Computo-Hardware/Discos-Duros-SSD-NAS/SSD/SSD-Stylos-STMSSDM21B-NVMe-512GB-M-2-PCI-Express-3-0-2500-MB-s-Escritura-3000-MB-s-Lectura.html"],"fotos":["refs/productos/ssd-stylos-stmssdm21b-512gb/1.png","refs/productos/ssd-stylos-stmssdm21b-512gb/2.png","refs/productos/ssd-stylos-stmssdm21b-512gb/3.png"],"detalle":{"brand":"Stylos","model":"NV2","cap":"512GB","labelBg":"#f4f4f2","labelFg":"#16171a"}}
 // ══ SSD Stylos NV2 512 GB (M.2 2280, PCIe 3.0) según las fotos de Cyberpuerta (refs/productos/ssd-stylos-stmssdm21b-512gb/):
 //    placa negra, etiqueta blanca casi del largo de la placa con el logo de Stylos, «NV2» grande y una franja de colores

@@ -1,4 +1,4 @@
-//@@pieza audifonos/hyperx-cloudx-stinger-core — la usa la opción 12
+//@@pieza audifonos/hyperx-cloudx-stinger-core — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"audifonos","nombre":"Audífonos HyperX CloudX Stinger Core (con cable 3,5 mm)","medidasMm":{"fuente":"la ficha de Cyberpuerta no da medidas; forma aproximada de las fotos"},"fuentes":["https://www.cyberpuerta.mx/Audio-y-Video/Audio/Audifonos/HyperX-Audifonos-Gamer-con-Microfono-CloudX-Stinger-Core-Alambrico-3-5mm-para-Multiplataforma-Negro-Verde.html"],"fotos":["refs/productos/audifonos-hyperx-cloudx-stinger-core/1.jpg","refs/productos/audifonos-hyperx-cloudx-stinger-core/2.jpg","refs/productos/audifonos-hyperx-cloudx-stinger-core/3.jpg","refs/productos/audifonos-hyperx-cloudx-stinger-core/4.png"],"detalle":{"type":"over","color":1118996,"accent":3125836,"pad":1447963,"band":1316379,"mic":true,"cable":true}}
 // ══ HyperX CloudX Stinger Core (versión de cable, negro con verde): forma aproximada (la tienda no da medidas).
 //    Según las fotos de Cyberpuerta (refs/productos/audifonos-hyperx-cloudx-stinger-core/): copas ovaladas negras, aro verde

@@ -1,4 +1,4 @@
-//@@pieza disipador/amd-wraith-stealth — la usan las opciones 1 a 6
+//@@pieza disipador/amd-wraith-stealth — la usa la opción 1 (el ejemplo de este repositorio)
 //@@datos {"tipo":"disipador","nombre":"AMD Wraith Stealth","clase":"aire","zocalos":["AM4"],"medidasMm":{"alto":54,"fuente":"LANOC Reviews"},"fuentes":["https://lanoc.org/review/cases-and-cooling/"],"fotos":["refs/cooler/w46.jpg","refs/cooler/w47.jpg","refs/cooler/w48.jpg","refs/cooler/w53.jpg"],"nota":"viene en la caja del Ryzen 5 5600GT; en las opciones 1 y 6 se muestra como el que trae el Ryzen 5 5600"}
 // ── Disipador AMD Wraith Stealth, según las fotos de LANOC Reviews (refs/cooler/, lanoc.org «Ryzen ITX cooler roundup», consultada el 27/11/2026):
 //    54 mm de alto (LANOC), disipador redondo de aletas radiales de aluminio con núcleo macizo (unos 23 mm de alto en la foto de costado),

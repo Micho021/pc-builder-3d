@@ -1,4 +1,4 @@
-//@@pieza gabinete/antec-cx200m-elite-rgb — la usan las opciones 1
+//@@pieza gabinete/antec-cx200m-elite-rgb — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"gabinete","nombre":"Antec CX200M Elite Black RGB","medidasMm":{"fondo":350,"ancho":210,"alto":392,"fuente":"ficha oficial de Antec"},"fuentes":["https://pcmastersbogota.com.co/producto/antec-cx200m-elite-black-rgb/"],"fotos":["refs/productos/opcion-1-case.png"],"anclas":{"OFF":[-11.5,-13,0],"FUENTE":[-181,0],"ranuras":4}}
 // ══ GABINETE Antec CX200M RGB Elite: 350 (prof.) × 210 (ancho) × 392 (alto) mm (ficha oficial de Antec).
 // Frente = -x, vidrio izquierdo = +z. Vidrio templado en el frente y el lado izquierdo, unidos sin marco.

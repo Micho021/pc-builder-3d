@@ -1,4 +1,4 @@
-//@@pieza ram/dtechco-ddr4-2666-2x8 — la usa la opción 10
+//@@pieza ram/dtechco-ddr4-2666-2x8 — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"ram","nombre":"2 × DTECHCO 8 GB DDR4-2666 (escritorio)","memoria":"DDR4","modulos":2,"medidasMm":{"largo":133.35,"alto":"31,25 (alto estándar de un DIMM sin disipador)","fuente":"largo DIMM estándar"},"fuentes":["https://mundotechcolombia.com/producto/memoria-ram-dtechco-ddr4-8gb-2666mhz-1-2v-escritorio/"],"fotos":["refs/productos/ram-dtechco-ddr4-2666-8gb/mundotech-1.webp","refs/productos/ram-dtechco-ddr4-2666-8gb/mundotech-2.webp"],"detalle":{"h":34,"color":1776671,"accent":3026997,"rgb":false,"brand":"DTECHCO","plain":true,"pcbOscura":true}}
 // ══ RAM 2 × DTECHCO 8 GB DDR4-2666 según las fotos de Mundo Tech Colombia (refs/productos/ram-dtechco-ddr4-2666-8gb/): el mismo módulo que
 //    el DDR4-3200 de la biblioteca (placa oscura, chips negros a la vista en las dos caras, etiqueta blanca «DTechCo»); cambia solo el texto de la etiqueta.

@@ -1,4 +1,4 @@
-//@@pieza monitor/aoc-22b35hm23 — la usan las opciones 3, 4, 5, 6
+//@@pieza monitor/aoc-22b35hm23 — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"monitor","nombre":"Monitor AOC 22B35HM23 21,5\" VA 120 Hz","fuentes":["https://speedlogic.com.co/tienda/monitores/monitor-led-aoc-22-va-full-hd-120hz-22b35hm23/"],"fotos":["refs/productos/opcion-3-monitor.jpg","refs/productos/opcion-4-monitor.jpg","refs/productos/opcion-5-monitor.jpg","refs/productos/opcion-6-monitor.jpg"]}
 // ══ MONITOR AOC 22B35HM23: 21,5" 16:9, pantalla de 476 × 268 mm (calculada de la diagonal).
 //    Base según la foto de Speed Logic (refs/productos/opcion-3-monitor.*): rectangular de esquinas redondeadas, unos 210 mm de ancho medidos contra la pantalla;

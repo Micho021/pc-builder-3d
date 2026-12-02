@@ -1,4 +1,4 @@
-//@@pieza board/gigabyte-x870e-aero-x3d-wood — la usan las opciones 7
+//@@pieza board/gigabyte-x870e-aero-x3d-wood — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"board","nombre":"Gigabyte X870E AERO X3D WOOD (TigerTech: «X870E Aero X Wood»)","formato":"ATX","zocalo":"AM5","memoria":"DDR5","ranurasRam":4,"medidasMm":{"ancho":305,"alto":244,"fuente":"formato ATX"},"fuentes":["https://tigercomputadores.com/producto/mother-gigabyte-x870e-aero-x-wood-am5/"],"fotos":["refs/board/gigabyte-x870e-aero-x3d-wood-tigertech.webp","refs/productos/opcion-7-mb.webp"],"anclas":{"cx":75,"cy":123,"RAM_X":[10,26],"M2":[40,72]},"detalle":{"W":244,"H":305,"am5":true,"dimm":4,"name":"X870E AERO","hs":14277598,"acc":15658734,"slot":15658732,"pcb":"#e8e9e7","wood":true,"ranurasIguales":true,"m2cover":true}}
 // ══ BOARD Gigabyte X870E AERO X3D WOOD (TigerTech la vende como «X870E Aero X Wood»): ATX 305 × 244 mm.
 //    Forma y colores según la foto del producto en TigerTech (tigercomputadores.com, consultada el 27/11/2026):

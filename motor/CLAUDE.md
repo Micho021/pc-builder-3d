@@ -43,4 +43,4 @@ Esta carpeta (`motor/`) arma páginas HTML de un PC con su modelo 3D (three.js *
 ## Cómo probar
 Chrome sin ventana: `chrome --headless=new --use-angle=swiftshader --enable-unsafe-swiftshader --virtual-time-budget=9000 --screenshot=… página.html`. Para capturar el 3D, inyectar antes de la página `requestAnimationFrame` con `setTimeout(33)` y `preserveDrawingBuffer:true`. Chrome headless no baja de 500 px de ancho: para celular, usar un iframe de 390 px. Pruebas en `pruebas/`: `prueba-piezas`, `prueba-accesible <página>`, `prueba-contraste`, `prueba-seguridad`, `prueba-panel`, `prueba-tienda`.
 
-Nota: la skill menciona algunos archivos del proyecto original que no están en este repositorio (por ejemplo `build.sh` con varias opciones o `pruebas/prueba-pc-nuevo.mjs`); aquí manda lo que dice este archivo.
+Nota: la skill nació en un proyecto con más opciones de PC; si menciona algún archivo que no está en este repositorio, manda lo que dice este archivo.

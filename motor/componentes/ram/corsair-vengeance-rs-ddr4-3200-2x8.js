@@ -1,4 +1,4 @@
-//@@pieza ram/corsair-vengeance-rs-ddr4-3200-2x8 — la usan las opciones 1
+//@@pieza ram/corsair-vengeance-rs-ddr4-3200-2x8 — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"ram","nombre":"Corsair Vengeance RS 16 GB (2×8) DDR4-3200 RGB","memoria":"DDR4","modulos":2,"medidasMm":{"largo":133.35,"alto":44,"fuente":"largo DIMM estándar; alto aproximado"},"fuentes":["https://pcmastersbogota.com.co/producto/corsair-vegeance-rs-2x8-16gb-ddr4-argb/"],"fotos":["refs/productos/opcion-1-ram.webp"],"detalle":{"h":44,"color":1447706,"accent":3816514,"rgb":true,"brand":"CORSAIR VENGEANCE RS"}}
 // ══ RAM Corsair Vengeance RS 2 × 8 GB en A2 y B2, con barra de luz RGB arriba (altura aproximada)
 //    Va en las ranuras RAM_X de la board.

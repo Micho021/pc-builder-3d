@@ -1,4 +1,4 @@
-//@@pieza ssd/samsung-9100-pro-2tb — la usan las opciones 7
+//@@pieza ssd/samsung-9100-pro-2tb — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"ssd","nombre":"Samsung 9100 Pro 2 TB NVMe PCIe 5.0","formato":"M.2 2280","medidasMm":{"largo":80,"ancho":22,"fuente":"formato M.2 2280"},"fuentes":["https://tigercomputadores.com/producto/disco-ssd-2tb-samsung-9100-pro-nvme/"],"fotos":["refs/productos/opcion-7-ssd.webp"],"detalle":{"brand":"SAMSUNG","model":"9100 PRO","cap":"2 TB","labelBg":"#141516","labelFg":"#f0f0f0"}}
 // ══ SSD Samsung 9100 Pro 2 TB (M.2 2280)
 //    Va en el M.2 de la board (M2).

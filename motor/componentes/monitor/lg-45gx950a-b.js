@@ -1,4 +1,4 @@
-//@@pieza monitor/lg-45gx950a-b — la usan las opciones 7
+//@@pieza monitor/lg-45gx950a-b — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"monitor","nombre":"Monitor LG UltraGear OLED 45\" 5K2K curvo (45GX950A-B)","fuentes":["https://speedlogic.com.co/tienda/monitores/monitor-oled-lg-45-wuhd-curvo-5k2k-003ms-330hz-45gx950a-b/"],"fotos":["refs/productos/opcion-7-monitor.jpg"]}
 // ══ monitor LG 45GX950A: OLED 44,5" curvo 800R (cóncavo: los bordes van hacia el usuario), 991,6 mm de ancho (forma aproximada)
 //    Escena de la opción 7: a la derecha del gabinete; formas aproximadas, medidas de las fichas.

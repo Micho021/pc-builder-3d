@@ -52,4 +52,4 @@ cerrarGabinete();
 ## Comprobar
 - `node pruebas/prueba-piezas.mjs <tipo> [opciones]`: que la pieza funcione en otras escenas.
 - `node herramientas/huella-escenas.mjs guardar|comparar <archivo>`: para reorganizar código sin cambiar lo que se ve.
-- Una captura con `pruebas/t4.mjs` para mirar el resultado (una o pocas: cada imagen consume bastante).
+- Una captura en Chrome sin ventana (ver «Cómo probar» en `motor/CLAUDE.md`) para mirar el resultado (una o pocas: cada imagen consume bastante).

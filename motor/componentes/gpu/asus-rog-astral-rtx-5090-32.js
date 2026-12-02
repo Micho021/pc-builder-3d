@@ -1,4 +1,4 @@
-//@@pieza gpu/asus-rog-astral-rtx-5090-32 — la usa la opción 7
+//@@pieza gpu/asus-rog-astral-rtx-5090-32 — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"gpu","nombre":"ASUS ROG Astral GeForce RTX 5090 OC 32 GB","medidasMm":{"largo":357.6,"alto":149.3,"grosor":76},"ventiladores":3,"conector":"16 pines","fuentes":["https://speedlogic.com.co/tienda/tarjetas-graficas/nvidia/tarjeta-de-video-nvidia-geforce-asus-rog-astral-rtx-5090-oc-32-gigas/"],"fotos":["refs/productos/opcion-7-gpu.png"],"detalle":{"L":357.6,"H":149.3,"T":76,"fans":3,"conn":16,"brand":"ROG","edge":"ROG ASTRAL · GeForce RTX 5090","hub":"ROG","accent":13225169,"rgb":16732064,"blades":11,"style":"astral"}}
 // ══ GPU ASUS ROG Astral RTX 5090 OC: 357,6 × 149,3 × 76 mm, 3,8 ranuras (ficha de Speed Logic), 3 ventiladores, 1 conector de 16 pines
 const gL=357.6,gx1=178,gx0=gx1-gL,gz0=zb,gz1=zb+149.3,gyT=41.6,gyB=gyT-76,fz=zb+78,fxs=[gx0+64,gx0+gL/2,gx1-64];

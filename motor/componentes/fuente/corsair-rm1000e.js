@@ -1,4 +1,4 @@
-//@@pieza fuente/corsair-rm1000e — la usan las opciones 7
+//@@pieza fuente/corsair-rm1000e — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"fuente","nombre":"Corsair RM1000e 1000 W ATX 3.0","formato":"ATX","medidasMm":{"ancho":150,"alto":86,"largo":160,"fuente":"ancho y alto ATX; largo aproximado"},"fuentes":["https://tigercomputadores.com/producto/fuente-corsair-1000w-rm1000e-cybenetics-gold-atx-3-0/"],"fotos":["refs/productos/opcion-7-psu.jpg"],"detalle":{"L":160,"brand":"CORSAIR RM1000e","watt":"1000 W","cert":"80 Plus Gold","amps":83,"modular":true}}
 // ══ FUENTE Corsair RM1000e: 150 (ancho) × 86 (alto) × 160 (largo) mm (largo aproximado), modular, bajo la cubierta
 //    Va en la bahía del gabinete: FUENTE = [y del piso de la fuente, z del centro]. Define py0, py1, px0, pz0 y pz1 (los usan cables y pared trasera).

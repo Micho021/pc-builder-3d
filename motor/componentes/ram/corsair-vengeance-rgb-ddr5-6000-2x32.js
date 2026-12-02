@@ -1,4 +1,4 @@
-//@@pieza ram/corsair-vengeance-rgb-ddr5-6000-2x32 — la usan las opciones 7
+//@@pieza ram/corsair-vengeance-rgb-ddr5-6000-2x32 — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"ram","nombre":"Corsair Vengeance RGB DDR5 64 GB (2 × 32 GB) 6000 MHz","memoria":"DDR5","modulos":2,"medidasMm":{"largo":133.35,"alto":44,"fuente":"largo DIMM estándar; alto aproximado"},"fuentes":["https://speedlogic.com.co/tienda/memorias-ram/kit-ddr5-64g-6000-corsair-vengeance-rgb-32x2/"],"fotos":["refs/productos/opcion-7-ram.jpg"],"detalle":{"h":44,"color":1447706,"accent":3816514,"rgb":true,"brand":"CORSAIR VENGEANCE","ddr5":true}}
 // ══ RAM 2 × Corsair Vengeance RGB DDR5 32 GB (altura y diseño aproximados), barra RGB
 //    Va en las ranuras RAM_X de la board.

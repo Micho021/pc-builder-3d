@@ -1,4 +1,4 @@
-//@@pieza gpu/msi-rtx-5060-shadow-2x-8 — la usa la opción 2
+//@@pieza gpu/msi-rtx-5060-shadow-2x-8 — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"gpu","nombre":"MSI GeForce RTX 5060 Shadow 2X OC 8 GB","medidasMm":{"largo":197,"alto":120,"grosor":40},"ventiladores":2,"conector":"8 pines","fuentes":["https://speedlogic.com.co/tienda/tarjetas-graficas/nvidia/tarjeta-de-video-msi-geforce-rtx-5060-shadow-2x-oc-8-gigas/"],"fotos":["refs/productos/opcion-2-gpu-rtx5060-shadow.png"],"detalle":{"L":197,"H":120,"T":40,"fans":2,"conn":8,"brand":"MSI","edge":"GeForce RTX 5060 SHADOW 2X","hub":"MSI","accent":3816770,"style":"ventus"}}
 // ══ GPU MSI RTX 5060 Shadow 2X OC 8G: 197 × 120 × 40 mm, 2 ventiladores, 1 conector de 8 pines (ficha de Speed Logic).
 //    Forma y color según su foto (refs/productos/opcion-2-gpu-rtx5060-shadow.png): toda negra, compacta, placa trasera metálica

@@ -1,4 +1,4 @@
-//@@pieza mouse/logitech-g203-blanco — la usa la opción 14
+//@@pieza mouse/logitech-g203-blanco — la usa la opción 1 (el ejemplo de este repositorio)
 //@@datos {"tipo":"mouse","nombre":"Mouse Logitech G203 LIGHTSYNC blanco (con cable)","medidasMm":{"largo":116.6,"ancho":62.15,"alto":38.2,"fuente":"ficha de Logitech: 116,6 × 62,15 × 38,2 mm, 85 g, cable de 2,1 m"},"fuentes":["https://www.newegg.com/logitech-910-005791-g203-lightsync-usb-wired/p/N82E16826197391","https://logitechg.com/en-sa/products/gaming-mice/g203-lightsync-rgb-gaming-mouse.html"],"fotos":["refs/productos/mouse-logitech-g203-blanco/01.jpg","refs/productos/mouse-logitech-g203-blanco/02.jpg","refs/productos/mouse-logitech-g203-blanco/04.jpg"],"detalle":{"kind":"g203","L":116.6,"W":62.15,"H":38.2,"name":"G203","color":15592942}}
 // ══ Logitech G203 LIGHTSYNC blanco (910-005791): la misma forma «g203» de mouseModel que la versión negra (mismo producto, otro color).
 //    Color según las fotos de Newegg (refs/productos/mouse-logitech-g203-blanco/): cuerpo blanco grisáceo mate, rueda gris,

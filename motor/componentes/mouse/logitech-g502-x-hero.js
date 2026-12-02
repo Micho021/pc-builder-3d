@@ -1,4 +1,4 @@
-//@@pieza mouse/logitech-g502-x-hero — la usa la opción 2 (desde el 30/11/2026)
+//@@pieza mouse/logitech-g502-x-hero — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"mouse","nombre":"Mouse Logitech G502 X Hero (con cable)","fuentes":["https://speedlogic.com.co/tienda/mouse/mouse-gamer-logitech-g502-x-hero/"],"fotos":["refs/productos/mouse-logitech-g502-x-hero/1.png","refs/productos/mouse-logitech-g502-x-hero/2.png","refs/productos/mouse-logitech-g502-x-hero/3.png","refs/productos/mouse-logitech-g502-x-hero/4.png"],"detalle":{"kind":"g502","L":132,"W":75,"H":40,"name":"G502 X","color":1316119}}
 // ══ Logitech G502 X Hero (con cable): usa el modelo del G502 HERO; las fotos de Speed Logic (refs/productos/mouse-logitech-g502-x-hero/)
 //    muestran la misma silueta (apoyo del pulgar, botones laterales, rueda) con detalles distintos. Medidas del G502 HERO, aproximadas para el G502 X.

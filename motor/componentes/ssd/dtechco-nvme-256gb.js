@@ -1,4 +1,4 @@
-//@@pieza ssd/dtechco-nvme-256gb — la usa la opción 10
+//@@pieza ssd/dtechco-nvme-256gb — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"ssd","nombre":"DTECHCO M.2 NVMe 256 GB","formato":"M.2 2280","medidasMm":{"largo":80,"ancho":22,"fuente":"formato M.2 2280 (ficha de Mundo Tech: «SSD DTechCo M.2 NVMe PCIe formato 2280 de 256GB»)"},"fuentes":["https://mundotechcolombia.com/producto/discos-solidos-nvme-pcie-256gb/"],"fotos":["refs/productos/ssd-dtechco-nvme-256gb/mundotech-1.webp"],"detalle":{"brand":"DTechCo","model":"SOLID STATE DRIVE","cap":"256GB","etiqueta":"dtechco","labelLeftBg":"#451f80","labelBg":"#f7f8fa","labelFg":"#13151b"}}
 // ══ SSD DTECHCO M.2 NVMe 256 GB (M.2 2280) según la foto de Mundo Tech Colombia (refs/productos/ssd-dtechco-nvme-256gb/mundotech-1.webp):
 //    placa negra, contactos dorados en un extremo y una etiqueta que tapa casi todo el largo (de ~6 a ~76 mm desde los contactos, medido sobre la foto).

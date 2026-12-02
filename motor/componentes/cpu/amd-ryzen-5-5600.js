@@ -1,4 +1,4 @@
-//@@pieza cpu/amd-ryzen-5-5600 — la usan las opciones 1, 6
+//@@pieza cpu/amd-ryzen-5-5600 — la usa la opción 1 (el ejemplo de este repositorio)
 //@@datos {"tipo":"cpu","nombre":"AMD Ryzen 5 5600","zocalo":"AM4","medidasMm":{"ancho":40,"largo":40,"fuente":"paquete AM4 estándar"},"fuentes":["https://tigercomputadores.com/producto/procesador-amd-ryzen-5-5600-am4/"],"fotos":["refs/productos/opcion-1-cpu.webp","refs/productos/opcion-6-cpu.webp"],"detalle":{"am5":false,"l1":"RYZEN 5","l2":"5600","wraith":true}}
 // ══ PROCESADOR AMD Ryzen 5 5600 (AM4). Va centrado en el zócalo de la board (cx, cy).
 // ── procesador AM4 (PGA: pines dorados abajo): paquete de 40 × 40 mm (medida estándar), tapa metálica y placa base del chip

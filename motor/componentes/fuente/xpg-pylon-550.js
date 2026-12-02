@@ -1,4 +1,4 @@
-//@@pieza fuente/xpg-pylon-550 — la usa la opción 12
+//@@pieza fuente/xpg-pylon-550 — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"fuente","nombre":"XPG PYLON 550W 80 Plus Bronze","formato":"ATX","medidasMm":{"ancho":150,"alto":86,"largo":140,"fuente":"ficha de XPG: 140 × 150 × 86 mm (Tom's Hardware da 85 mm de alto)"},"fuentes":["https://pcmig.com.mx/producto/fuente-de-poder-xpg-pylon-550w-80-plus-bronze-24-pin-atx-120mm/","https://www.xpg.com/en/xpg/670?tab=spec","https://www.tomshardware.com/reviews/xpg-pylon-550w-power-supply-review"],"fotos":["refs/productos/fuente-xpg-pylon-550/1.png","refs/productos/fuente-xpg-pylon-550/2.png","refs/productos/fuente-xpg-pylon-550/3.png"],"detalle":{"L":140,"brand":"XPG PYLON","watt":"550 W","cert":"80 Plus Bronze","amps":45.5,"modular":false}}
 // ══ FUENTE XPG PYLON 550W: 150 (ancho) × 86 (alto) × 140 (largo) mm (ficha de XPG), cables fijos (no modular, Tom's Hardware),
 //    ventilador de 120 mm. Según las fotos de PCMIG (refs/productos/fuente-xpg-pylon-550/): caja negra mate, rejilla con

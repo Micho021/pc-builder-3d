@@ -1,4 +1,4 @@
-//@@pieza ssd/patriot-p300-512gb — la usan las opciones 2, 3, 4
+//@@pieza ssd/patriot-p300-512gb — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"ssd","nombre":"Patriot P300 512 GB NVMe","formato":"M.2 2280","medidasMm":{"largo":80,"ancho":22,"fuente":"formato M.2 2280"},"fuentes":["https://speedlogic.com.co/tienda/unidades-ssd/m-2-nvme/unidad-de-estado-solido-m-2-512gb-patriot-p300-pcle-gen-3x4-1700-x-1100/"],"fotos":["refs/productos/opcion-2-ssd.png","refs/productos/opcion-3-ssd.png","refs/productos/opcion-4-ssd.png"],"detalle":{"brand":"PATRIOT","model":"P300","cap":"512 GB","labelBg":"#f3f3f1","labelFg":"#111111"}}
 // ══ SSD Patriot P300 512 GB (M.2 2280)
 //    Va en el M.2 de la board (M2).

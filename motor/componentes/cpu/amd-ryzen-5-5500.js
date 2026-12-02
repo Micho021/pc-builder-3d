@@ -1,4 +1,4 @@
-//@@pieza cpu/amd-ryzen-5-5500 — la usa la opción 11
+//@@pieza cpu/amd-ryzen-5-5500 — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"cpu","nombre":"AMD Ryzen 5 5500","zocalo":"AM4","traeDisipador":true,"medidasMm":{"ancho":40,"largo":40,"fuente":"paquete AM4 estándar (Impulso Gamer: «40 × 40 mm (aprox.)»)"},"fuentes":["https://www.impulsogamer.com/tienda/ryzen-5-5500/"],"fotos":["refs/productos/cpu-amd-ryzen-5-5500/1.jpeg"],"detalle":{"am5":false,"l1":"RYZEN 5","l2":"5500","wraith":true}}
 // ══ PROCESADOR AMD Ryzen 5 5500 (AM4). Va centrado en el zócalo de la board (cx, cy). Trae disipador Wraith Stealth (ficha de Impulso Gamer).
 // La foto de Impulso Gamer muestra la caja «RYZEN 5 · 5000 SERIES» con el chip visible por la ventana: tapa plateada AM4 estándar.

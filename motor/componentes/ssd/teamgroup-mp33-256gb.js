@@ -1,4 +1,4 @@
-//@@pieza ssd/teamgroup-mp33-256gb — la usa la opción 11
+//@@pieza ssd/teamgroup-mp33-256gb — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"ssd","nombre":"Teamgroup MP33 256 GB NVMe (OEM)","formato":"M.2 2280","medidasMm":{"largo":80,"ancho":22,"fuente":"formato M.2 2280 (Speed Logic: «(M2) Nvme 256gb Teamgroup Gen3»)"},"fuentes":["https://speedlogic.com.co/tienda/unidades-ssd/m-2-nvme/unidad-de-estado-solido-ssd-m2-nvme-256gb-teamgroup-gen3-2200x1200-oem/"],"fotos":["refs/productos/ssd-teamgroup-256gb-oem/1.png"],"detalle":{"brand":"TEAMGROUP","model":"MP33","cap":"256GB","etiqueta":"teamgroup","pcb":"#2c5590"}}
 // ══ SSD Teamgroup MP33 256 GB (M.2 2280). Va en el M.2 de la board (M2).
 // Según la foto de Speed Logic (refs/productos/ssd-teamgroup-256gb-oem/1.png): PCB azul; etiqueta de ~10 a ~92 % del largo con una franja negra

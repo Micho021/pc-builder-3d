@@ -13,7 +13,7 @@ Regla de siempre: ninguna medida inventada. Lo que sale de una ficha lleva su fu
 3. **Si la tienda bloquea la lectura** (Amazon, Alkosto, Homecenter, Falabella a veces): pedir a la persona las fotos de la página y los datos que falten (medidas, existencias). No seguir con medidas supuestas.
 4. **Mirar las fotos juntas** en una hoja (HTML con las imágenes en grilla → captura con Chrome) y anotar lo característico: colores, franjas, logos y textos visibles, forma de la carcasa, qué se ve por arriba (aletas, tubos), placa trasera.
 
-Herramientas: `refs-bajar.mjs` (foto principal de cada pieza de los JSON), `curl` para galerías completas.
+Herramientas: `herramientas/refs-galeria.mjs <carpeta> <url>` (galería de fotos de un producto, con su `fuentes.json`), `curl` para fotos sueltas.
 
 ## 2. Forma estándar de una pieza de la biblioteca
 

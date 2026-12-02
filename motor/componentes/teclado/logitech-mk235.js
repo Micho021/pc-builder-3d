@@ -1,4 +1,4 @@
-//@@pieza teclado/logitech-mk235 — la usan las opciones 3, 4
+//@@pieza teclado/logitech-mk235 — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"teclado","nombre":"Combo Logitech MK235 (teclado + mouse inalámbricos)","fuentes":["https://speedlogic.com.co/tienda/combos-perifericos/combo-logitech-teclado-mouse-mk235-inalambrico/"],"fotos":["refs/productos/opcion-3-kb.png","refs/productos/opcion-3-mouse.png","refs/productos/opcion-4-kb.png","refs/productos/opcion-4-mouse.png"],"detalle":{"W":435.5,"D":137.5,"H":20.5,"layout":"full","color":2303272,"keyColor":1776928,"slim":true,"brand":"logitech"}}
 // ══ TECLADO del combo Logitech MK235: 435,5 × 137,5 × 20,5 mm (ficha de Speed Logic), membrana, tamaño completo,
 //    perfil bajo y sin luces. Distribución española (la ficha no indica el idioma)

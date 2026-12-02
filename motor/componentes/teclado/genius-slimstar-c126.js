@@ -1,4 +1,4 @@
-//@@pieza teclado/genius-slimstar-c126 — la usan las opciones 5, 6
+//@@pieza teclado/genius-slimstar-c126 — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"teclado","nombre":"Combo Genius SlimStar C126 (teclado + mouse con cable)","fuentes":["https://tigercomputadores.com/producto/combo-teclado-y-mouse-genius-slimstar-c126/"],"fotos":["refs/productos/opcion-5-kb.img","refs/productos/opcion-5-mouse.img","refs/productos/opcion-6-kb.img","refs/productos/opcion-6-mouse.img"],"detalle":{"W":295,"D":115,"H":15,"layout":"full","color":1316119,"keyColor":1710878,"slim":true,"brand":"GENIUS"}}
 // ══ TECLADO del combo Genius SlimStar C126: 295 × 115 × 15 mm (ficha de TigerTech), compacto, sin bloque numérico (distribución aproximada),
 //    perfil bajo y sin luces. Distribución española (la ficha no indica el idioma)

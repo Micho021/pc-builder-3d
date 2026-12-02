@@ -1,4 +1,4 @@
-//@@pieza monitor/acer-aopen-24kg1y-x3 — la usa la opción 14
+//@@pieza monitor/acer-aopen-24kg1y-x3 — la usa la opción 1 (el ejemplo de este repositorio)
 //@@datos {"tipo":"monitor","nombre":"Monitor Acer AOpen 24KG1Y X3bip 23,8\" 200 Hz","medidasMm":{"ancho":null,"alto":null,"fondo":null,"fuente":"Newegg y Acer no publican las medidas exteriores de este modelo (consultado el 1 dic 2026): solo el área visible sale de la ficha (23,8\" en 16:9 = 527 × 296 mm); marcos, soporte y base: aproximados, de las fotos"},"fuentes":["https://www.newegg.com/p/N82E16824011533"],"fotos":["refs/productos/monitor-acer-aopen-24kg1y-x3/05.png","refs/productos/monitor-acer-aopen-24kg1y-x3/07.png","refs/productos/monitor-acer-aopen-24kg1y-x3/11.png","refs/productos/monitor-acer-aopen-24kg1y-x3/13.png"]}
 // ══ Acer AOpen 24KG1Y X3bip (UM.QX1AA.310): 23,8" IPS 1920 × 1080, 200 Hz, solo inclinación, VESA 100 × 100 (ficha de Newegg).
 //    Según las fotos de Newegg (refs/productos/monitor-acer-aopen-24kg1y-x3/): marcos delgados arriba y a los lados, franja inferior

@@ -1,4 +1,4 @@
-//@@pieza wifi/tp-link-archer-t2u — la usan las opciones 3, 4
+//@@pieza wifi/tp-link-archer-t2u — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"wifi","nombre":"Adaptador WiFi USB TP-Link Archer T2U AC600","medidasMm":null,"fuentes":["https://speedlogic.com.co/tienda/redes/adaptador-inalambrico-usb-tplk-archer-t2u-ac600-1ant/"],"fotos":["refs/productos/opcion-3-wifi.png","refs/productos/opcion-4-wifi.png","refs/productos/opcion-9-wifi.png"]}
 // ══ ADAPTADOR WIFI USB conectado en un puerto USB trasero
 grupo('wifi');

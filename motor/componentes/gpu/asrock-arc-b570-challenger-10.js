@@ -1,4 +1,4 @@
-//@@pieza gpu/asrock-arc-b570-challenger-10 — la usa la opción 6
+//@@pieza gpu/asrock-arc-b570-challenger-10 — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"gpu","nombre":"ASRock Intel Arc B570 Challenger 10 GB OC","medidasMm":{"largo":248,"alto":130,"grosor":42},"ventiladores":2,"conector":"8 pines","fuentes":["https://enjoyvideogames.com.co/product/tarjeta-de-video-asrock-challenger-arc-b570-10gb-oc-2/"],"fotos":["refs/productos/opcion-6-gpu.jpg"],"detalle":{"L":248,"H":130,"T":42,"fans":2,"conn":8,"brand":"ASRock","edge":"Intel Arc B570 CHALLENGER","hub":"ASRock","accent":8028296,"style":"challenger"}}
 // ══ GPU ASRock Intel Arc B570 Challenger 10GB OC: 248 × 130 × 42 mm (Tom's Hardware), 2 ventiladores, 1 conector de 8 pines
 const gx1=178,gx0=gx1-248,gz0=zb,gz1=zb+130,gyB=2,gyT=41.6,fz=zb+66,fxs=[gx0+64,gx0+184];

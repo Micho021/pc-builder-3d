@@ -3,7 +3,7 @@
 Se arma con la carpeta `motor/` del repositorio https://github.com/Micho021/pc-builder-3d (si no está en este computador, clonarlo con `git clone https://github.com/Micho021/pc-builder-3d` y trabajar desde su carpeta `motor/`) (three.js r128: no actualizarlo).
 
 ## Archivos de una opción
-- `builds/opcion-N.json`: todos los datos. Usar como modelo `builds/opcion-6.json`. Campos: `titulo`, `eyebrow`, `h1`, `preciosConsultados`, `totalTexto`, `pago` (si la tienda cobra distinto según la forma de pago), `grupos`, `piezas` (id, name, store, price, pt, d, url, st), `etiquetas`, `consumo` (vatios por pieza, con fuente en las notas), `compatibilidad`, `conexiones`, `detalle` (lo que dibuja el visor; copiar el `detalle` de la ficha de cada pieza), `rendimiento` (qué procesador y gráfica buscar en `datos/passmark.json`), `primerEncendido` y `notas`.
+- `builds/opcion-N.json`: todos los datos. Usar como modelo `builds/opcion-1.json`. Campos: `titulo`, `eyebrow`, `h1`, `preciosConsultados`, `totalTexto`, `pago` (si la tienda cobra distinto según la forma de pago), `grupos`, `piezas` (id, name, store, price, pt, d, url, st), `etiquetas`, `consumo` (vatios por pieza, con fuente en las notas), `compatibilidad`, `conexiones`, `detalle` (lo que dibuja el visor; copiar el `detalle` de la ficha de cada pieza), `rendimiento` (qué procesador y gráfica buscar en `datos/passmark.json`), `primerEncendido` y `notas`.
 - `escenas/opcion-N.js`: la escena (ver escena-3d.md).
 - PassMark nuevo: agregarlo a `datos/passmark.json`, con su enlace.
 - Control de calidad (paso 3b): cada pieza puede llevar `"q": {"tipo":"ok|info|alerta","texto":"…","fuentes":[["nombre","url"]]}`; la plantilla lo dibuja debajo de la pieza. Ver [control-de-calidad.md](control-de-calidad.md).
@@ -11,10 +11,10 @@ Se arma con la carpeta `motor/` del repositorio https://github.com/Micho021/pc-b
 ## Generar y probar
 1. `node herramientas/generar.mjs N` → `pc-opcion-N.html` (plantilla + escena + datos).
 2. El primer encendido sale de `primerEncendido` del JSON (placa, tecla de arranque `boot`, perfil de la RAM `prof`, tipo de gráfica `gpu`: nvidia/amd/arc/igpu, y frecuencia del monitor `hz`). No hay que tocar la plantilla.
-3. Probar en Chrome sin ventana: `pruebas/t4.mjs` saca una captura con una acción. Revisar que no haya errores, que la escena se vea bien, que el visor de detalle abra cada pieza y que funcionen el ensamblado y las conexiones.
-4. La página principal de 9 opciones (`pc-opciones.html`) se arma con `./build.sh`. Una opción nueva fuera de esas 9 se entrega como su propia página (`pc-opcion-N.html`). Antes de publicarla, comprobar que funcione sola.
+3. Probar en Chrome sin ventana: ver «Cómo probar» en `motor/CLAUDE.md`. Revisar que no haya errores, que la escena se vea bien, que el visor de detalle abra cada pieza y que funcionen el ensamblado y las conexiones.
+4. Cada PC nuevo se entrega como su propia página (`pc-opcion-N.html`); `./build.sh` solo arma la del ejemplo (`../index.html`). Antes de publicarla, comprobar que funcione sola.
 
-**Ensayo antes de entregar:** `node pruebas/prueba-pc-nuevo.mjs` arma un PC de prueba solo con JSON y escena (como hace la skill) y comprueba la página en español, en francés y con tienda, con el PDF. Si falla, el problema está en el motor y hay que arreglarlo antes de seguir.
+**Ensayo antes de entregar:** abrir la página en Chrome sin ventana y revisar que no haya errores; `node pruebas/prueba-accesible.mjs pc-opcion-N.html` y, si hay piezas nuevas, `node pruebas/prueba-piezas.mjs <tipo> N`. Si falla, el problema está en el motor y hay que arreglarlo antes de seguir.
 
 ## Lo que la persona quiere en la página (mantener)
 - Panel de consumo y costo de la luz.

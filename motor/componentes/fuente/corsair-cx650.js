@@ -1,4 +1,4 @@
-//@@pieza fuente/corsair-cx650 — la usan las opciones 2, 3, 4, 5, 6
+//@@pieza fuente/corsair-cx650 — la usa la opción 1 (el ejemplo de este repositorio)
 //@@datos {"tipo":"fuente","nombre":"Corsair CX650 80 Plus Bronze","formato":"ATX","medidasMm":{"ancho":150,"alto":86,"largo":125,"fuente":"ficha de Speed Logic: 150 × 86 × 125 mm"},"fuentes":["https://speedlogic.com.co/tienda/fuentes/fuente-corsair-650w-80-plus-cx650/"],"fotos":["refs/productos/opcion-2-psu.png","refs/productos/opcion-3-psu.png","refs/productos/opcion-4-psu.png","refs/productos/opcion-5-psu.png","refs/productos/opcion-6-psu.png"],"detalle":{"L":125,"brand":"CORSAIR CX650","watt":"650 W","cert":"80 Plus Bronze","amps":54,"modular":false}}
 // ══ FUENTE Corsair CX650: 150 (ancho) × 86 (alto) × 125 (largo) mm, no modular, bajo la cubierta
 //    Va en la bahía del gabinete: FUENTE = [y del piso de la fuente, z del centro]. Define py0, py1, px0, pz0 y pz1 (los usan cables y pared trasera).

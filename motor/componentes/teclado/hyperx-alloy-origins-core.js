@@ -1,4 +1,4 @@
-//@@pieza teclado/hyperx-alloy-origins-core — la usan las opciones 2
+//@@pieza teclado/hyperx-alloy-origins-core — la usa la opción 1 (el ejemplo de este repositorio)
 //@@datos {"tipo":"teclado","nombre":"Teclado HyperX Alloy Origins Core (TKL mecánico)","fuentes":["https://www.amazon.com/dp/B07YMHGP86"],"fotos":["refs/entrantes/op2-teclado-alloy-origins-core.png"],"detalle":{"W":360,"D":133,"H":37,"layout":"tkl","color":1974308,"alu":true,"rgb":true,"cable":true,"brand":"HyperX"},"fotosNota":"fotos que pasó la persona (Amazon bloquea la lectura automática)"}
 // ══ HyperX Alloy Origins Core: placa de aluminio, RGB
 //    Periféricos de gama media (Amazon). Formas aproximadas; medidas con "≈" donde no se pudo leer la ficha

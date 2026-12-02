@@ -1,4 +1,4 @@
-//@@pieza audifonos/logitech-h111 — la usan las opciones 3, 4, 5, 6
+//@@pieza audifonos/logitech-h111 — la usa la opción 1 (el ejemplo de este repositorio)
 //@@datos {"tipo":"audifonos","nombre":"Diadema Logitech H111","fuentes":["https://speedlogic.com.co/tienda/diademas/diadema-logitech-h111/"],"fotos":["refs/productos/opcion-3-headset.png","refs/productos/opcion-4-headset.png","refs/productos/opcion-5-headset.png","refs/productos/opcion-6-headset.png"],"detalle":{"type":"onear","color":5922405,"accent":9080726,"band":10133672,"metal":true,"mic":true,"cable":true}}
 // ══ DIADEMA Logitech H111 (forma aproximada; la ficha no da medidas). Colores según su foto (refs/productos/opcion-3-headset.*):
 //    diadema y horquillas plateadas, copas gris oscuro, micrófono negro; diadema delgada, copas redondas

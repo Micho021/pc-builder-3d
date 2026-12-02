@@ -1,4 +1,4 @@
-//@@pieza gabinete/antec-vcx100m-elite — la usan las opciones 2, 3, 4, 5, 6
+//@@pieza gabinete/antec-vcx100m-elite — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"gabinete","nombre":"Antec VCX100M Elite","medidasMm":{"fondo":300,"ancho":195,"alto":390,"fuente":"ficha oficial de Antec (refs/case/fly4.png)"},"boards":["Micro-ATX","ITX"],"fuentes":["https://speedlogic.com.co/tienda/cajas/caja-antec-vcx100m-elite-vidrio-templado-5-rgb/"],"fotos":["refs/case/fly4.png","refs/case/flyer.png","refs/productos/opcion-4-case.jpg","refs/productos/opcion-3-case.jpg","refs/productos/opcion-5-case.jpg","refs/productos/opcion-6-case.jpg"],"anclas":{"OFF":[-36.5,-14,7.3],"FUENTE":[-179.8,-7],"ranuras":4}}
 // ══ GABINETE Antec VCX100M Elite: 300 (prof.) × 195 (ancho) × 390 (alto) mm (ficha de Speed Logic). Frente = -x, vidrio = +z (izquierda del gabinete)
 //    Anclas: OFF (dónde queda la board), FUENTE = [-179.8,-7] (bahía de la fuente). Las ranuras que tapa la gráfica las dice la escena (RANURAS_GRAFICA).

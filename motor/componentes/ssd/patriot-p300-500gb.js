@@ -1,4 +1,4 @@
-//@@pieza ssd/patriot-p300-500gb — la usan las opciones 5, 6
+//@@pieza ssd/patriot-p300-500gb — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"ssd","nombre":"Patriot P300 500 GB NVMe","formato":"M.2 2280","medidasMm":{"largo":80,"ancho":22,"fuente":"formato M.2 2280"},"fuentes":["https://tigercomputadores.com/producto/disco-ssd-500gb-patriot-p300-m2-nvme/"],"fotos":["refs/productos/opcion-5-ssd.webp","refs/productos/opcion-6-ssd.webp"],"detalle":{"brand":"PATRIOT","model":"P300","cap":"500 GB","labelBg":"#f3f3f1","labelFg":"#111111"}}
 // ══ SSD Patriot P300 500 GB (M.2 2280)
 //    Va en el M.2 de la board (M2).

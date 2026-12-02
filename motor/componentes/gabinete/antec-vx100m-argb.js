@@ -1,4 +1,4 @@
-//@@pieza gabinete/antec-vx100m-argb — la usa la opción 12
+//@@pieza gabinete/antec-vx100m-argb — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"gabinete","nombre":"Antec VX100M ARGB","medidasMm":{"fondo":325,"ancho":195,"alto":388,"fuente":"ficha de Solotodo (mismo SKU 0-761345-10175-2): «325 x 388 x 195 mm»"},"boards":["Micro-ATX","ITX"],"graficaMaxMm":275,"disipadorMaxMm":160,"fuentes":["https://www.cyberpuerta.mx/Computo-Hardware/Componentes/Gabinetes/Gabinete-Antec-VX100M-ARGB-Mini-Tower-Micro-ATX-Mini-ITX-USB-2-0-3-0-sin-Fuente-3-Ventiladores-Instalados-Negro.html","https://www.solotodo.cl/products/276688"],"fotos":["refs/productos/gabinete-antec-vx100m-argb/1.jpg","refs/productos/gabinete-antec-vx100m-argb/2.jpg"],"anclas":{"OFF":[-24,-14,7.3],"FUENTE":[-179,-7],"ranuras":4}}
 // ══ GABINETE Antec VX100M ARGB: 325 (prof.) × 195 (ancho) × 388 (alto) mm (ficha de Solotodo, mismo SKU que Cyberpuerta).
 // Forma según las 2 fotos de Cyberpuerta (refs/productos/gabinete-antec-vx100m-argb/): frente entero de malla perforada con

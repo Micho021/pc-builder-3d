@@ -1,4 +1,4 @@
-//@@pieza ssd/kingston-nv3-1tb — la usan las opciones 1
+//@@pieza ssd/kingston-nv3-1tb — la usa la opción 1 (el ejemplo de este repositorio)
 //@@datos {"tipo":"ssd","nombre":"Kingston NV3 1 TB NVMe","formato":"M.2 2280","medidasMm":{"largo":80,"ancho":22,"fuente":"formato M.2 2280"},"fuentes":["https://tigercomputadores.com/producto/disco-ssd-1tb-kingston-nv3-nvme/"],"fotos":["refs/productos/opcion-1-ssd.jpg"],"detalle":{"brand":"KINGSTON","model":"NV3","cap":"1 TB","labelBg":"#1e1f22","labelFg":"#f0f0f0"}}
 // ══ SSD Kingston NV3 1 TB (M.2)
 //    Va en el M.2 de la board (M2).

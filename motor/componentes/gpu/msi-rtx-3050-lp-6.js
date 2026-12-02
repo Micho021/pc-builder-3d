@@ -1,4 +1,4 @@
-//@@pieza gpu/msi-rtx-3050-lp-6 — la usa la opción 4
+//@@pieza gpu/msi-rtx-3050-lp-6 — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"gpu","nombre":"MSI GeForce RTX 3050 LP OC 6 GB","medidasMm":{"largo":174,"alto":69,"grosor":42},"ventiladores":2,"conector":"sin conector (se alimenta por la ranura)","fuentes":["https://speedlogic.com.co/tienda/tarjetas-graficas/nvidia/tarjeta-de-video-nvidia-geforce-msi-rtx-3050-lp-oc-bracket-incluido-6-gigas/"],"fotos":["refs/productos/opcion-4-gpu.png"],"detalle":{"L":174,"H":69,"T":42,"fans":2,"conn":0,"brand":"MSI","edge":"RTX 3050 LP","hub":"MSI","accent":10133672,"style":"ventus"}}
 // ══ GPU MSI RTX 3050 LP OC 6GB: 174 × 69 × 42 mm (ficha de Speed Logic), perfil bajo con 2 ventiladores, 70 W sin conector de energía
 const gx1=178,gx0=gx1-174,gz0=zb,gz1=zb+69,gyB=2,gyT=41.6,fz=zb+36,fxs=[gx0+47,gx0+125];

@@ -1,4 +1,4 @@
-//@@pieza board/gigabyte-b550m-ds3h — la usan las opciones 1
+//@@pieza board/gigabyte-b550m-ds3h — la usa la opción 1 (el ejemplo de este repositorio)
 //@@datos {"tipo":"board","nombre":"Gigabyte B550M DS3H","formato":"Micro-ATX","zocalo":"AM4","memoria":"DDR4","ranurasRam":4,"medidasMm":{"ancho":244,"alto":244,"fuente":"ficha de PC Masters"},"fuentes":["https://pcmastersbogota.com.co/producto/gigabyte-b550m-ds3h/"],"fotos":["refs/board/gigabyte-b550m-ds3h-pcmasters.png","refs/productos/opcion-1-mb.png"],"anclas":{"cx":48,"cy":112,"RAM_X":[-22,-6],"M2":[40,72]},"detalle":{"W":244,"H":244,"am5":false,"dimm":4,"name":"B550M DS3H","hs":1513499,"sx":133,"vrm":"lado","sinCubiertaIO":true,"sinDisipadorM2":true,"ranurasIguales":true,"slot":1710878,"acc":15254044}}
 // ══ BOARD Gigabyte B550M DS3H: Micro-ATX 244 × 244 mm (coordenadas internas; X=186.5 es la pared trasera)
 //    Forma y colores según la foto del producto publicada por PC Masters Bogotá (refs/board/gigabyte-b550m-ds3h-pcmasters.png,

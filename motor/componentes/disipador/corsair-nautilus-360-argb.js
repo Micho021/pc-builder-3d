@@ -1,4 +1,4 @@
-//@@pieza disipador/corsair-nautilus-360-argb — la usan las opciones 7
+//@@pieza disipador/corsair-nautilus-360-argb — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"disipador","nombre":"Corsair Nautilus 360 ARGB","clase":"líquida","zocalos":["AM4","AM5"],"radiadorMm":{"largo":397,"ancho":120,"grosor":27,"fuente":"aproximado (radiador de 360 mm con 3 ventiladores de 120 mm)"},"necesita":"RAD_TECHO (gabinete con radiador de 360 mm arriba)","fuentes":["https://tigercomputadores.com/producto/watercooler-corsair-nautilus-360-argb/"],"fotos":["refs/productos/opcion-7-aio.webp"],"detalle":{"brand":"CORSAIR","rgb":[3918079,16732064,9059327]}}
 // ══ REFRIGERACIÓN LÍQUIDA Corsair Nautilus 360 ARGB: bomba sobre el procesador (cx, cy) y radiador de 360 mm con 3 ventiladores ARGB
 //    bajo el techo del gabinete, en RAD_TECHO = [x del centro, y de la cara superior, z del centro] (lo define el gabinete). Forma aproximada.

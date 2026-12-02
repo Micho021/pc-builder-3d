@@ -1,4 +1,4 @@
-// Escena 3D de la opción 14 (EE. UU., Newegg) (la usa generar.mjs con plantilla/pc.html). Cada parte empieza con «//@@ nombre».
+// Escena 3D de la opción 1 (EE. UU., Newegg) (la usa generar.mjs con plantilla/pc.html). Cada parte empieza con «//@@ nombre».
 //@@ escena
 const HOME={pos:new THREE.Vector3(-1700,700,-1500),tgt:new THREE.Vector3(-280,-70,-420)},CAM_MAX=2200,LUZ_IN=[-20,60,-40],ROOTZ=0,RANURAS_GRAFICA=2;   // encuadre de esta escena; ranuras de expansión que ocupa la gráfica
 //@@usa base/escena-pc

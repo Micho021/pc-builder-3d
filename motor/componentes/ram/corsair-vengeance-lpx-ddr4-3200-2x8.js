@@ -1,4 +1,4 @@
-//@@pieza ram/corsair-vengeance-lpx-ddr4-3200-2x8 — la usa la opción 14
+//@@pieza ram/corsair-vengeance-lpx-ddr4-3200-2x8 — la usa la opción 1 (el ejemplo de este repositorio)
 //@@datos {"tipo":"ram","nombre":"Corsair Vengeance LPX 16 GB (2×8) DDR4-3200 CL16 (CMK16GX4M2D3200C16)","memoria":"DDR4","modulos":2,"medidasMm":{"largo":133.35,"alto":34,"fuente":"largo DIMM estándar; alto aproximado (≈ 34 mm), de la proporción de la foto V01 de Newegg"},"fuentes":["https://www.newegg.com/corsair-vengeance-lpx-16gb-ddr4-3200-cas-latency-cl16-desktop-memory-black/p/N82E16820236196"],"fotos":["refs/productos/ram-corsair-vengeance-lpx-ddr4-3200-2x8/V01.jpg","refs/productos/ram-corsair-vengeance-lpx-ddr4-3200-2x8/V02.jpg","refs/productos/ram-corsair-vengeance-lpx-ddr4-3200-2x8/V04.jpg"],"detalle":{"h":34,"color":1250068,"accent":1250068,"rgb":false,"brand":"VENGEANCE LPX","peine":true,"lpx":true}}
 // ══ RAM Corsair Vengeance LPX 2 × 8 GB en A2 y B2, sin luces.
 //    Según las fotos de Newegg (refs/productos/ram-corsair-vengeance-lpx-ddr4-3200-2x8/): disipador de aluminio negro de perfil bajo,

@@ -1,4 +1,4 @@
-//@@pieza cpu/amd-ryzen-3-3200g — la usa la opción 10
+//@@pieza cpu/amd-ryzen-3-3200g — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"cpu","nombre":"AMD Ryzen 3 3200G","zocalo":"AM4","medidasMm":{"ancho":40,"largo":40,"fuente":"paquete AM4 estándar"},"traeDisipador":"AMD Wraith Stealth (ficha de PC Masters Bogotá: «solución térmica: Wraith Stealth Cooler»; foto de TigerTech)","fuentes":["https://pcmastersbogota.com.co/producto/amd-ryzen-3-3200g/","https://tigercomputadores.com/producto/procesador-amd-ryzen-3-3200g-am4-2/"],"fotos":["refs/productos/cpu-amd-ryzen-3-3200g/tigertech-1.webp"],"fotosNota":"Las fotos de PC Masters (pcmasters-1/2.jpg) son de la caja de un Ryzen 3 2200G según el nombre del archivo: no se usan para el modelo.","detalle":{"am5":false,"l1":"RYZEN 3","l2":"3200G","wraith":true}}
 // ══ PROCESADOR AMD Ryzen 3 3200G (AM4, gráficos Radeon Vega 8 integrados). Va centrado en el zócalo de la board (cx, cy).
 //    Forma: paquete AM4 de 40 × 40 mm con tapa plateada, igual a los demás AM4 (foto de TigerTech: tapa con «AMD RYZEN»).

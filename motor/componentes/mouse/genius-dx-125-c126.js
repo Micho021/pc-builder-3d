@@ -1,4 +1,4 @@
-//@@pieza mouse/genius-dx-125-c126 — la usan las opciones 5, 6
+//@@pieza mouse/genius-dx-125-c126 — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"mouse","nombre":"Mouse del combo Genius C126","fuentes":["https://tigercomputadores.com/producto/combo-teclado-y-mouse-genius-slimstar-c126/"],"fotos":["refs/productos/opcion-5-kb.img","refs/productos/opcion-5-mouse.img","refs/productos/opcion-6-kb.img","refs/productos/opcion-6-mouse.img"],"detalle":{"kind":"dx125","L":105,"W":60,"H":37,"name":"GENIUS","color":1842464}}
 // ══ MOUSE del combo Genius C126 (DX-125): 105 × 60 × 37 mm (ficha de Genius), simétrico, con cable
 marcar('mouse');

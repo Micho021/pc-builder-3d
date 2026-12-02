@@ -1,4 +1,4 @@
-//@@pieza cpu/amd-ryzen-5-5600gt — la usan las opciones 2, 3, 4, 5
+//@@pieza cpu/amd-ryzen-5-5600gt — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"cpu","nombre":"AMD Ryzen 5 5600GT","zocalo":"AM4","medidasMm":{"ancho":40,"largo":40,"fuente":"paquete AM4 estándar"},"traeDisipador":"AMD Wraith Stealth (ficha de Speed Logic)","fuentes":["https://speedlogic.com.co/tienda/procesadores/amd/procesador-amd-ryzen-5-5600gt-36-6-cores-radeon-am4/","https://tigercomputadores.com/producto/procesador-amd-ryzen-5-5600gt-am4/"],"fotos":["refs/productos/opcion-4-cpu.png","refs/productos/opcion-3-cpu.png","refs/productos/opcion-5-cpu.webp"],"detalle":{"am5":false,"l1":"RYZEN 5","l2":"5600GT","wraith":true}}
 // ══ PROCESADOR AMD Ryzen 5 5600GT (AM4, con gráficos integrados). Va centrado en el zócalo de la board (cx, cy).
 // ── procesador AM4 (PGA: pines dorados abajo): paquete de 40 × 40 mm (medida estándar), tapa metálica y placa base del chip

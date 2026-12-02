@@ -1,4 +1,4 @@
-//@@pieza fuente/gigabyte-650w-80-plus-gold — la usan las opciones 1
+//@@pieza fuente/gigabyte-650w-80-plus-gold — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"fuente","nombre":"Gigabyte 650 W 80 Plus Gold","formato":"ATX","medidasMm":{"ancho":150,"alto":86,"largo":140,"fuente":"MIPS Colombia: 150 × 140 × 86 mm (ancho × largo × alto)"},"fuentes":["https://mipscolombia.com.co/producto/fuente-de-poder-gigabyte-650w-80-plus-gold/"],"fotos":["refs/productos/opcion-1-psu.webp"],"detalle":{"L":140,"brand":"GIGABYTE","watt":"650 W","cert":"80 Plus Gold","amps":54,"modular":false}}
 // ══ FUENTE Gigabyte 650 W: 150 (ancho) × 86 (alto) × 140 (largo) mm (ficha de MIPS Colombia; corregido el 28/11/2026: antes largo y ancho estaban invertidos), no modular (abajo atrás, bajo la cubierta)
 //    Va en la bahía del gabinete: FUENTE = [y del piso de la fuente, z del centro]. Define py0, py1, px0, pz0 y pz1 (los usan cables y pared trasera).

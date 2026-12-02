@@ -1,4 +1,4 @@
-//@@pieza mouse/logitech-g-pro-x-superlight-2-negro — la usan las opciones 7
+//@@pieza mouse/logitech-g-pro-x-superlight-2-negro — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"mouse","nombre":"Mouse Logitech G Pro X Superlight 2 negro","fuentes":["https://speedlogic.com.co/tienda/mouse/mouse-gamer-logitech-g-pro-x-superlight-2-negro-inalambrico/"],"fotos":["refs/productos/opcion-7-mouse.png"],"detalle":{"kind":"sl2","L":125,"W":63.5,"H":40,"name":"SUPERLIGHT","color":328966,"receiver":true}}
 // ══ mouse Logitech G Pro X Superlight 2: 125 × 63,5 × 40 mm
 //    Escena de la opción 7: a la derecha del gabinete; formas aproximadas, medidas de las fichas.

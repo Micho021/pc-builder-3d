@@ -1,4 +1,4 @@
-//@@pieza pad/steelseries-qck-prism-xxxl — la usan las opciones 7
+//@@pieza pad/steelseries-qck-prism-xxxl — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"pad","nombre":"Mousepad SteelSeries QcK Prism XXXL RGB","fuentes":["https://tigercomputadores.com/producto/mousepad-steelseries-qck-prism-xxxl-rgb/"],"fotos":["refs/productos/opcion-7-pad.png"]}
 // ══ pad SteelSeries QcK Prism XXXL: 1220 × 590 × 4 mm con borde RGB
 //    Escena de la opción 7: a la derecha del gabinete; formas aproximadas, medidas de las fichas.

@@ -1,4 +1,4 @@
-//@@pieza ram/kingston-fury-beast-ddr4-3200-16 — la usa la opción 12
+//@@pieza ram/kingston-fury-beast-ddr4-3200-16 — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"ram","nombre":"Kingston FURY Beast 16 GB DDR4-3200 (1 módulo)","memoria":"DDR4","modulos":1,"medidasMm":{"largo":133.35,"alto":34.1,"grosor":7.2,"fuente":"Kingston: tabla de la serie FURY Beast DDR4 (133,35 × 34,1 × 7,2 mm) y hoja de datos KF432C16BB1/16"},"fuentes":["https://pcmig.com.mx/producto/memoria-kingston-fury-beast-ddr4-16gb-3200-mhz/","https://www.kingston.com/dataSheets/KF432C16BB1_16.pdf"],"fotos":["refs/productos/ram-kingston-fury-beast-ddr4-3200-16/1.jpg"],"detalle":{"h":34,"color":1118995,"accent":2236965,"rgb":false,"brand":"KINGSTON FURY BEAST"}}
 // ══ RAM Kingston FURY Beast DDR4-3200 16 GB, un solo módulo: 133,35 × 34,1 × 7,2 mm (Kingston).
 //    Según la foto de PCMIG (refs/productos/ram-kingston-fury-beast-ddr4-3200-16/1.jpg): disipador negro mate de dos piezas,

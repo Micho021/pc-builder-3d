@@ -1,4 +1,4 @@
-//@@pieza teclado/corsair-k100-rgb — la usan las opciones 7
+//@@pieza teclado/corsair-k100-rgb — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"teclado","nombre":"Teclado Corsair K100 RGB óptico","fuentes":["https://speedlogic.com.co/tienda/teclados/teclado-corsair-k100-rgb-optico-negro/"],"fotos":["refs/productos/opcion-7-kb.png"],"detalle":{"W":470,"D":166,"H":38,"layout":"full","color":1447706,"rgb":true,"media":true,"wrist":true,"cable":true,"brand":"CORSAIR"}}
 // ══ teclado Corsair K100 RGB: 470 × 166 × 38 mm
 //    Escena de la opción 7: a la derecha del gabinete; formas aproximadas, medidas de las fichas.

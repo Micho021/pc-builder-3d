@@ -1,4 +1,4 @@
-//@@pieza pad/trust-bigfoot-gel — la usan las opciones 3, 4, 5, 6
+//@@pieza pad/trust-bigfoot-gel — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"pad","nombre":"Mousepad Trust Bigfoot Gel negro","fuentes":["https://speedlogic.com.co/tienda/pad-mouse/pad-mouse-trust-bigfoot-gel-negro/"],"fotos":["refs/productos/opcion-3-pad.jpg","refs/productos/opcion-4-pad.jpg","refs/productos/opcion-5-pad.jpg","refs/productos/opcion-6-pad.jpg"],"detalle":{"gel":true}}
 // ══ MOUSEPAD Trust Bigfoot Gel: negro con reposamuñecas de gel. La ficha no publica medidas: tamaño aproximado
 marcar('pad');

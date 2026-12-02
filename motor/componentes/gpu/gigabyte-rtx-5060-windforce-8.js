@@ -1,4 +1,4 @@
-//@@pieza gpu/gigabyte-rtx-5060-windforce-8 — la usa la opción 1
+//@@pieza gpu/gigabyte-rtx-5060-windforce-8 — la usa la opción 1 (el ejemplo de este repositorio)
 //@@datos {"tipo":"gpu","nombre":"Gigabyte RTX 5060 WindForce OC 8 GB","medidasMm":{"largo":199,"alto":116,"grosor":40},"ventiladores":2,"conector":"8 pines","fuentes":["https://pcmastersbogota.com.co/producto/gigabyte-windforce-rtx-5060-8gb-oc-reserva/"],"fotos":["refs/productos/opcion-1-gpu.png"],"detalle":{"L":199,"H":116,"T":40,"fans":2,"conn":8,"brand":"GIGABYTE","edge":"GeForce RTX 5060","hub":"GIGABYTE","accent":9278363,"style":"windforce"}}
 // ══ GPU Gigabyte RTX 5060 WindForce OC: 199 × 116 × 40 mm, 2 ventiladores
 // carcasa negra con líneas grises (textura propia de esta gráfica)

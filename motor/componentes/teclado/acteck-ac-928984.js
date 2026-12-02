@@ -1,4 +1,4 @@
-//@@pieza teclado/acteck-ac-928984 — la usa la opción 12
+//@@pieza teclado/acteck-ac-928984 — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"teclado","nombre":"Kit Acteck AC-928984 (teclado y mouse con cable USB)","medidasMm":{"ancho":440,"fondo":137,"alto":24,"fuente":"ficha técnica de Acteck AC-928984 (44 × 13,7 × 2,4 cm, 105 teclas)"},"fuentes":["https://www.cyberpuerta.mx/Computo-Hardware/Dispositivos-de-Entrada/Kits-de-Teclado-y-Mouse/Kit-de-Teclado-y-Mouse-Acteck-AC-928984-Alambrico-USB-Negro.html","https://cdn.shopify.com/s/files/1/0791/2233/4011/files/Ficha_tecnica_AC-928984_V1.pdf"],"fotos":["refs/productos/teclado-acteck-ac-928984/1.jpg"],"detalle":{"W":440,"D":137,"H":24,"layout":"full","color":1316379,"keyColor":1513501,"slim":true,"brand":"TrueBasix"}}
 // ══ TECLADO del kit Acteck AC-928984: 440 × 137 × 24 mm, 105 teclas, con cable USB de 1,5 m (ficha técnica de Acteck).
 //    Según la foto de Cyberpuerta (refs/productos/teclado-acteck-ac-928984/1.jpg): negro, tamaño completo con teclado numérico,

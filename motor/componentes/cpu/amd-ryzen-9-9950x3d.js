@@ -1,4 +1,4 @@
-//@@pieza cpu/amd-ryzen-9-9950x3d — la usan las opciones 7
+//@@pieza cpu/amd-ryzen-9-9950x3d — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"cpu","nombre":"AMD Ryzen 9 9950X3D","zocalo":"AM5","medidasMm":{"ancho":40,"largo":40,"fuente":"paquete AM5 estándar"},"traeDisipador":false,"fuentes":["https://tigercomputadores.com/producto/procesador-amd-ryzen-9-9950x3d-am5/"],"fotos":["refs/productos/opcion-7-cpu.img"],"detalle":{"am5":true,"l1":"RYZEN 9","l2":"9950X3D","wraith":false}}
 // ══ PROCESADOR AMD Ryzen 9 9950X3D (AM5). Va centrado en el zócalo de la board (cx, cy).
 // ── procesador AM5 (LGA: contactos planos abajo): paquete de 40 × 40 mm (medida estándar), tapa metálica y placa base del chip

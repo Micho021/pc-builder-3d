@@ -1,4 +1,4 @@
-//@@pieza ram/patriot-viper-steel-rgb-ddr4-3200-2x8 — la usan las opciones 2, 3, 4
+//@@pieza ram/patriot-viper-steel-rgb-ddr4-3200-2x8 — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"ram","nombre":"2 × Patriot Viper Steel RGB 8 GB DDR4-3200","memoria":"DDR4","modulos":2,"medidasMm":{"largo":133.35,"alto":"aproximado","fuente":"largo DIMM estándar"},"fuentes":["https://speedlogic.com.co/tienda/memorias-ram/memoria-ram-para-pc-ddr4-8gb-3200mhz-viper-patriot-steel-rgb/"],"fotos":["refs/productos/opcion-2-ram.png","refs/productos/opcion-3-ram.png","refs/productos/opcion-4-ram.png"],"detalle":{"h":44,"color":2763566,"accent":13214542,"rgb":true,"brand":"VIPER STEEL","emblema":true}}
 // ══ RAM 2 × Patriot Viper Steel RGB 8 GB (altura aproximada), barra RGB de 10 zonas
 //    Va en las ranuras RAM_X de la board.

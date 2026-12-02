@@ -1,4 +1,4 @@
-//@@pieza mouse/logitech-mk235 — la usan las opciones 3, 4
+//@@pieza mouse/logitech-mk235 — no la usa el ejemplo de este repositorio
 //@@datos {"tipo":"mouse","nombre":"Mouse del combo MK235","fuentes":["https://speedlogic.com.co/tienda/combos-perifericos/combo-logitech-teclado-mouse-mk235-inalambrico/"],"fotos":["refs/productos/opcion-3-kb.png","refs/productos/opcion-3-mouse.png","refs/productos/opcion-4-kb.png","refs/productos/opcion-4-mouse.png"],"detalle":{"kind":"m170","L":97.7,"W":61.5,"H":35.2,"name":"logitech","color":1842464,"receiver":true}}
 // ══ MOUSE del combo MK235: 97,7 × 61,5 × 35,2 mm (ficha de Speed Logic), pequeño y simétrico, inalámbrico
 marcar('mouse');

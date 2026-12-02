@@ -1,4 +1,4 @@
-//@@pieza cables/antec-vcx100m-sin-pcie — la usan las opciones 3, 4, 5 (recorrido de cables, no es una pieza que se compra)
+//@@pieza cables/antec-vcx100m-sin-pcie — no la usa el ejemplo de este repositorio (recorrido de cables, no es una pieza que se compra)
 // ══ CABLES (recorrido aproximado; sin tarjeta gráfica no hay cable PCIe)
 const pf=px0;
 const p24=[[pf,-120,-45],[pf-30,-100,-58],[-30,-70,-62],[-52,-20,-62],[-52,60,-75],[-46,112,-84]];
