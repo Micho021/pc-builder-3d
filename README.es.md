@@ -51,6 +51,7 @@ Seis de estas piezas las venden vendedores del Marketplace de Newegg; la página
 
 - Escena 3D (three.js r128): girar, despiece, recorrido cinematográfico, ensamblado paso a paso, flujo de aire, guía de conexiones.
 - Niveles de calidad (básica / media / alta) y cuatro estilos (neón, minimalista, plano técnico, vidrio).
+- **Funciona en el celular:** diseño propio para pantallas pequeñas, controles táctiles (arrastrar para girar, pellizcar para acercar) y el botón de calidad siempre a la mano para celulares más lentos.
 - Revisión de compatibilidad (socket, DDR4/DDR5, largo de la gráfica frente al gabinete, fuente, disipador…), con fuentes.
 - Consumo eléctrico y costo de la luz al mes.
 - Rendimiento **solo de PassMark** (CPU Mark, Single Thread, G3D Mark).
@@ -58,7 +59,7 @@ Seis de estas piezas las venden vendedores del Marketplace de Newegg; la página
 - Lista de compras con enlaces, «¿Cabe en tu escritorio?», foto para compartir y guía del primer encendido.
 - Modo tienda: una tienda de computadores puede poner su logo, sus colores y su contacto, y sacar la cotización en PDF.
 - La interfaz se puede armar en inglés, español o francés (esta página está en inglés).
-- «Pregúntale a Claude sobre esta opción»: solo aparece cuando la página corre como artefacto de Claude; en otros sitios queda oculto.
+- «Pregúntale a Claude sobre esta opción»: **no está disponible en este sitio.** Solo aparece cuando la página se abre como artefacto dentro de Claude, y ahí cada pregunta usa la cuenta de Claude de quien pregunta.
 
 ## La regla de los datos
 

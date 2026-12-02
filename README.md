@@ -51,6 +51,7 @@ Six of these are sold by Newegg Marketplace sellers; the page says which ones. P
 
 - 3D scene (three.js r128): orbit, exploded view, cinematic tour, step-by-step assembly, airflow, cabling guide.
 - Quality levels (low / medium / high) and four visual styles (neon, minimal, blueprint, glass).
+- **Works on phones:** its own mobile layout, touch controls (drag to rotate, pinch to zoom) and the quality button always at hand for slower phones.
 - Compatibility checks (socket, DDR4/DDR5, GPU length vs. case, PSU, cooler…), with sources.
 - Power draw and monthly electricity cost.
 - Performance from **PassMark only** (CPU Mark, Single Thread, G3D Mark).
@@ -58,7 +59,7 @@ Six of these are sold by Newegg Marketplace sellers; the page says which ones. P
 - Shopping list with links, "does it fit on your desk?", shareable photo, first-boot guide.
 - Store mode: a computer store can add its logo, colors and contact, and export a quote as PDF.
 - The interface can be built in English, Spanish or French (this page is in English).
-- "Ask Claude about this option": only appears when the page runs as a Claude artifact; elsewhere it stays hidden.
+- "Ask Claude about this option": **not available on this site.** It only appears when the page is opened as an artifact inside Claude, and then each question uses the Claude account of the person asking.
 
 ## The data rule
 
