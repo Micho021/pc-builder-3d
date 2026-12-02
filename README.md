@@ -72,7 +72,12 @@ Six of these are sold by Newegg Marketplace sellers; the page says which ones. P
 
 Then ask for a PC, for example: *"Build me a gaming PC for about $1,000 with stores in the United States"*. Claude asks a few questions, searches real stores, checks every price, and builds the 3D page with the engine in `motor/`.
 
-You need [Node.js](https://nodejs.org/) and Git; Chrome is used to test the pages, and [Claude in Chrome](https://claude.com/chrome) helps read store pages that block automatic reading. The skill's instructions are in Spanish, but it answers in your language.
+**What you need:**
+- [Claude Code](https://claude.com/claude-code), [Node.js](https://nodejs.org/) and Git.
+- Google Chrome, to test the pages.
+- **[Claude in Chrome](https://claude.com/chrome)** (Chrome extension), **strongly recommended**: many stores block automatic reading (Newegg, the store in this example, is one of them), and Claude can only read their prices through your browser. Without it, Claude will ask you for screenshots of those pages.
+
+The skill's instructions are in Spanish, but it answers in your language.
 
 ## Build your own
 

@@ -72,7 +72,10 @@ Seis de estas piezas las venden vendedores del Marketplace de Newegg; la página
 
 Después pide un PC, por ejemplo: *«Ármame un PC para jugar por unos 4 millones con tiendas de Colombia»*. Claude hace unas preguntas, busca en tiendas reales, revisa cada precio y arma la página 3D con el motor de `motor/`.
 
-Necesitas [Node.js](https://nodejs.org/) y Git; Chrome se usa para probar las páginas, y [Claude in Chrome](https://claude.com/chrome) ayuda a leer tiendas que bloquean la lectura automática.
+**Lo que necesitas:**
+- [Claude Code](https://claude.com/claude-code), [Node.js](https://nodejs.org/) y Git.
+- Google Chrome, para probar las páginas.
+- **[Claude in Chrome](https://claude.com/chrome)** (extensión de Chrome), **muy recomendada**: muchas tiendas bloquean la lectura automática (Newegg, la tienda de este ejemplo, es una de ellas) y Claude solo puede leer sus precios a través de tu navegador. Sin ella, Claude te pedirá capturas de pantalla de esas páginas.
 
 ## Arma el tuyo
 
