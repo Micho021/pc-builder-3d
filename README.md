@@ -29,18 +29,18 @@ The full video (90 s) is in the [Releases](../../releases) section.
 
 ## The example PC
 
-A build for the United States: **a 1080p gaming PC with monitor and peripherals, $1,358.16** before tax and shipping, all new, all from Newegg (prices checked on Dec 1, 2026).
+A build for the United States: **a 1080p gaming PC with monitor and peripherals, $1,392.18** before tax and shipping, all new, all from Newegg (prices checked on Dec 2, 2026).
 
 | Part | Price |
 |---|---|
-| AMD Ryzen 5 5600 | $135.99 |
-| GIGABYTE B550M DS3H | $87.99 |
+| AMD Ryzen 5 5600 | $136.99 |
+| GIGABYTE B550M DS3H | $115.00 |
 | Corsair Vengeance LPX 16 GB (2 × 8 GB) DDR4-3200 | $119.00 |
-| Kingston NV3 1 TB NVMe | $155.99 |
+| Kingston NV3 1 TB NVMe | $156.00 |
 | GIGABYTE GeForce RTX 5060 WINDFORCE OC 8 GB | $499.99 |
 | Corsair CX650 80 PLUS Bronze | $77.99 |
-| GameMax Defender Mesh | $60.99 |
-| Acer AOpen 24KG1Y X3 23.8" 200 Hz IPS | $90.99 |
+| GameMax Defender Mesh | $62.99 |
+| Acer AOpen 24KG1Y X3 23.8" 200 Hz IPS | $94.99 |
 | HyperX Alloy Origins Core | $79.95 |
 | Logitech G203 LIGHTSYNC (white) | $24.99 |
 | Logitech H111 headset | $24.29 |

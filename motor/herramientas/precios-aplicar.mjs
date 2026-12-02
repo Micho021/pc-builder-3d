@@ -27,6 +27,7 @@ for (const x of R.filas) {
   const st = (p.st || '').replace(/ · consultado el \d+ \w+ \d{4}$/, ''), partes = st.split(' · ');
   const esExist = s => /disponible|existencias|agotad|entrega inmediata|preventa|reserva/i.test(s);
   let hoyTxt = x.hoy.existencias;
+  if (!hoyTxt && x.hoy.disponible === 'no') hoyTxt = 'Agotado según la tienda (schema.org: sin existencias)';   // sin texto de existencias pero la página dice agotado: no dejar el texto viejo con fecha nueva
   if (hoyTxt && /agotad/i.test(hoyTxt)) hoyTxt = 'Agotado según la tienda' + (/whatsapp/i.test(hoyTxt) ? ' (dice: confirmar precio y existencias por WhatsApp)' : '');
   if (hoyTxt) { if (esExist(partes[0]) && !/preventa/i.test(partes[0])) partes[0] = hoyTxt; else partes.unshift(hoyTxt); }
   p.st = partes.filter(Boolean).join(' · ') + ' · ' + marca;
@@ -36,7 +37,7 @@ for (const x of R.filas) {
   if (D3 && g2) D3.notas.forEach(n => n.puntos = n.puntos.map(t => t.replace(/Así se ahorran \$[\d.]+ frente a la opción 2\./, `Así se ahorran ${f(g2.price)} frente a la opción 2.`))); }
 for (const [n, D] of Object.entries(porOpcion)) {
   if (D._ok) { const todos = D._ok === D._total;
-    if (todos) { D.preciosConsultados = R.consultado; D.totalTexto = 'Total con precios y existencias revisados el {fecha}'; }
+    if (todos) { D.preciosConsultados = R.consultado; if (!D.totalTexto.includes('{fecha}') || /algunos revisados|lista de precios/.test(D.totalTexto)) D.totalTexto = 'Total con precios y existencias revisados el {fecha}'; }   // un texto propio con {fecha} (otra moneda, envío…) se conserva
     else if (!D.totalTexto.includes('revisad')) D.totalTexto += ` · algunos revisados el ${fechaCorta}`; }
   delete D._ok; delete D._total;
   fs.writeFileSync(`builds/opcion-${n}.json`, JSON.stringify(D, null, 1) + '\n');
