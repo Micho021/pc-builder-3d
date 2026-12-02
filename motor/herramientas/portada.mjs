@@ -1,0 +1,23 @@
+// Pone en ../index.html las etiquetas que leen Discord, WhatsApp, X, etc. para la vista previa del enlace
+// (título, descripción e imagen docs/vista-previa.png). Lo corre build.sh después de copiar la página.
+// Uso (desde motor/): node herramientas/portada.mjs [opción=1]
+import fs from 'fs';
+const N = process.argv[2] || '1', URL_SITIO = 'https://micho021.github.io/pc-builder-3d/';
+const D = JSON.parse(fs.readFileSync(`builds/opcion-${N}.json`, 'utf8'));
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const titulo = D.titulo || 'PC Builder 3D';
+const desc = `${D.h1}. Real store prices, a 3D model of every part, compatibility, power use and PassMark scores. No made-up data: every number has a source.`;
+const meta = [
+  ['name', 'description', desc], ['property', 'og:type', 'website'], ['property', 'og:site_name', 'PC Builder 3D'],
+  ['property', 'og:title', titulo], ['property', 'og:description', desc], ['property', 'og:url', URL_SITIO],
+  ['property', 'og:image', URL_SITIO + 'docs/vista-previa.png'], ['property', 'og:image:width', '1280'], ['property', 'og:image:height', '640'],
+  ['property', 'og:image:alt', 'PC Builder 3D: a gaming PC with monitor and peripherals in 3D'],
+  ['name', 'twitter:card', 'summary_large_image'], ['name', 'twitter:title', titulo], ['name', 'twitter:description', desc],
+  ['name', 'twitter:image', URL_SITIO + 'docs/vista-previa.png'],
+].map(([a, k, v]) => `<meta ${a}="${k}" content="${esc(v)}">`).join('\n');
+const f = '../index.html'; let s = fs.readFileSync(f, 'utf8');
+if (!s.includes('</title>')) throw new Error('index.html no tiene <title>');
+s = s.replace(/<meta (name="description"|property="og:[^"]*"|name="twitter:[^"]*")[^>]*>\n?/g, '');   // si ya estaban, se reemplazan
+s = s.replace('</title>', '</title>\n' + meta);
+fs.writeFileSync(f, s);
+console.log('Vista previa del enlace lista en index.html');

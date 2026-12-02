@@ -9,5 +9,6 @@ node -e "const s=require('fs').readFileSync('pc-opcion-1.html','utf8');const m=[
 node --check .chk.js || { echo "Error de sintaxis en pc-opcion-1.html"; exit 1; }
 rm -f .chk.js
 cp pc-opcion-1.html ../index.html
+node herramientas/portada.mjs 1 > /dev/null   # vista previa del enlace (Discord, WhatsApp…): docs/vista-previa.png
 node herramientas/panel-tienda.mjs > /dev/null   # panel de la tienda (modo tienda): tiendas/panel-tienda.html
 echo "Listo: index.html"
