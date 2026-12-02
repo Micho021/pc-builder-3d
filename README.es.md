@@ -2,6 +2,8 @@
 
 *[Read in English](README.md)*
 
+### ▶ [Abrir la página en línea](https://micho021.github.io/pc-builder-3d/)
+
 Páginas interactivas que muestran un PC de escritorio pieza por pieza, con **precios reales de tiendas reales**, un **modelo 3D de cada pieza** y lo que de verdad necesita quien compra: compatibilidad, consumo y costo de la luz, rendimiento PassMark, lista de compras, guía de conexiones y primer encendido.
 
 ![Demostración de PC Builder 3D](docs/pc-builder-3d.gif)
@@ -10,7 +12,9 @@ El video completo (90 s) está en la sección [Releases](../../releases).
 
 ## Cómo abrirlo
 
-**Solo abre `index.html`.** Es toda la página, en un solo archivo. Para tenerla: botón verde **Code** → **Download ZIP**, descomprime y haz doble clic en `index.html`.
+**En línea:** [micho021.github.io/pc-builder-3d](https://micho021.github.io/pc-builder-3d/), sin instalar nada.
+
+**En tu computador:** abre `index.html`. Es toda la página, en un solo archivo. Para tenerla: botón verde **Code** → **Download ZIP**, descomprime y haz doble clic en `index.html`.
 
 ## Qué hay en este repositorio
 
