@@ -1,0 +1,2 @@
+# El motor busca marcas línea por línea: los archivos de texto siempre con LF, también en Windows
+* text=auto eol=lf
