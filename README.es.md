@@ -64,6 +64,16 @@ Seis de estas piezas las venden vendedores del Marketplace de Newegg; la página
 
 **No se inventa ningún dato.** Cada precio, existencia, medida, consumo o puntaje sale de una página citada, con enlace y fecha de consulta. Lo que no se pudo verificar se dice («no encontrado», «aproximado»). Si dos fuentes se contradicen, se muestran las dos. Los modelos 3D se hacen a partir de fotos reales del producto; en el código está de dónde sale cada forma y medida, y lo que no se confirmó con foto queda marcado como aproximado.
 
+## Que Claude te arme uno (skill)
+
+`skill/pc-builder-3d/` es una skill para [Claude Code](https://claude.com/claude-code) (terminal, app de escritorio o VS Code). Para instalarla, pega esto en Claude Code:
+
+> Clona https://github.com/Micho021/pc-builder-3d en la carpeta que prefieras e instala la skill de su carpeta skill/pc-builder-3d como skill personal (~/.claude/skills/pc-builder-3d).
+
+Después pide un PC, por ejemplo: *«Ármame un PC para jugar por unos 4 millones con tiendas de Colombia»*. Claude hace unas preguntas, busca en tiendas reales, revisa cada precio y arma la página 3D con el motor de `motor/`.
+
+Necesitas [Node.js](https://nodejs.org/) y Git; Chrome se usa para probar las páginas, y [Claude in Chrome](https://claude.com/chrome) ayuda a leer tiendas que bloquean la lectura automática.
+
 ## Arma el tuyo
 
 Todo lo necesario está en [`motor/`](motor/README.md): ahí se explica cada carpeta y los comandos (Node.js + bash, sin dependencias).

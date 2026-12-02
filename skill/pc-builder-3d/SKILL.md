@@ -7,7 +7,7 @@ description: Arma un PC (o varias opciones) con piezas reales de tiendas del pa�
 
 Convierte un pedido («quiero un PC para jugar con 4 millones») en una o varias opciones de PC con piezas que **sí se pueden comprar hoy**, cada dato con su fuente, y una página donde el equipo se ve en 3D, se arma pieza por pieza y se revisa antes de comprar.
 
-**Motor:** el proyecto la carpeta `motor/` de este repositorio. Ahí están la biblioteca de piezas 3D (`componentes/`), la plantilla de la página y los scripts. Antes de trabajar en él, leer su `CLAUDE.md`: tiene las trampas conocidas y dónde se cambia cada cosa. Sus opciones de PC no son referencia (ver la regla «Cada pedido se arma desde cero»).
+**Motor:** la carpeta `motor/` del repositorio https://github.com/Micho021/pc-builder-3d (si no está en este computador, clonarlo con `git clone https://github.com/Micho021/pc-builder-3d` y trabajar desde su carpeta `motor/`). Ahí están la biblioteca de piezas 3D (`componentes/`), la plantilla de la página y los scripts. Antes de trabajar en él, leer su `CLAUDE.md`: tiene las trampas conocidas y dónde se cambia cada cosa. Sus opciones de PC no son referencia (ver la regla «Cada pedido se arma desde cero»).
 
 ## Reglas que no se negocian
 Estas reglas vienen de la persona. Romperlas es peor que entregar menos.

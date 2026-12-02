@@ -1,6 +1,6 @@
 # La página
 
-Se arma con el proyecto la carpeta `motor/` de este repositorio (three.js r128: no actualizarlo).
+Se arma con la carpeta `motor/` del repositorio https://github.com/Micho021/pc-builder-3d (si no está en este computador, clonarlo con `git clone https://github.com/Micho021/pc-builder-3d` y trabajar desde su carpeta `motor/`) (three.js r128: no actualizarlo).
 
 ## Archivos de una opción
 - `builds/opcion-N.json`: todos los datos. Usar como modelo `builds/opcion-6.json`. Campos: `titulo`, `eyebrow`, `h1`, `preciosConsultados`, `totalTexto`, `pago` (si la tienda cobra distinto según la forma de pago), `grupos`, `piezas` (id, name, store, price, pt, d, url, st), `etiquetas`, `consumo` (vatios por pieza, con fuente en las notas), `compatibilidad`, `conexiones`, `detalle` (lo que dibuja el visor; copiar el `detalle` de la ficha de cada pieza), `rendimiento` (qué procesador y gráfica buscar en `datos/passmark.json`), `primerEncendido` y `notas`.

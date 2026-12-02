@@ -64,6 +64,16 @@ Six of these are sold by Newegg Marketplace sellers; the page says which ones. P
 
 **No made-up data.** Every price, stock status, size, power figure and score comes from a cited page, with a link and the date it was checked. Anything that could not be verified says so ("not found", "approximate"). When two sources disagree, both are shown. 3D models are built from real product photos; the source of each shape and size is written in the code, and anything not confirmed by a photo is marked as approximate.
 
+## Let Claude build one for you (skill)
+
+`skill/pc-builder-3d/` is a skill for [Claude Code](https://claude.com/claude-code) (terminal, desktop app or VS Code). To install it, paste this into Claude Code:
+
+> Clone https://github.com/Micho021/pc-builder-3d into a folder of your choice and install the skill in its skill/pc-builder-3d folder as a personal skill (~/.claude/skills/pc-builder-3d).
+
+Then ask for a PC, for example: *"Build me a gaming PC for about $1,000 with stores in the United States"*. Claude asks a few questions, searches real stores, checks every price, and builds the 3D page with the engine in `motor/`.
+
+You need [Node.js](https://nodejs.org/) and Git; Chrome is used to test the pages, and [Claude in Chrome](https://claude.com/chrome) helps read store pages that block automatic reading. The skill's instructions are in Spanish, but it answers in your language.
+
 ## Build your own
 
 Everything needed is in [`motor/`](motor/README.md): it explains each folder and the commands (Node.js + bash, no dependencies). The code comments are mostly in Spanish.

@@ -34,6 +34,7 @@ export function catalogo() {
   const PM = JSON.parse(fs.readFileSync('datos/passmark.json', 'utf8')), GAB = JSON.parse(fs.readFileSync('datos/gabinetes.json', 'utf8'));
   const out = [], vistos = new Set();
   for (let n = 1; n <= 7; n++) {
+    if (!fs.existsSync(`builds/opcion-${n}.json`)) continue;   // en el repositorio público puede no estar
     const D = leerBuild(n), d = D.detalle || {}, C = D.consumo || {}, R = D.rendimiento || {};
     const texto = JSON.stringify(D);
     for (const p of D.piezas) {

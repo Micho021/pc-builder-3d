@@ -1,6 +1,6 @@
 # Escena 3D con la biblioteca de piezas
 
-Todo esto pasa en el proyecto la carpeta `motor/` de este repositorio. El paso a paso completo para modelar una pieza nueva está en su `GUIA-modelar-pieza.md`. Aquí va lo necesario para armar una escena.
+Todo esto pasa en la carpeta `motor/` del repositorio https://github.com/Micho021/pc-builder-3d (si no está en este computador, clonarlo con `git clone https://github.com/Micho021/pc-builder-3d` y trabajar desde su carpeta `motor/`). El paso a paso completo para modelar una pieza nueva está en su `GUIA-modelar-pieza.md`. Aquí va lo necesario para armar una escena.
 
 ## Biblioteca
 `componentes/<tipo>/<marca-modelo>.js`. Los tipos son: gabinete, board, cpu, disipador, ram, ssd, gpu, fuente, wifi, monitor, teclado, mouse, audifonos y pad.
