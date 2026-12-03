@@ -694,27 +694,6 @@
   "archivo": "opcion-7-pad.png",
   "consultado": "2026-11-27"
  },
- "opcion-8-xbox": {
-  "pieza": "Xbox Series S 1 TB negra + 1 control inalámbrico",
-  "tienda": "Alkosto",
-  "pagina": "https://www.alkosto.com/consola-xbox-series-s-1tb-1-control-inalambrico-negro/p/196388179954",
-  "error": "no encontré la foto en la página",
-  "consultado": "2026-11-27"
- },
- "opcion-8-tv": {
-  "pieza": "Televisor Volker 32\" HD Smart TV (TV32HEL2F4)",
-  "tienda": "Homecenter",
-  "pagina": "https://www.homecenter.com.co/homecenter-co/product/904186/televisor-smart-tv-32-pulgadas-hd-tv32hel2f4-negro/904186/",
-  "error": "no encontré la foto en la página",
-  "consultado": "2026-11-27"
- },
- "opcion-8-chair": {
-  "pieza": "Sillón reclinable Beilty gris",
-  "tienda": "Homecenter",
-  "pagina": "https://www.homecenter.com.co/homecenter-co/product/920712/sillon-reclinable-beilty-81x965x61-cm-gris-just-home-collection/920712/",
-  "error": "no encontré la foto en la página",
-  "consultado": "2026-11-27"
- },
  "opcion-9-xbox": {
   "pieza": "Xbox Series S 1 TB negra + 1 control inalámbrico",
   "tienda": "Alkosto",
@@ -729,21 +708,42 @@
   "error": "no encontré la foto en la página",
   "consultado": "2026-11-27"
  },
- "opcion-9-mount": {
+ "opcion-9-chair": {
+  "pieza": "Sillón reclinable Beilty gris",
+  "tienda": "Homecenter",
+  "pagina": "https://www.homecenter.com.co/homecenter-co/product/920712/sillon-reclinable-beilty-81x965x61-cm-gris-just-home-collection/920712/",
+  "error": "no encontré la foto en la página",
+  "consultado": "2026-11-27"
+ },
+ "opcion-10-xbox": {
+  "pieza": "Xbox Series S 1 TB negra + 1 control inalámbrico",
+  "tienda": "Alkosto",
+  "pagina": "https://www.alkosto.com/consola-xbox-series-s-1tb-1-control-inalambrico-negro/p/196388179954",
+  "error": "no encontré la foto en la página",
+  "consultado": "2026-11-27"
+ },
+ "opcion-10-tv": {
+  "pieza": "Televisor Volker 32\" HD Smart TV (TV32HEL2F4)",
+  "tienda": "Homecenter",
+  "pagina": "https://www.homecenter.com.co/homecenter-co/product/904186/televisor-smart-tv-32-pulgadas-hd-tv32hel2f4-negro/904186/",
+  "error": "no encontré la foto en la página",
+  "consultado": "2026-11-27"
+ },
+ "opcion-10-mount": {
   "pieza": "Soporte articulado de pared X-400 para TV de 32 a 55\" (doble brazo)",
   "tienda": "Homecenter (Big Machine)",
   "pagina": "https://www.homecenter.com.co/homecenter-co/product/3060122/soporte-pared-tv-32-a-55-giratorio-doble-brazo-x400/3060122",
   "error": "no encontré la foto en la página",
   "consultado": "2026-11-27"
  },
- "opcion-9-chair": {
+ "opcion-10-chair": {
   "pieza": "Silla ergonómica de malla Homesale (HS-SIOFNY01BK)",
   "tienda": "Homecenter (Homesale)",
   "pagina": "https://www.homecenter.com.co/homecenter-co/product/3060608/silla-de-oficina-gerencial-ejecutiva-ergonomica-en-malla-regulable/3060608/",
   "error": "no encontré la foto en la página",
   "consultado": "2026-11-27"
  },
- "opcion-9-wifi": {
+ "opcion-10-wifi": {
   "pieza": "Adaptador WiFi USB TP-Link Archer T2U AC600 (opcional)",
   "tienda": "Speed Logic",
   "pagina": "https://speedlogic.com.co/tienda/redes/adaptador-inalambrico-usb-tplk-archer-t2u-ac600-1ant/",
@@ -751,7 +751,7 @@
   "archivo": "opcion-9-wifi.png",
   "consultado": "2026-11-27"
  },
- "opcion-10-cpu": {
+ "opcion-16-cpu": {
   "pieza": "AMD Ryzen 3 3200G",
   "tienda": "TigerTech",
   "pagina": "https://tigercomputadores.com/producto/procesador-amd-ryzen-3-3200g-am4-2/",
@@ -760,7 +760,7 @@
   "consultado": "2026-11-29",
   "nota": "Se compra en PC Masters; sus fotos (pcmasters-1/2.jpg) son de la caja de un 2200G"
  },
- "opcion-10-ram": {
+ "opcion-16-ram": {
   "pieza": "DTECHCO 8 GB DDR4-2666",
   "tienda": "Mundo Tech Colombia",
   "pagina": "https://mundotechcolombia.com/producto/memoria-ram-dtechco-ddr4-8gb-2666mhz-1-2v-escritorio/",
@@ -768,7 +768,7 @@
   "archivo": "ram-dtechco-ddr4-2666-8gb/mundotech-1.webp",
   "consultado": "2026-11-29"
  },
- "opcion-10-ssd": {
+ "opcion-16-ssd": {
   "pieza": "DTECHCO M.2 NVMe 256 GB",
   "tienda": "Mundo Tech Colombia",
   "pagina": "https://mundotechcolombia.com/producto/discos-solidos-nvme-pcie-256gb/",
@@ -895,5 +895,13 @@
    "gabinete-thermaltake-versa-h17/8.jpg"
   ],
   "consultado": "2026-11-30"
+ },
+ "gpu-asrock-arc-a580-challenger-8": {
+  "pieza": "ASRock Intel Arc A580 Challenger 8GB OC",
+  "tienda": "Computadores EPC",
+  "pagina": "https://tienda.computadoresepc.com/producto/tarjeta-grafica-intel-arc-a580-8-gb-gddr6-asrock-challenger-dual-fan/",
+  "foto": "https://tienda.computadoresepc.com/wp-content/uploads/2026/07/INTEL-ARC-A580-8GB-ASROCK-CHALLENGER-5.png",
+  "archivo": "gpu-asrock-arc-a580-challenger/2.png",
+  "consultado": "2026-12-02"
  }
 }

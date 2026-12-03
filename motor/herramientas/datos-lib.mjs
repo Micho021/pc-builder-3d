@@ -33,7 +33,7 @@ export const leerBuild = N => JSON.parse(fs.readFileSync(`builds/opcion-${N}.jso
 export function catalogo() {
   const PM = JSON.parse(fs.readFileSync('datos/passmark.json', 'utf8')), GAB = JSON.parse(fs.readFileSync('datos/gabinetes.json', 'utf8'));
   const out = [], vistos = new Set();
-  for (let n = 1; n <= 7; n++) {
+  for (let n = 1; n <= 8; n++) {
     if (!fs.existsSync(`builds/opcion-${n}.json`)) continue;   // en el repositorio público puede no estar
     const D = leerBuild(n), d = D.detalle || {}, C = D.consumo || {}, R = D.rendimiento || {};
     const texto = JSON.stringify(D);
@@ -166,7 +166,7 @@ export function aplicar(s, D, N, tr = t => t) {   // tr: traducción de los text
   // nombres cortos de las etiquetas 3D
   if (D.etiquetas) regla(/const short=\{.*\};/, 'const short=' + js(D.etiquetas) + ';');
 
-  // ── opción 9: PCs que se pueden elegir. Piezas, precios y periféricos salen de builds/opcion-K.json (no se copian a mano)
+  // ── opción 10 (escritorio): PCs que se pueden elegir. Piezas, precios y periféricos salen de builds/opcion-K.json (no se copian a mano)
   if (D.pcsElegibles) {
     const E = D.pcsElegibles, PCS = {}, PER = {};
     const sinCat = (o, keys) => Object.fromEntries(keys.filter(k => o[k] !== undefined).map(k => [k, o[k]]));
@@ -175,7 +175,10 @@ export function aplicar(s, D, N, tr = t => t) {   // tr: traducción de los text
       const parts = B.piezas.filter(p => !p.cat).map(p => sinCat({ n: p.name, s: p.store, p: p.price, u: p.url, st: p.st, pt: p.pt }, ['n', 's', 'p', 'u', 'st', 'pt']));
       PCS[k] = { t: c.t, store: c.store, cs: c.cs, gpu: c.gpu, caseName: c.caseName, parts, total: parts.reduce((a, q) => a + q.p, 0) };
       PER[k] = { look: c.look };
-      for (const id of E.periféricos) { const p = B.piezas.find(q => q.id === id); if (!p) throw new Error(`La opción ${k} no tiene el periférico ${id}`);
+      for (const id of E.periféricos) { const p = B.piezas.find(q => q.id === id);
+        // una opción sin pad (p. ej. la 8): el renglón queda en $0 y la página no lo dibuja; url y pt en null para no heredar los de otra PC
+        if (!p && id === 'pad') { PER[k][id] = { name: 'Sin pad: esta opción no lo incluye', store: '—', price: 0, d: 'El mouse va directo sobre el escritorio', url: null, st: 'Puedes agregar uno aparte', pt: null, ausente: true }; continue; }
+        if (!p) throw new Error(`La opción ${k} no tiene el periférico ${id}`);
         PER[k][id] = sinCat(p, ['name', 'store', 'price', 'd', 'url', 'st', 'pt']); }
     }
     regla(/const PER=\{.*\};\n/, 'const PER=' + js(PER) + ';\n');

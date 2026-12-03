@@ -15,6 +15,8 @@ for (const x of R.filas) {
   const p = D.piezas.find(q => q.id === x.id && q.url === x.pagina); if (!p) continue;
   D._total = (D._total || 0) + 1;
   if (x.hoy.error) continue;
+  // dos precios distintos en la misma página: no se aplica nada (se revisa a mano, con el carrito si hace falta)
+  if (x.hoy.dudoso) { cambios.push(`SIN APLICAR · opción ${x.opcion} · ${p.name}: ${x.hoy.dudoso}`); continue; }
   D._ok = (D._ok || 0) + 1;
   const nuevo = x.hoy.precioTotal || x.hoy.precio;
   if (nuevo && nuevo !== p.price) {

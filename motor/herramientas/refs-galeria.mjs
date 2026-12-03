@@ -17,7 +17,7 @@ if (/cyberpuerta\.mx/.test(url)) {
 }
 fotos = [...new Set(fotos)].slice(0, max);
 if (!fotos.length) { console.error('no se encontraron fotos en', url); process.exit(2); }
-const dir = path.join('refs', 'productos', carpeta);
+const dir = path.join('refs', 'productos', carpeta.replace(/^(\.[\\/])?refs[\\/]productos[\\/]/, ''));   // acepta «carpeta» o «refs/productos/carpeta»
 fs.mkdirSync(dir, { recursive: true });
 const lista = [];
 let i = 1;

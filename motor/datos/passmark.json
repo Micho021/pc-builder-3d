@@ -82,6 +82,18 @@
    "n": "Radeon RX 7600",
    "v": 16435,
    "u": "https://www.videocardbenchmark.net/gpu.php?gpu=Radeon+RX+7600&id=4832"
+  },
+  "ga580": {
+   "n": "Intel Arc A580",
+   "v": 12063,
+   "u": "https://www.videocardbenchmark.net/gpu.php?gpu=Intel+Arc+A580&id=4940",
+   "consultado": "2026-12-02"
+  },
+  "grx9060xt16": {
+   "n": "RX 9060 XT 16 GB",
+   "v": 20146,
+   "u": "https://www.videocardbenchmark.net/gpu.php?gpu=Radeon+RX+9060+XT+16GB&id=5957",
+   "consultado": "2026-12-03"
   }
  }
 }

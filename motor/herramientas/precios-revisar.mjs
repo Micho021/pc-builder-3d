@@ -19,6 +19,16 @@ function leer(html) {
     break;
   }
   const st = html.match(/class="stock[^"]*">([^<]+)</); if (st) r.existencias = dec(st[1]);
+  // Precio que la página muestra (WooCommerce: <p class="price">, el de <ins> si está en oferta). Si no coincide con el de los datos
+  // estructurados, gana el que se ve y se marca «dudoso» para revisarlo a mano (GTech, 2/12/2026: datos 1.229.900, página y carrito 1.669.900).
+  const pv = html.match(/<p class="price[^"]*">([\s\S]*?)<\/p>/);
+  if (pv) {
+    const zona = (pv[1].match(/<ins[\s\S]*?<\/ins>/) || [pv[1]])[0];
+    const nums = [...zona.matchAll(/<bdi>[\s\S]*?<\/span>\s*([\d.,]+)/g)].map(x => +x[1].replace(/[.,](?=\d{3}(\D|$))/g, '').replace(',', '.'));
+    const v = nums.length === 1 ? Math.round(nums[0]) : null;   // si es un rango (variaciones), no se usa
+    if (v && r.precio != null && v !== r.precio) { r.precioDatos = r.precio; r.precio = v; r.dudoso = `la página muestra ${v} y sus datos estructurados dicen ${r.precioDatos}`; }
+    else if (v && r.precio == null) r.precio = v;
+  }
   return r;
 }
 const vistos = new Map(), filas = [];
@@ -48,4 +58,5 @@ const U = [...unicos.values()];
 console.log(`Revisadas ${U.length} páginas (${filas.length} piezas en las opciones revisadas) el ${hoy}`);
 console.log('\nCAMBIOS DE PRECIO:'); U.filter(x => x.cambioDePrecio).forEach(x => console.log(`  op${x.opcion} ${x.pieza.slice(0, 45)} (${x.tienda}): ${f(x.guardado.precio)} → ${f(x.hoy.precioTotal || x.hoy.precio)}${x.hoy.cantidad ? ` (${x.hoy.cantidad} × ${f(x.hoy.precio)})` : ""}`));
 console.log('\nSIN EXISTENCIAS HOY:'); U.filter(x => !x.hoy.error && (x.hoy.disponible === 'no' || /agotado|sin existencias/i.test(x.hoy.existencias || ''))).forEach(x => console.log(`  op${x.opcion} ${x.pieza.slice(0, 45)} (${x.tienda}): ${x.hoy.existencias || 'agotado'}`));
+console.log('\nDOS PRECIOS EN LA MISMA PÁGINA (revisar a mano; precios-aplicar no los toca):'); U.filter(x => x.hoy.dudoso).forEach(x => console.log(`  op${x.opcion} ${x.pieza.slice(0, 45)} (${x.tienda}): ${x.hoy.dudoso}`));
 console.log('\nNO SE PUDO LEER:'); U.filter(x => x.hoy.error).forEach(x => console.log(`  op${x.opcion} ${x.pieza.slice(0, 45)} (${x.tienda}): ${x.hoy.error}`));

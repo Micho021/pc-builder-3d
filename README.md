@@ -81,6 +81,15 @@ Then ask for a PC, for example: *"Build me a gaming PC for about $1,000 with sto
 
 The skill's instructions are in Spanish, but it answers in your language.
 
+### 3D models: quick or exact
+
+The library in [`motor/componentes/`](motor/componentes/) already has more than 90 parts modeled from real photos: cases, motherboards, CPUs, coolers, RAM, SSDs, graphics cards, power supplies, monitors, keyboards, mice, headsets, mouse pads and Wi-Fi adapters. When Claude builds a PC for you, it asks how to handle the parts that are not in it yet:
+
+- **Quick (recommended):** uses the closest model in the library, and the page marks it as "approximate 3D model". Prices, sizes and data are still real and sourced.
+- **Exact:** models each new part from scratch from its photos, and adds it to the library for next time.
+
+> ⚠️ **Modeling from scratch can use a lot of your Claude usage.** For each new part, Claude looks up photos and specs, models it twice (scene and detail viewer), compares it with the photos and tests it. One PC with 9 new parts used about 7 % of a plan's weekly usage. Choose "exact" only if it really matters that the parts look identical to the real ones.
+
 ## Build your own
 
 Everything needed is in [`motor/`](motor/README.md): it explains each folder and the commands (Node.js + bash, no dependencies). The code comments are mostly in Spanish.

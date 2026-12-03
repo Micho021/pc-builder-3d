@@ -1,4 +1,4 @@
-// ══ EXTRAS 2: antigüedad de los precios, guía del primer encendido, consumo de la opción 8 y flujo de aire
+// ══ EXTRAS 2: antigüedad de los precios, guía del primer encendido, consumo de la opción 9 (Xbox) y flujo de aire
 (()=>{const OPT=typeof BOOT_OPT!=='undefined'?BOOT_OPT:0,esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const store={get:k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
   const title=((document.querySelector('h1')||{}).textContent||'').trim().slice(0,60);
@@ -41,8 +41,8 @@
       pn.querySelectorAll('input').forEach(c=>c.onchange=()=>{if(c.checked)done[c.dataset.i]=1;else delete done[c.dataset.i];store.set(KEY,done);draw()})};draw();
   })();
 
-  // ── 3. CONSUMO DE LA OPCIÓN 8: Xbox Series S (cifras de Microsoft) + televisor (la ficha no publica el consumo: lo escribe la persona)
-  (()=>{if(OPT!==8)return;const aside=document.querySelector('aside');if(!aside)return;
+  // ── 3. CONSUMO DE LA OPCIÓN 9: Xbox Series S (cifras de Microsoft) + televisor (la ficha no publica el consumo: lo escribe la persona)
+  (()=>{if(OPT!==9)return;const aside=document.querySelector('aside');if(!aside)return;
     const box=document.createElement('section');box.className='pw';box.innerHTML='<h3 class="ph">Consumo eléctrico y costo de la luz</h3>'+
       '<div class="pw-bars"><div><span>Xbox Series S jugando</span><b>74 W</b><i style="--w:100%"></i></div><div><span>Xbox Series S en el menú</span><b>63 W</b><i style="--w:85%"></i></div></div>'+
       '<p class="small">Promedios medidos en el enchufe por Microsoft (<a href="https://learn.microsoft.com/en-us/gaming/sustainability/lab-platform-baselines" target="_blank" rel="noopener">datos de laboratorio de Xbox ↗</a>).</p>'+

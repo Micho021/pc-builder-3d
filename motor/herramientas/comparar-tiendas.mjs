@@ -1,9 +1,9 @@
 // Compara cada pieza de las opciones con los catálogos importados de todas las tiendas (tiendas/*/catalogo.json) y deja un
 // informe en refs/comparacion-tiendas-AAAA-MM-DD.md: precio actual, el más barato con existencias y dónde. No cambia nada.
 // Marca las variantes (otro modelo parecido: «AC», «V2», «LP», «Ti»…) y lo que la tienda solo vende con el PC armado.
-// Uso: node herramientas/comparar-tiendas.mjs [opciones=1,2,3,4,5,6,7,10]
+// Uso: node herramientas/comparar-tiendas.mjs [opciones=1,2,3,4,5,6,7,8]
 import fs from 'fs';
-const ops = (process.argv[2] || '1,2,3,4,5,6,7,10').split(',');
+const ops = (process.argv[2] || '1,2,3,4,5,6,7,8').split(',');
 const hoy = new Date().toISOString().slice(0, 10);
 const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const GEN = new Set(['de', 'con', 'el', 'la', 'y', 'gb', 'tb', 'oc', 'mm', 'para', 'tarjeta', 'video', 'grafica', 'memoria', 'ram', 'disco', 'ssd', 'solido', 'estado', 'unidad', 'procesador', 'board', 'mother', 'motherboard', 'placa', 'gabinete', 'caja', 'chasis', 'fuente', 'poder', 'monitor', 'teclado', 'mouse', 'diadema', 'audifonos', 'adaptador', 'usb', 'pc', 'gamer', 'rgb', 'argb', 'nvme', 'm', '80', 'plus', 'x', '2', 'geforce', 'radeon', 'amd', 'nvidia', 'intel', 'inalambrico', 'inalambrica', 'gaming', 'combo', 'en', 'del', 'w', 'mhz', 'hz']);

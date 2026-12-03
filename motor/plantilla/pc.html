@@ -801,20 +801,21 @@ const DET=(()=>{
   function buildGPU(sp){const g=new THREE.Group(),k=mats(),L=sp.L,H=sp.H,T=sp.T,st=sp.style||'generic';
     const shM=sp.frente!=null?std2(sp.frente,.3,.85):std2(st==='astral'?0x2d3035:0x0d0e10,st==='astral'?.32:.5,st==='astral'?.75:.25);   // frente: color de la carcasa frontal (según la foto)
     // placa trasera con ranuras de ventilación al final
-    {const s=new THREE.Shape();s.moveTo(4,4);s.lineTo(L-4,4);s.lineTo(L-4,H-4);s.lineTo(4,H-4);s.lineTo(4,4);
-     for(let i=0;i<9;i++){const x=L-16-i*7,p=new THREE.Path();p.moveTo(x,H*.22);p.lineTo(x+3.5,H*.22);p.lineTo(x+3.5,H*.78);p.lineTo(x,H*.78);p.lineTo(x,H*.22);s.holes.push(p)}
+    const bpL=sp.placaTrasera?L*sp.placaTrasera:L;   // placaTrasera: la placa trasera (y la PCB) cubren solo esa parte del largo, desde el soporte (A580 Challenger: ~2/3 según la foto de atrás)
+    {const s=new THREE.Shape();s.moveTo(4,4);s.lineTo(bpL-4,4);s.lineTo(bpL-4,H-4);s.lineTo(4,H-4);s.lineTo(4,4);
+     if(!sp.placaTrasera)for(let i=0;i<9;i++){const x=L-16-i*7,p=new THREE.Path();p.moveTo(x,H*.22);p.lineTo(x+3.5,H*.22);p.lineTo(x+3.5,H*.78);p.lineTo(x,H*.78);p.lineTo(x,H*.22);s.holes.push(p)}
      const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:1.6,bevelEnabled:true,bevelSize:.4,bevelThickness:.3,bevelSegments:1}),st==='astral'?std2(0x3a3d43,.35,.8):k.dark);m.castShadow=m.receiveShadow=true;g.add(m);
      plate(g,L*.3,H*.16,(c,w,h)=>{c.fillStyle='rgba(205,208,214,.9)';fit(c,sp.brand,w/2,h*.75,w*.9,h*.62,700,'center')},L*.38,H*.5,-.35,0,Math.PI);
-     [[10,10],[L-10,10],[10,H-10],[L-10,H-10],[L*.45,H*.2],[L*.45,H*.8]].forEach(([x,y])=>cyl(g,1.6,1,k.nickel,x,y,-.6,'z',12))}
+     [[10,10],[bpL-10,10],[10,H-10],[bpL-10,H-10],[L*.45,H*.2],[L*.45,H*.8]].forEach(([x,y])=>cyl(g,1.6,1,k.nickel,x,y,-.6,'z',12))}
     // PCB y contactos PCIe x16
-    bx(g,L-8,H-8,1.6,k.pcbB,L/2,H/2,2.6);bx(g,89,8,1.6,k.pcbB,40+44.5,-3,2.6);
+    bx(g,bpL-8,H-8,1.6,k.pcbB,bpL/2,H/2,2.6);bx(g,89,8,1.6,k.pcbB,40+44.5,-3,2.6);
     {const a=[];for(let i=0;i<82;i++){const x=41+i*1.06;if(x>51&&x<53.5)continue;a.push([x,-3.6,3.45],[x,-3.6,1.75])}inst(g,new THREE.BoxGeometry(.7,6,.08),k.gold,a)}
     // disipador: aletas que llegan hasta el canto superior (se ven por arriba, como en las fotos) y tubos de cobre
     {const a=[],fh=H-10,fd=T-12;for(let x=10;x<L-8;x+=1.7)a.push([x,H/2+1,3.6+fd/2]);inst(g,new THREE.BoxGeometry(.3,fh,fd),k.alu,a);
      const n=H>120?6:4;for(let i=0;i<n;i++){const y=14+(H-28)*(i+.5)/n,z=3.6+fd*.4;cyl(g,3,L*.82,k.copper,L*.48,y,z,'x',18)}
-     for(let i=0;i<n;i++){const x=L*.2+i*9,b=new THREE.Mesh(new THREE.TorusGeometry(6,3,10,20,Math.PI),k.copper);b.position.set(x,H-4,3.6+fd*.4+6);b.rotation.y=Math.PI/2;g.add(b)}}
+     for(let i=0;i<n;i++){const x=st==='challengerA'?L-12-i*9:L*.2+i*9,b=new THREE.Mesh(new THREE.TorusGeometry(6,3,10,20,Math.PI),k.copper);b.position.set(x,H-4,3.6+fd*.4+6);b.rotation.y=Math.PI/2;g.add(b)}}
     // carcasa frontal
-    const nf=sp.fans,fr=sp.fanR||Math.min(H/2-7,(L-28)/nf/2-3),fx=sp.fanX||(i=>14+(L-28)*(i+.5)/nf);
+    const nf=sp.fans,fr=sp.fanR||Math.min(H/2-7,(L-28)/nf/2-3),fx=Array.isArray(sp.fanX)?(i=>L*sp.fanX[i]):sp.fanX||(i=>14+(L-28)*(i+.5)/nf);   // fanX: lista con el centro de cada ventilador como fracción del largo desde el soporte (medido en la foto)
     const front=(holes)=>{const s=new THREE.Shape(),c=st==='challenger'?10:6;s.moveTo(c,1);s.lineTo(L-c,1);s.lineTo(L-1,c);s.lineTo(L-1,H-c);s.lineTo(L-c,H-1);s.lineTo(c,H-1);s.lineTo(1,H-c);s.lineTo(1,c);s.lineTo(c,1);holes.forEach(p=>s.holes.push(p));
       const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:3,bevelEnabled:true,bevelSize:1,bevelThickness:1,bevelSegments:2,curveSegments:64}),shM);m.position.z=T-4;m.castShadow=m.receiveShadow=true;g.add(m)};
     const circ=i=>{const p=new THREE.Path();p.absarc(fx(i),H/2,fr+1.5,0,Math.PI*2,true);return p};
@@ -846,6 +847,29 @@ const DET=(()=>{
         poly([[L*.4,H-3],[L*.6,H-3],[L*.56,H*.62],[L*.44,H*.62]],'#1d1f22');poly([[L*.4,3],[L*.6,3],[L*.56,H*.38],[L*.44,H*.38]],'#1d1f22');
         poly([[L-2,H*.4],[L-16,3],[L*.84,3],[L-6,H*.4]],'#2a2c30');
         c.globalCompositeOperation='destination-out';for(let i=0;i<nf;i++){c.beginPath();c.arc(fx(i)*sx,h/2,(fr+1.5)*sx,0,7);c.fill()}c.globalCompositeOperation='source-over'},L/2,H/2,T+.35)}
+    else if(st==='challengerA'){
+      // ASRock Challenger de la Arc A580 (fotos de Computadores EPC, refs/productos/gpu-asrock-arc-a580-challenger/): placa plana negra cepillada
+      // con esquinas redondeadas, franja diagonal más clara entre los ventiladores, aro brillante fino en cada ventilador; en el canto, «ASRock» junto al soporte e «intel ARC» en el extremo
+      {const r=9,sh=new THREE.Shape();sh.moveTo(r,1);sh.lineTo(L-r,1);sh.quadraticCurveTo(L-1,1,L-1,r);sh.lineTo(L-1,H-r);sh.quadraticCurveTo(L-1,H-1,L-r,H-1);sh.lineTo(r,H-1);sh.quadraticCurveTo(1,H-1,1,H-r);sh.lineTo(1,r);sh.quadraticCurveTo(1,1,r,1);
+       for(let i=0;i<nf;i++)sh.holes.push(circ(i));
+       const m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:3,bevelEnabled:true,bevelSize:1,bevelThickness:1,bevelSegments:2,curveSegments:64}),shM);m.position.z=T-4;m.castShadow=m.receiveShadow=true;g.add(m)}
+      plate(g,L,H,(c,w,h)=>{const sx=w/L,sy=h/H;c.clearRect(0,0,w,h);
+        // cepillado: rayas finas en diagonal; franja diagonal más clara (de abajo, junto al soporte, hacia arriba, en el extremo)
+        c.strokeStyle='rgba(120,124,130,.10)';c.lineWidth=1;for(let x=-h;x<w;x+=3){c.beginPath();c.moveTo(x,h);c.lineTo(x+h*.35,0);c.stroke()}
+        c.fillStyle='rgba(20,21,24,.65)';c.beginPath();c.moveTo(L*.36*sx,h);c.lineTo(L*.47*sx,h);c.lineTo(L*.66*sx,0);c.lineTo(L*.55*sx,0);c.closePath();c.fill();
+        c.strokeStyle='rgba(130,134,140,.28)';c.lineWidth=1.2*sx;c.beginPath();c.moveTo(L*.36*sx,h);c.lineTo(L*.55*sx,0);c.stroke();c.beginPath();c.moveTo(L*.47*sx,h);c.lineTo(L*.66*sx,0);c.stroke();
+        c.globalCompositeOperation='destination-out';for(let i=0;i<nf;i++){c.beginPath();c.arc(fx(i)*sx,h/2,(fr+1.5)*sx,0,7);c.fill()}c.globalCompositeOperation='source-over'},L/2,H/2,T+.35);
+      {const ring=std2(0x5a5e64,.18,.9);for(let i=0;i<nf;i++){const t=new THREE.Mesh(new THREE.TorusGeometry(fr+1.8,.7,8,90),ring);t.position.set(fx(i),H/2,T+.3);g.add(t)}}
+      plate(g,L*.16,T*.45,(c,w,h)=>{c.fillStyle='rgba(225,228,232,.95)';fit(c,'ASRock',w/2,h*.68,w*.94,h*.5,800,'center')},L*.1,H+.15,T*.6,-Math.PI/2);
+      plate(g,L*.18,T*.45,(c,w,h)=>{c.fillStyle='rgba(225,228,232,.95)';fit(c,sp.edge||'intel ARC',w/2,h*.68,w*.94,h*.5,600,'center')},L*.88,H+.15,T*.6,-Math.PI/2)}
+    else if(st==='tuf'){front(Array.from({length:nf},(_,i)=>circ(i)));
+      // ASUS TUF Gaming RX 9060 XT (fotos de Speed Logic, refs/productos/gpu-asus-tuf-rx-9060-xt-16/): carcasa gris oscuro con las 4 esquinas plateadas
+      // en diagonal; en el canto, «RADEON» al centro y logo TUF amarillo con «TUF GAMING» hacia el extremo
+      plate(g,L,H,(c,w,h)=>{const sx=w/L,sy=h/H;c.clearRect(0,0,w,h);c.fillStyle='#b8bcc2';
+        [[0,0,1,1],[L,0,-1,1],[0,H,1,-1],[L,H,-1,-1]].forEach(([x,y,a,b])=>{c.beginPath();c.moveTo(x*sx,(H-y)*sy);c.lineTo((x+a*34)*sx,(H-y)*sy);c.lineTo(x*sx,(H-y-b*30)*sy);c.closePath();c.fill()});
+        c.globalCompositeOperation='destination-out';for(let i=0;i<nf;i++){c.beginPath();c.arc(fx(i)*sx,h/2,(fr+1.5)*sx,0,7);c.fill()}c.globalCompositeOperation='source-over'},L/2,H/2,T+.35);
+      plate(g,L*.36,T*.5,(c,w,h)=>{c.fillStyle='rgba(238,240,243,.97)';fit(c,sp.edge||'RADEON',w/2,h*.7,w*.94,h*.5,800,'center')},L*.52,H+.15,T*.55,-Math.PI/2);
+      plate(g,L*.16,T*.5,(c,w,h)=>{c.fillStyle='#e8c21c';c.fillRect(w*.02,h*.12,h*.7,h*.7);c.fillStyle='rgba(216,218,222,.95)';fit(c,'TUF GAMING',w*.62,h*.62,w*.6,h*.32,700,'center')},L*.8,H+.15,T*.55,-Math.PI/2)}
     else if(st==='windforce'||st==='ventus'){front(Array.from({length:nf},(_,i)=>circ(i)));
       plate(g,L,H,(c,w,h)=>{const sx=w/L,sy=h/H;c.clearRect(0,0,w,h);
         if(st==='windforce'){c.fillStyle='#4a4d53';[[L*.5,0],[L*.5,H]].forEach(([x,y])=>{c.beginPath();c.moveTo((x-14)*sx,(y?h:0));c.lineTo((x+14)*sx,(y?h:0));c.lineTo(x*sx,(y?H-22:22)*sy);c.fill()});
@@ -867,14 +891,16 @@ const DET=(()=>{
     if(sp.aroVentilador!=null){const am=std2(sp.aroVentilador,.45,.3);for(let i=0;i<nf;i++){const t=new THREE.Mesh(new THREE.TorusGeometry(fr+2.8,2.4,10,72),am);t.position.set(fx(i),H/2,T+.4);g.add(t)}}
     // ventiladores
     const bm=std2(0x141517,.35,.15),humo=std2(0x34363b,.3,.25,{transparent:true,opacity:.8});   // humo: aspas gris semitransparentes (Challenger)
-    for(let i=0;i<nf;i++){const hubDraw=st==='dual'?silverHub('ASUS'):st==='astral'?rogHub:st==='challenger'?((c,w,h)=>{c.fillStyle='#0e0f11';c.beginPath();c.arc(w/2,h/2,w/2,0,7);c.fill();c.strokeStyle='#3a3d42';c.lineWidth=w*.04;c.beginPath();c.arc(w/2,h/2,w*.46,0,7);c.stroke();c.fillStyle='#f2f3f5';fit(c,i?'CHALLENGER':'ASRock',w/2,h*.56,w*.78,h*(i?.13:.17),800,'center')}):st==='windforce'?((c,w,h)=>{c.fillStyle='#16171a';c.beginPath();c.arc(w/2,h/2,w/2,0,7);c.fill();c.strokeStyle='#3a3d42';c.lineWidth=w*.05;c.beginPath();c.arc(w/2,h/2,w*.44,0,7);c.stroke();
-        if(sp.hubTexto){c.fillStyle='#f2f3f5';fit(c,sp.hub||'',w/2,h*.56,w*.8,h*.16,800,'center')}}):st==='ventus'?((c,w,h)=>{c.fillStyle='#131416';c.beginPath();c.arc(w/2,h/2,w/2,0,7);c.fill();c.fillStyle='#d9dbe0';fit(c,'msi',w/2,h*.6,w*.6,h*.3,800,'center')}):null;
-      const f=fan(fr,fr*(st==='astral'?.3:.33),st==='dual'?11:st==='astral'?7:st==='challenger'?11:st==='windforce'?7:st==='ventus'?9:(sp.blades||9),st==='challenger'?humo:bm,sp.hub||'',null,{wf:st==='dual'?.9:st==='astral'?1.7:st==='challenger'?.85:st==='windforce'?1.5:1.2,hub:hubDraw,hubMetal:st==='dual',rim:st==='challenger',pitch:st==='astral'?.5:.42});
+    for(let i=0;i<nf;i++){const chl=st==='challenger'||st==='challengerA',hubDraw=st==='dual'?silverHub('ASUS'):st==='astral'?rogHub:chl?((c,w,h)=>{c.fillStyle='#0e0f11';c.beginPath();c.arc(w/2,h/2,w/2,0,7);c.fill();c.strokeStyle='#3a3d42';c.lineWidth=w*.04;c.beginPath();c.arc(w/2,h/2,w*.46,0,7);c.stroke();c.fillStyle='#f2f3f5';fit(c,i?'CHALLENGER':'ASRock',w/2,h*.56,w*.78,h*(i?.13:.17),800,'center')}):st==='windforce'?((c,w,h)=>{c.fillStyle='#16171a';c.beginPath();c.arc(w/2,h/2,w/2,0,7);c.fill();c.strokeStyle='#3a3d42';c.lineWidth=w*.05;c.beginPath();c.arc(w/2,h/2,w*.44,0,7);c.stroke();
+        if(sp.hubTexto){c.fillStyle='#f2f3f5';fit(c,sp.hub||'',w/2,h*.56,w*.8,h*.16,800,'center')}}):st==='ventus'?((c,w,h)=>{c.fillStyle='#131416';c.beginPath();c.arc(w/2,h/2,w/2,0,7);c.fill();c.fillStyle='#d9dbe0';fit(c,'msi',w/2,h*.6,w*.6,h*.3,800,'center')}):
+        st==='tuf'?((c,w,h)=>{c.fillStyle='#1a1b1e';c.beginPath();c.arc(w/2,h/2,w/2,0,7);c.fill();c.strokeStyle='#4a4d52';c.lineWidth=w*.03;c.beginPath();c.arc(w/2,h/2,w*.44,0,7);c.stroke();c.fillStyle='#e9ebee';fit(c,i===1?'ASUS':'TUF',w/2,h*.6,w*.62,h*(i===1?.2:.28),900,'center')}):null;   // TUF: ASUS en el ventilador del medio, TUF en los de los lados (foto 4)
+      const f=fan(fr,fr*(st==='astral'?.3:.33),st==='dual'?11:st==='astral'?7:chl?11:st==='windforce'?7:st==='ventus'?9:(sp.blades||9),st==='challenger'?humo:bm,sp.hub||'',null,{wf:st==='dual'?.9:st==='astral'?1.7:chl?.85:st==='windforce'?1.5:1.2,hub:hubDraw,hubMetal:st==='dual',rim:chl,pitch:st==='astral'?.5:.42});
       f.position.set(fx(i),H/2,T-7);g.add(f)}
     if(st==='astral'){const l=new THREE.PointLight(0x9a4dff,.6,140,2);l.position.set(L/2,H/2,T-12);g.add(l)}
     // conector de corriente en el canto superior
-    if(sp.conn){const w=sp.conn===16?19:21,n=sp.conn===16?12:8,cx=L*.62;bx(g,w,9,8,k.black,cx,H-1.5,8,.6);
-      const a=[];for(let i=0;i<n;i++){const r=i%2,c2=i>>1;a.push([cx-w/2+3+c2*(w-6)/(n/2-1),H+3.05,6+r*4])}inst(g,new THREE.BoxGeometry(2.2,.2,2.2),std2(0x050506,.9,0),a);bx(g,3,2,2,k.black,cx,H+4,12)}
+    if(sp.conn){const w=sp.conn===16?19:21,n=sp.conn===16?12:8,nc=sp.connN||1;   // connN: cuántos conectores (A580 Challenger: 2 de 8 pines, al final de la PCB)
+      for(let j=0;j<nc;j++){const cx=(sp.placaTrasera?L*sp.placaTrasera-w*nc/2-6:L*.62)+(j-(nc-1)/2)*(w+2);bx(g,w,9,8,k.black,cx,H-1.5,8,.6);
+      const a=[];for(let i=0;i<n;i++){const r=i%2,c2=i>>1;a.push([cx-w/2+3+c2*(w-6)/(n/2-1),H+3.05,6+r*4])}inst(g,new THREE.BoxGeometry(2.2,.2,2.2),std2(0x050506,.9,0),a);bx(g,3,2,2,k.black,cx,H+4,12)}}
     // soporte metálico con puertos (3 DisplayPort + 1 HDMI) y rejilla perforada
     {const slots=Math.max(2,Math.ceil(T/20.32)),bw=slots*20.32,bz0=-3,br=std2(0xc3c7cc,.3,.9);
      bx(g,.9,H+22,bw,br,-.45,H/2-3,bz0+bw/2);bx(g,10,.9,bw,br,-5,H+8,bz0+bw/2);

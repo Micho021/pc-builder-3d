@@ -23,7 +23,7 @@ No se busca ningún precio ni se crea ningún artefacto hasta que la persona con
 12. **Estilo del gabinete:** me da igual (recomendado), con RGB, sobrio, blanco.
 13. **Modelos 3D** (opción única):
     - **Rápidos (recomendado):** las piezas que ya están en la biblioteca se ven exactas; las que no, usan el modelo más parecido que ya exista y la página lo dice («modelo 3D aproximado»). Precios, medidas y datos siguen siendo reales y con fuente. Gasta mucho menos.
-    - **Exactos:** cada pieza nueva se modela desde cero con sus fotos. Se ve igual a la real, pero gasta bastante más (la primera prueba en México, con 9 piezas nuevas, usó cerca del 7 % del uso semanal).
+    - **Exactos:** cada pieza nueva se modela desde cero con sus fotos. Se ve igual a la real, pero **puede consumir mucho del uso de Claude**: por cada pieza nueva hay que buscar fotos y fichas, modelar dos versiones, compararlas y probarlas (la primera prueba en México, con 9 piezas nuevas, usó cerca del 7 % del uso semanal). La pregunta tiene que decirlo así, en la descripción de la opción «Exactos», para que la persona lo sepa antes de elegir.
     Decir cuántas piezas del PC propuesto ya están en la biblioteca si ya se sabe; si no, preguntarla igual antes de modelar.
     La herramienta de preguntas acepta 4 por ronda: si en la ronda 3 tocan más de 4, la 13 pasa a la ronda 4 (o va sola, justo antes del resumen). Nunca se omite.
 

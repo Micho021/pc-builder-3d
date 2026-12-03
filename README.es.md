@@ -79,6 +79,15 @@ Después pide un PC, por ejemplo: *«Ármame un PC para jugar por unos 4 millone
 - Google Chrome, para probar las páginas.
 - **[Claude in Chrome](https://claude.com/chrome)** (extensión de Chrome), **muy recomendada**: muchas tiendas bloquean la lectura automática (Newegg, la tienda de este ejemplo, es una de ellas) y Claude solo puede leer sus precios a través de tu navegador. Sin ella, Claude te pedirá capturas de pantalla de esas páginas.
 
+### Modelos 3D: rápidos o exactos
+
+La biblioteca de [`motor/componentes/`](motor/componentes/) ya trae más de 90 piezas modeladas a partir de fotos reales: gabinetes, tarjetas madre, procesadores, disipadores, memorias, discos, tarjetas gráficas, fuentes, monitores, teclados, mouse, audífonos, pads y adaptadores WiFi. Cuando Claude te arma un PC, te pregunta cómo hacer las piezas que todavía no están:
+
+- **Rápidos (recomendado):** usa el modelo más parecido de la biblioteca y la página lo marca como «modelo 3D aproximado». Precios, medidas y datos siguen siendo reales y con fuente.
+- **Exactos:** modela cada pieza nueva desde cero con sus fotos, y queda en la biblioteca para la próxima vez.
+
+> ⚠️ **Modelar desde cero puede consumir mucho de tu uso de Claude.** Por cada pieza nueva, Claude busca fotos y fichas, la modela en dos versiones (escena y visor de detalle), la compara con las fotos y la prueba. Un PC con 9 piezas nuevas gastó cerca del 7 % del uso semanal de un plan. Elige «exactos» solo si de verdad importa que se vean idénticas a las reales.
+
 ## Arma el tuyo
 
 Todo lo necesario está en [`motor/`](motor/README.md): ahí se explica cada carpeta y los comandos (Node.js + bash, sin dependencias).

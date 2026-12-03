@@ -1,8 +1,8 @@
 // Compara las piezas de las opciones con el catálogo importado de una tienda (tiendas/<tienda>/catalogo.json):
 // busca el mismo producto (marca + números de modelo) y muestra precio y existencias de las dos tiendas. No cambia nada.
-// Uso: node herramientas/comparar-tienda.mjs <carpeta de tiendas/> [opciones=1,2,3,4,5,6,7,10]
+// Uso: node herramientas/comparar-tienda.mjs <carpeta de tiendas/> [opciones=1,2,3,4,5,6,7,8]
 import fs from 'fs';
-const [, , tienda, opsTxt = '1,2,3,4,5,6,7,10'] = process.argv;
+const [, , tienda, opsTxt = '1,2,3,4,5,6,7,8'] = process.argv;
 const C = JSON.parse(fs.readFileSync(`tiendas/${tienda}/catalogo.json`, 'utf8'));
 const norm = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const GEN = new Set(['de', 'con', 'el', 'la', 'y', 'gb', 'tb', 'oc', 'mm', 'para', 'tarjeta', 'video', 'memoria', 'ram', 'disco', 'ssd', 'procesador', 'board', 'gabinete', 'caja', 'fuente', 'poder', 'monitor', 'teclado', 'mouse', 'diadema', 'audifonos', 'adaptador', 'usb', 'pc', 'gamer', 'rgb', 'argb', 'nvme', 'ddr4', 'ddr5', '80', 'plus', 'x', '2x8', '2', 'geforce', 'radeon', 'amd', 'nvidia', 'intel']);
