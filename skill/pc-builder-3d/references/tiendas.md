@@ -23,6 +23,7 @@ Confianza: «sin revisar» quiere decir que todavía no se aplicaron las señale
 | Gamers Colombia | gamerscolombia.com | **no** (catálogo cerrado) | Medellín; revisar producto por producto |
 | Impulso Gamer | impulsogamer.com | sí (WooCommerce, catálogo público) | Medellín, envíos a toda Colombia; catálogo chico (unas 176 referencias al 30/11/2026). Varias gráficas dicen «SOLO EN ENSAMBLE»: solo se venden comprando el PC armado ahí. Avisarlo si se cotiza una suelta |
 | Homecenter | homecenter.com.co | **no** | pedir capturas (muebles, sillas, soportes) |
+| Ktronix | ktronix.com | resultados de búsqueda cargados con JavaScript: leer con Claude in Chrome | **la tienda de tecnología del grupo Alkosto: computadores, piezas y periféricos se buscan aquí, no en Alkosto** (lo aclaró el dueño del proyecto el 3/12/2026) |
 | Alkosto | alkosto.com | **no** automática; **sí con Claude in Chrome** (probado el 30/11/2026: búsqueda y precios se leen con el texto de la página) | si no hay navegador conectado, pedir capturas (consolas, televisores). Ojo: un producto retirado no da error, redirige a la categoría: comprobar que la página abierta sea la del producto |
 | Amazon | amazon.com | **no** | pedir capturas; contar envío e impuestos si se importa |
 
