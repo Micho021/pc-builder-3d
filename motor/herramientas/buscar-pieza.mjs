@@ -43,6 +43,7 @@ function fichas() {
 function palabras(s) {
   s = s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
     .replace(/[™®()\[\],/|+«»"%]/g, ' ').replace(/(\d)\s*[x×]\s*(\d)/g, '$1x$2')
+    .replace(/\b([a-z]+\d+)\.0\b/g, '$1').replace(/\b([a-z])\.(\d)/g, '$1$2')   // «R2.0» = r2 y «M.2» = m2, como en los nombres de archivo
     .replace(/(\d+)\s*gigas?\b/g, '$1gb').replace(/(\d+)\s*mhz\b/g, '$1').replace(/\b(\d+)\s*g\b/g, '$1gb')
     .replace(/(\d+(?:[.,]\d+)?)\s*(tb|gb|mb|hz|w|mm)\b/g, '$1$2')
     .replace(/\b(\d{4})(ti|xt|xtx|gre|super)\b/g, '$1 $2').replace(/-/g, ' ');
