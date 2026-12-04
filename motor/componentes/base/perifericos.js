@@ -52,7 +52,8 @@ function buildKeyboardTKL(o){
   const {x0,x1,z0,z1}=o,mz=(z1-z0-(o.sesenta?15:o.k75?16:o.full?22.5:18.25)*u)/2,mx=(x1-x0-(o.sesenta?5:o.k75?6.25:6.5)*u)/2;
   const kz=(s,w)=>z0+mz+(s+w/2)*u,kx=(d,h)=>x0+mx+(d+h/2)*u;
   const W=2048,H=Math.round(2048*(x1-x0)/(z1-z0));
-  const legend=canvasTex(W,H,g=>{const sx=W/(z1-z0),sy=H/(x1-x0);g.clearRect(0,0,W,H);g.fillStyle='rgba(222,226,232,.9)';g.textAlign='center';g.textBaseline='middle';
+  const legend=canvasTex(W,H,g=>{const sx=W/(z1-z0),sy=H/(x1-x0);g.clearRect(0,0,W,H);g.fillStyle=o.legendColor||'rgba(222,226,232,.9)';   // o.legendColor: letras de color (Logitech G413: rojas, iluminadas)
+  g.textAlign='center';g.textBaseline='middle';
     K.forEach(([d,s,w,l,h])=>{if(!l)return;g.font=`600 ${l.length>2?24:36}px Inter,Arial`;g.fillText(l,(kz(s,w)-z0)*sx,(x1-kx(d,h))*sy)})});
   const base=F,yp=x=>base+o.hf+(x-x0)/(x1-x0)*(o.hb-o.hf),slope=Math.atan2(o.hb-o.hf,x1-x0);
   {const s=new THREE.Shape();s.moveTo(x0,0);s.lineTo(x1,0);s.lineTo(x1,o.hb);s.lineTo(x0,o.hf);s.lineTo(x0,0);
@@ -66,7 +67,7 @@ function buildKeyboardTKL(o){
   const kbLight=new THREE.PointLight(o.ledColor||0xffffff,1,240,2);kbLight.position.set((x0+x1)/2,base+60,(z0+z1)/2);groups.kb.add(kbLight);
   // o.ledColor: luz de un solo color fija (Logitech G413: rojo), sin la animación RGB
   if(!o.ledColor)LEDS.push({inst:ledIm,phases,light:kbLight})}
-  const leg=new THREE.Mesh(new THREE.PlaneGeometry(z1-z0,x1-x0).applyMatrix4(flatBasis),new THREE.MeshStandardMaterial({map:legend,transparent:true,alphaTest:.25,roughness:.5,depthWrite:false}));
+  const leg=new THREE.Mesh(new THREE.PlaneGeometry(z1-z0,x1-x0).applyMatrix4(flatBasis),(o.legendColor?new THREE.MeshBasicMaterial({map:legend,transparent:true,alphaTest:.25,depthWrite:false,toneMapped:false}):new THREE.MeshStandardMaterial({map:legend,transparent:true,alphaTest:.25,roughness:.5,depthWrite:false})));
   const xc=(x0+x1)/2;leg.position.set(xc,yp(xc)+3.2+kH,(z0+z1)/2);leg.rotation.z=slope;groups.kb.add(leg);
   // o.rim: borde de color (Redragon Fizz Pro: contorno rojo arriba y franja roja abajo, según las fotos de Speed Logic; ancho aproximado)
   if(o.rim){const rm=std(o.rim,.45,.2),w=3,yb=base+(o.hf+o.hb)/2,L=Math.hypot(x1-x0,o.hb-o.hf);
