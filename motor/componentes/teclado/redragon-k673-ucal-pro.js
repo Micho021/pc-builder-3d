@@ -1,0 +1,9 @@
+//@@pieza teclado/redragon-k673-ucal-pro — no la usa el ejemplo de este repositorio
+//@@datos {"tipo":"teclado","nombre":"Teclado Redragon K673 Ucal Pro negro RGB (75 %, inalámbrico, switch rojo)","medidasMm":{"ancho":335,"fondo":140,"alto":41,"fuente":"las fuentes no coinciden: vendedores y Keeb-finder dan 335 mm de ancho (Keeb-finder, 335 × 104 mm, fondo que no cuadra con la foto); Redragon, 14,1 × 5,5 × 1,6 pulgadas (358 × 140 × 41 mm). Se usa 335 de ancho, 140 de fondo y 41 de alto: la proporción 335 × 140 coincide con la foto 2 de Speed Logic (aproximado)"},"fuentes":["https://speedlogic.com.co/tienda/teclados/teclado-redragon-k673-ucal-pro-negro-rgb-sp-red-mecanico-inalambrico-usb-c/","https://redragonshop.com/blogs/community/redragon-ucal-k673-pro-keyboard-review","https://keeb-finder.com/keyboards/ucal-k673-uk"],"fotos":["refs/productos/teclado-redragon-k673-ucal-pro/1.jpg","refs/productos/teclado-redragon-k673-ucal-pro/2.jpg","refs/productos/teclado-redragon-k673-ucal-pro/3.jpg","refs/productos/teclado-redragon-k673-ucal-pro/4.jpg"],"detalle":{"W":335,"D":140,"H":41,"layout":"75","knob":true,"color":1316119,"rgb":true,"cable":false,"brand":"REDRAGON"}}
+// ══ Redragon K673 Ucal Pro: mecánico del 75 % (81 teclas según Redragon), negro con RGB bajo cada tecla, inalámbrico (2,4 GHz con receptor USB,
+//    Bluetooth o cable USB-C). Forma según las fotos de Speed Logic (refs/productos/teclado-redragon-k673-ucal-pro/): marco negro de esquinas
+//    redondeadas, fila de funciones pegada al resto, columna de navegación a la derecha, flechas en la esquina y perilla arriba a la derecha.
+//    Aproximado: medidas (ver la ficha), alto del frente y de atrás, letras de la columna de navegación (distribución española).
+marcar('kb');
+buildKeyboardTKL({x0:-560,x1:-420,z0:-772,z1:-437,hf:17,hb:24,H:41,plate:std(new THREE.Color('#141517').convertSRGBToLinear(),.6,.1),k75:true,labels:['≈ 335 mm','≈ 140 mm','≈ 41 mm']});
+correr('kb');

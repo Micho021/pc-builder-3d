@@ -36,7 +36,20 @@ function buildKeyboardTKL(o){
   }
   // o.sesenta: teclado compacto del 60 % (sin fila de funciones, flechas ni bloque de navegación), según la foto de cada teclado
   if(o.sesenta){const k60=K.filter(k=>k[0]!==5.5&&k[1]<15);K.length=0;K.push(...k60)}
-  const {x0,x1,z0,z1}=o,mz=(z1-z0-(o.sesenta?15:18.25)*u)/2,mx=(x1-x0-(o.sesenta?5:6.5)*u)/2;
+  // o.k75: teclado del 75 % (Redragon K673 Ucal Pro, fotos de Speed Logic): fila de funciones pegada al resto, columna de navegación
+  // a la derecha, flechas en la esquina y perilla arriba a la derecha (distribución española; teclas de la columna aproximadas)
+  if(o.k75){K.length=0;
+    R(5.25,[[0,1,'Esc'],...['F1','F2','F3','F4'].map((l,i)=>[1.25+i,1,l]),...['F5','F6','F7','F8'].map((l,i)=>[5.5+i,1,l]),...['F9','F10','F11','F12'].map((l,i)=>[9.75+i,1,l]),[14,1,'Supr']]);
+    R(4,[...['º','1','2','3','4','5','6','7','8','9','0',"'",'¡'].map((l,i)=>[i,1,l]),[13,2,'⌫'],[15,1,'Inicio']]);
+    R(3,[[0,1.5,'Tab'],...'QWERTYUIOP'.split('').map((l,i)=>[1.5+i,1,l]),[11.5,1,'`'],[12.5,1,'+'],[13.5,1.5,'↵'],[15,1,'RePág']]);
+    R(2,[[0,1.75,'Mayús'],...'ASDFGHJKLÑ'.split('').map((l,i)=>[1.75+i,1,l]),[11.75,1,'´'],[12.75,1,'Ç'],[13.75,1.25,''],[15,1,'AvPág']]);
+    R(1,[[0,1.25,'⇧'],[1.25,1,'<'],...['Z','X','C','V','B','N','M',',','.','-'].map((l,i)=>[2.25+i,1,l]),[12.25,1.75,'⇧'],[14,1,'↑'],[15,1,'Fin']]);
+    R(0,[[0,1.25,'Ctrl'],[1.25,1.25,'Win'],[2.5,1.25,'Alt'],[3.75,6.25,''],[10,1,'AltGr'],[11,1,'Fn'],[12,1,'Ctrl'],[13,1,'←'],[14,1,'↓'],[15,1,'→']])}
+  // o.full: tamaño completo con teclado numérico (Logitech K120 y G213, fotos de Speed Logic)
+  if(o.full){R(4,[[18.5,1,'Num'],[19.5,1,'/'],[20.5,1,'*'],[21.5,1,'-']]);R(3,[[18.5,1,'7'],[19.5,1,'8'],[20.5,1,'9'],[21.5,1,'+',2]]);R(2,[[18.5,1,'4'],[19.5,1,'5'],[20.5,1,'6']]);
+    R(1,[[18.5,1,'1'],[19.5,1,'2'],[20.5,1,'3'],[21.5,1,o.us?'Enter':'Intro',2]]);R(0,[[18.5,2,'0'],[20.5,1,'.']]);
+    K.forEach(k=>{if(k[4]===2&&k[1]===21.5)k[0]-=1})}
+  const {x0,x1,z0,z1}=o,mz=(z1-z0-(o.sesenta?15:o.k75?16:o.full?22.5:18.25)*u)/2,mx=(x1-x0-(o.sesenta?5:o.k75?6.25:6.5)*u)/2;
   const kz=(s,w)=>z0+mz+(s+w/2)*u,kx=(d,h)=>x0+mx+(d+h/2)*u;
   const W=2048,H=Math.round(2048*(x1-x0)/(z1-z0));
   const legend=canvasTex(W,H,g=>{const sx=W/(z1-z0),sy=H/(x1-x0);g.clearRect(0,0,W,H);g.fillStyle='rgba(222,226,232,.9)';g.textAlign='center';g.textBaseline='middle';
@@ -44,24 +57,40 @@ function buildKeyboardTKL(o){
   const base=F,yp=x=>base+o.hf+(x-x0)/(x1-x0)*(o.hb-o.hf),slope=Math.atan2(o.hb-o.hf,x1-x0);
   {const s=new THREE.Shape();s.moveTo(x0,0);s.lineTo(x1,0);s.lineTo(x1,o.hb);s.lineTo(x0,o.hf);s.lineTo(x0,0);
    const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:z1-z0,bevelEnabled:true,bevelSize:2.5,bevelThickness:2.5,bevelSegments:3}),o.plate);m.position.set(0,base,z0);m.castShadow=m.receiveShadow=true;groups.kb.add(m)}
-  const keyMat=std(0xffffff,.6,.05,{map:matteTex}),items=[],leds=[],phases=[];
-  K.forEach(([d,s,w,l,h])=>{const x=kx(d,h),z=kz(s,w);items.push([x,yp(x)+7.5,z,0,0,slope,h*u-2.6,9,w*u-2.6]);leds.push([x,yp(x)+.9,z,slope,h*u-.4,1.2,w*u-.4]);phases.push((z-z0)/(z1-z0)*.85)});
+  const kH=o.keyH||9,keyMat=std(0xffffff,.6,.05,{map:matteTex}),items=[],leds=[],phases=[];
+  K.forEach(([d,s,w,l,h])=>{const x=kx(d,h),z=kz(s,w);items.push([x,yp(x)+3+kH/2,z,0,0,slope,h*u-2.6,kH,w*u-2.6]);leds.push([x,yp(x)+.9,z,slope,h*u-.4,1.2,w*u-.4]);phases.push((z-z0)/(z1-z0)*.85)});
   Inst(THREE.RoundedBoxGeometry?new THREE.RoundedBoxGeometry(1,1,1,1,.22):new THREE.BoxGeometry(1,1,1),keyMat,'kb',items);
-  const ledIm=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),leds.length);
-  leds.forEach((it,i)=>{_o.position.set(it[0],it[1],it[2]);_o.rotation.set(0,0,it[3]);_o.scale.set(it[4],it[5],it[6]);_o.updateMatrix();ledIm.setMatrixAt(i,_o.matrix);ledIm.setColorAt(i,new THREE.Color(1,1,1))});
+  if(o.led!==false){const ledIm=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),leds.length);
+  leds.forEach((it,i)=>{_o.position.set(it[0],it[1],it[2]);_o.rotation.set(0,0,it[3]);_o.scale.set(it[4],it[5],it[6]);_o.updateMatrix();ledIm.setMatrixAt(i,_o.matrix);ledIm.setColorAt(i,o.ledColor?new THREE.Color(o.ledColor):new THREE.Color(1,1,1))});
   groups.kb.add(ledIm);
-  const kbLight=new THREE.PointLight(0xffffff,1,240,2);kbLight.position.set((x0+x1)/2,base+60,(z0+z1)/2);groups.kb.add(kbLight);
-  LEDS.push({inst:ledIm,phases,light:kbLight});
+  const kbLight=new THREE.PointLight(o.ledColor||0xffffff,1,240,2);kbLight.position.set((x0+x1)/2,base+60,(z0+z1)/2);groups.kb.add(kbLight);
+  // o.ledColor: luz de un solo color fija (Logitech G413: rojo), sin la animación RGB
+  if(!o.ledColor)LEDS.push({inst:ledIm,phases,light:kbLight})}
   const leg=new THREE.Mesh(new THREE.PlaneGeometry(z1-z0,x1-x0).applyMatrix4(flatBasis),new THREE.MeshStandardMaterial({map:legend,transparent:true,alphaTest:.25,roughness:.5,depthWrite:false}));
-  const xc=(x0+x1)/2;leg.position.set(xc,yp(xc)+12.2,(z0+z1)/2);leg.rotation.z=slope;groups.kb.add(leg);
+  const xc=(x0+x1)/2;leg.position.set(xc,yp(xc)+3.2+kH,(z0+z1)/2);leg.rotation.z=slope;groups.kb.add(leg);
+  // o.rim: borde de color (Redragon Fizz Pro: contorno rojo arriba y franja roja abajo, según las fotos de Speed Logic; ancho aproximado)
+  if(o.rim){const rm=std(o.rim,.45,.2),w=3,yb=base+(o.hf+o.hb)/2,L=Math.hypot(x1-x0,o.hb-o.hf);
+    [z0-2.5+w/2,z1+2.5-w/2].forEach(z=>{const m=new THREE.Mesh(new THREE.BoxGeometry(L+5,1.2,w),rm);m.position.set((x0+x1)/2,yb+.6,z);m.rotation.z=slope;groups.kb.add(m)});
+    [[x0-2.5+w/2,o.hf],[x1+2.5-w/2,o.hb]].forEach(([x,h])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,1.2,z1-z0+5),rm);m.position.set(x,base+h+.6,(z0+z1)/2);m.rotation.z=slope;groups.kb.add(m)});
+    const b=new THREE.Mesh(new THREE.BoxGeometry(x1-x0+5.6,Math.min(o.hf,o.hb)*.35,z1-z0+5.6),rm);b.position.set((x0+x1)/2,base+Math.min(o.hf,o.hb)*.175,(z0+z1)/2);groups.kb.add(b)}
+  // o.logo = {t, d, s, w, color}: letrero sobre la placa en la fila d y la columna s (en teclas), w teclas de ancho
+  if(o.logo){const L=o.logo,lw=L.w*u,lh=u*.55,t=canvasTex(512,Math.round(512*lh/lw),(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle=L.color||'#e0202a';g.textAlign='center';g.textBaseline='middle';g.font='italic 800 '+Math.round(h*.8)+'px Arial';g.fillText(L.t,w/2,h/2)});
+    const x=kx(L.d,1),p=new THREE.Mesh(new THREE.PlaneGeometry(lw,lh).applyMatrix4(flatBasis),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));p.position.set(x,yp(x)+2.9,kz(L.s,0));p.rotation.z=slope;groups.kb.add(p)}
+  if(o.k75){const x=kx(5.25,1),z=kz(15,1);Cyl(u*.42,11,std(0x2a2b2f,.35,.7),'kb',V(x,yp(x)+5.5,z),'y',36)}   // perilla
+  // o.wrist: reposamuñecas pegado al frente (G213; alto aproximado). Las cotas miden el teclado completo
+  if(o.wrist){const m=new THREE.Mesh(THREE.RoundedBoxGeometry?new THREE.RoundedBoxGeometry(o.wrist+2,o.hf*.8,z1-z0+5,2,3):new THREE.BoxGeometry(o.wrist+2,o.hf*.8,z1-z0+5),o.plate);
+    m.position.set(x0-o.wrist/2+1,base+o.hf*.4,(z0+z1)/2);m.castShadow=m.receiveShadow=true;groups.kb.add(m)}
+  // o.media: 4 teclas multimedia pequeñas sobre el teclado numérico (G213, foto de Speed Logic; tamaño aproximado)
+  if(o.media)for(let i=0;i<4;i++){const x=kx(5.5,1),m=new THREE.Mesh(new THREE.BoxGeometry(9,4,12),std(0x0e0f11,.8,0));m.position.set(x,yp(x)+4.5,kz(18.6+i*.95,1));m.rotation.z=slope;groups.kb.add(m)}
+  const xw=x0-(o.wrist||0);
   if(o.cable)extra('kb',deskCable(o.cable));
-  PER_DIMS.push(['kb',[x0-22,F+2,z0],[x0-22,F+2,z1],o.labels[0]],['kb',[x0,F+2,z0-22],[x1,F+2,z0-22],o.labels[1]],['kb',[x1+12,F,z1+12],[x1+12,F+o.H,z1+12],o.labels[2]]);}
+  PER_DIMS.push(['kb',[xw-22,F+2,z0],[xw-22,F+2,z1],o.labels[0]],['kb',[xw,F+2,z0-22],[x1,F+2,z0-22],o.labels[1]],['kb',[x1+12,F,z1+12],[x1+12,F+o.H,z1+12],o.labels[2]]);}
 
 // ── Mouse: 'ergo' = diestro con apoyo para el pulgar; 'sym' = simétrico. Medidas L × W × H en mm
 function buildMouse(o){
   const g=new THREE.Group();g.position.set(o.x,F+(o.on||0),o.z);groups.mouse.add(g);
   const add=m=>{m.castShadow=m.receiveShadow=true;g.add(m);return m};
-  {const M=mouseModel(o.kind,{color:o.color,mat:std,srgb:true});M.traverse(x=>{if(x.isMesh){x.castShadow=true;x.receiveShadow=true}});g.add(M);if(o.rgb&&M.userData.rgbMats.length)LEDS.push({mats:M.userData.rgbMats,phase:.3})}
+  {const M=mouseModel(o.kind,{color:o.color,accent:o.accent,mat:std,srgb:true});M.traverse(x=>{if(x.isMesh){x.castShadow=true;x.receiveShadow=true}});g.add(M);if(o.rgb&&M.userData.rgbMats.length)LEDS.push({mats:M.userData.rgbMats,phase:.3})}
   if(o.cable)extra('mouse',deskCable(o.cable,1.5));
   const L=o.L/2,Wh=o.W/2;
   PER_DIMS.push(['mouse',[o.x-L,F+3,o.z+Wh+30],[o.x+L,F+3,o.z+Wh+30],o.labels[0]],['mouse',[o.x+L+20,F+3,o.z-Wh],[o.x+L+20,F+3,o.z+Wh],o.labels[1]],['mouse',[o.x-L-14,F,o.z],[o.x-L-14,F+o.H,o.z],o.labels[2]]);}
@@ -70,7 +99,7 @@ function buildMouse(o){
 function buildHeadset(o){
   const g=new THREE.Group();g.position.set(o.x,F,o.z);groups.headset.add(g);
   const add=m=>{m.castShadow=m.receiveShadow=true;g.add(m);return m};
-  const shell=std(o.shell,.45,.2,{map:o.shell===0xffffff?null:matteTex}),pad=std(0xffffff,.9,0,{map:fabricTex}),acc=std(o.accent,.35,o.metal?.8:.2),fork=std(o.fork||0x9aa0a8,.3,.9);
+  const shell=std(o.shell,.45,.2,{map:o.shell===0xffffff?null:matteTex}),pad=std(o.padColor!=null?o.padColor:0xffffff,.9,0,{map:fabricTex}),acc=std(o.accent,o.forkPlastic?.5:.35,o.metal?.8:o.forkPlastic?.05:.2,o.forkPlastic?{map:matteTex}:undefined),fork=std(o.fork||0x9aa0a8,o.forkPlastic?.55:.3,o.forkPlastic?.1:.9,o.forkPlastic?{map:matteTex}:undefined);
   const CZ0=70,CYc=52;
   [-1,1].forEach(sd=>{
     const c=add(new THREE.Mesh(new THREE.CylinderGeometry(1,1,24,56),shell));c.rotation.x=Math.PI/2;c.scale.set(36,1,46);c.position.set(0,CYc,sd*(CZ0+5));
@@ -78,10 +107,15 @@ function buildHeadset(o){
     const cu=add(new THREE.Mesh(new THREE.TorusGeometry(26,9,16,48),pad));cu.scale.set(1.05,1.38,1);cu.position.set(0,CYc,sd*(CZ0-11));
     const fk=add(new THREE.Mesh(new THREE.BoxGeometry(6,52,5),fork));fk.position.set(-31,CYc+26,sd*(CZ0+5));
     const fk2=add(new THREE.Mesh(new THREE.BoxGeometry(6,52,5),fork));fk2.position.set(31,CYc+26,sd*(CZ0+5));
-    const top=add(new THREE.Mesh(new THREE.BoxGeometry(68,6,8),fork));top.position.set(0,CYc+52,sd*(CZ0+5));});
+    const top=add(new THREE.Mesh(new THREE.BoxGeometry(68,6,8),fork));top.position.set(0,CYc+52,sd*(CZ0+5));
+    // o.inner: tela de color dentro de la almohadilla (H120: roja); o.rgbArc: arco de luz en la mitad de adelante de la tapa (H120; recorrido aproximado)
+    if(o.inner!=null){const t=add(new THREE.Mesh(new THREE.CircleGeometry(22,40),std(o.inner,.95,0,{map:fabricTex,side:THREE.DoubleSide})));t.scale.set(1.05,1.38,1);t.position.set(0,CYc,sd*(CZ0-6))}
+    if(o.rgbArc){const m=new THREE.MeshBasicMaterial({color:0xff3a8a,toneMapped:false}),a=add(new THREE.Mesh(new THREE.TorusGeometry(31,1.1,8,40,Math.PI*.9),m));a.scale.set(1,1.3,1);a.rotation.z=Math.PI*.55;a.position.set(0,CYc,sd*(CZ0+18.6));LEDS.push({mats:[m],phase:sd*.2})}
+    if(o.bisagra){const bz=add(new THREE.Mesh(new THREE.BoxGeometry(14,8,9),std(o.bisagra,.4,.3)));bz.position.set(0,CYc+54,sd*(CZ0+5))}});   // bisagra de color (G325: lila)
   const arc=(rz,ry,yc,w,th,mat)=>{for(let i=0;i<40;i++){const a0=i/40*Math.PI,a1=(i+1)/40*Math.PI,z0=rz*Math.cos(a0),y0=yc+ry*Math.sin(a0),z1=rz*Math.cos(a1),y1=yc+ry*Math.sin(a1);
     const m=add(new THREE.Mesh(new THREE.BoxGeometry(w,th,Math.hypot(z1-z0,y1-y0)+.8),mat));m.position.set(0,(y0+y1)/2,(z0+z1)/2);m.rotation.x=Math.atan2(-(y1-y0),z1-z0)}};
   arc(78,86,108,o.strap?14:30,o.strap?4:7,o.strap?fork:pad);
+  if(o.bandPad!=null)arc(74.5,82.5,108,26,2.5,std(o.bandPad,.9,0,{map:fabricTex}));   // cara de abajo de la banda de color (H120: roja)
   if(o.strap)arc(72,72,108,32,2.5,std(o.strapColor||0x2a2c31,.9,0,{map:fabricTex}));
   if(o.mic){add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-20,26,-(CZ0+14)),V(-60,16,-(CZ0+10)),V(-104,20,-52)]),40,2.3,8,false),std(0x16171a,.5,.1)));
     add(new THREE.Mesh(new THREE.SphereGeometry(o.foam?10:5,20,14),o.foam?pad:std(0x16171a,.5,.1))).position.set(-108,20,-50);}

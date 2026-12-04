@@ -1135,7 +1135,20 @@ function buildKeyboardTKL(o){
   }
   // o.sesenta: teclado compacto del 60 % (sin fila de funciones, flechas ni bloque de navegación), según la foto de cada teclado
   if(o.sesenta){const k60=K.filter(k=>k[0]!==5.5&&k[1]<15);K.length=0;K.push(...k60)}
-  const {x0,x1,z0,z1}=o,mz=(z1-z0-(o.sesenta?15:18.25)*u)/2,mx=(x1-x0-(o.sesenta?5:6.5)*u)/2;
+  // o.k75: teclado del 75 % (Redragon K673 Ucal Pro, fotos de Speed Logic): fila de funciones pegada al resto, columna de navegación
+  // a la derecha, flechas en la esquina y perilla arriba a la derecha (distribución española; teclas de la columna aproximadas)
+  if(o.k75){K.length=0;
+    R(5.25,[[0,1,'Esc'],...['F1','F2','F3','F4'].map((l,i)=>[1.25+i,1,l]),...['F5','F6','F7','F8'].map((l,i)=>[5.5+i,1,l]),...['F9','F10','F11','F12'].map((l,i)=>[9.75+i,1,l]),[14,1,'Supr']]);
+    R(4,[...['º','1','2','3','4','5','6','7','8','9','0',"'",'¡'].map((l,i)=>[i,1,l]),[13,2,'⌫'],[15,1,'Inicio']]);
+    R(3,[[0,1.5,'Tab'],...'QWERTYUIOP'.split('').map((l,i)=>[1.5+i,1,l]),[11.5,1,'`'],[12.5,1,'+'],[13.5,1.5,'↵'],[15,1,'RePág']]);
+    R(2,[[0,1.75,'Mayús'],...'ASDFGHJKLÑ'.split('').map((l,i)=>[1.75+i,1,l]),[11.75,1,'´'],[12.75,1,'Ç'],[13.75,1.25,''],[15,1,'AvPág']]);
+    R(1,[[0,1.25,'⇧'],[1.25,1,'<'],...['Z','X','C','V','B','N','M',',','.','-'].map((l,i)=>[2.25+i,1,l]),[12.25,1.75,'⇧'],[14,1,'↑'],[15,1,'Fin']]);
+    R(0,[[0,1.25,'Ctrl'],[1.25,1.25,'Win'],[2.5,1.25,'Alt'],[3.75,6.25,''],[10,1,'AltGr'],[11,1,'Fn'],[12,1,'Ctrl'],[13,1,'←'],[14,1,'↓'],[15,1,'→']])}
+  // o.full: tamaño completo con teclado numérico (Logitech K120 y G213, fotos de Speed Logic)
+  if(o.full){R(4,[[18.5,1,'Num'],[19.5,1,'/'],[20.5,1,'*'],[21.5,1,'-']]);R(3,[[18.5,1,'7'],[19.5,1,'8'],[20.5,1,'9'],[21.5,1,'+',2]]);R(2,[[18.5,1,'4'],[19.5,1,'5'],[20.5,1,'6']]);
+    R(1,[[18.5,1,'1'],[19.5,1,'2'],[20.5,1,'3'],[21.5,1,o.us?'Enter':'Intro',2]]);R(0,[[18.5,2,'0'],[20.5,1,'.']]);
+    K.forEach(k=>{if(k[4]===2&&k[1]===21.5)k[0]-=1})}
+  const {x0,x1,z0,z1}=o,mz=(z1-z0-(o.sesenta?15:o.k75?16:o.full?22.5:18.25)*u)/2,mx=(x1-x0-(o.sesenta?5:o.k75?6.25:6.5)*u)/2;
   const kz=(s,w)=>z0+mz+(s+w/2)*u,kx=(d,h)=>x0+mx+(d+h/2)*u;
   const W=2048,H=Math.round(2048*(x1-x0)/(z1-z0));
   const legend=canvasTex(W,H,g=>{const sx=W/(z1-z0),sy=H/(x1-x0);g.clearRect(0,0,W,H);g.fillStyle='rgba(222,226,232,.9)';g.textAlign='center';g.textBaseline='middle';
@@ -1143,24 +1156,40 @@ function buildKeyboardTKL(o){
   const base=F,yp=x=>base+o.hf+(x-x0)/(x1-x0)*(o.hb-o.hf),slope=Math.atan2(o.hb-o.hf,x1-x0);
   {const s=new THREE.Shape();s.moveTo(x0,0);s.lineTo(x1,0);s.lineTo(x1,o.hb);s.lineTo(x0,o.hf);s.lineTo(x0,0);
    const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:z1-z0,bevelEnabled:true,bevelSize:2.5,bevelThickness:2.5,bevelSegments:3}),o.plate);m.position.set(0,base,z0);m.castShadow=m.receiveShadow=true;groups.kb.add(m)}
-  const keyMat=std(0xffffff,.6,.05,{map:matteTex}),items=[],leds=[],phases=[];
-  K.forEach(([d,s,w,l,h])=>{const x=kx(d,h),z=kz(s,w);items.push([x,yp(x)+7.5,z,0,0,slope,h*u-2.6,9,w*u-2.6]);leds.push([x,yp(x)+.9,z,slope,h*u-.4,1.2,w*u-.4]);phases.push((z-z0)/(z1-z0)*.85)});
+  const kH=o.keyH||9,keyMat=std(0xffffff,.6,.05,{map:matteTex}),items=[],leds=[],phases=[];
+  K.forEach(([d,s,w,l,h])=>{const x=kx(d,h),z=kz(s,w);items.push([x,yp(x)+3+kH/2,z,0,0,slope,h*u-2.6,kH,w*u-2.6]);leds.push([x,yp(x)+.9,z,slope,h*u-.4,1.2,w*u-.4]);phases.push((z-z0)/(z1-z0)*.85)});
   Inst(THREE.RoundedBoxGeometry?new THREE.RoundedBoxGeometry(1,1,1,1,.22):new THREE.BoxGeometry(1,1,1),keyMat,'kb',items);
-  const ledIm=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),leds.length);
-  leds.forEach((it,i)=>{_o.position.set(it[0],it[1],it[2]);_o.rotation.set(0,0,it[3]);_o.scale.set(it[4],it[5],it[6]);_o.updateMatrix();ledIm.setMatrixAt(i,_o.matrix);ledIm.setColorAt(i,new THREE.Color(1,1,1))});
+  if(o.led!==false){const ledIm=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),leds.length);
+  leds.forEach((it,i)=>{_o.position.set(it[0],it[1],it[2]);_o.rotation.set(0,0,it[3]);_o.scale.set(it[4],it[5],it[6]);_o.updateMatrix();ledIm.setMatrixAt(i,_o.matrix);ledIm.setColorAt(i,o.ledColor?new THREE.Color(o.ledColor):new THREE.Color(1,1,1))});
   groups.kb.add(ledIm);
-  const kbLight=new THREE.PointLight(0xffffff,1,240,2);kbLight.position.set((x0+x1)/2,base+60,(z0+z1)/2);groups.kb.add(kbLight);
-  LEDS.push({inst:ledIm,phases,light:kbLight});
+  const kbLight=new THREE.PointLight(o.ledColor||0xffffff,1,240,2);kbLight.position.set((x0+x1)/2,base+60,(z0+z1)/2);groups.kb.add(kbLight);
+  // o.ledColor: luz de un solo color fija (Logitech G413: rojo), sin la animación RGB
+  if(!o.ledColor)LEDS.push({inst:ledIm,phases,light:kbLight})}
   const leg=new THREE.Mesh(new THREE.PlaneGeometry(z1-z0,x1-x0).applyMatrix4(flatBasis),new THREE.MeshStandardMaterial({map:legend,transparent:true,alphaTest:.25,roughness:.5,depthWrite:false}));
-  const xc=(x0+x1)/2;leg.position.set(xc,yp(xc)+12.2,(z0+z1)/2);leg.rotation.z=slope;groups.kb.add(leg);
+  const xc=(x0+x1)/2;leg.position.set(xc,yp(xc)+3.2+kH,(z0+z1)/2);leg.rotation.z=slope;groups.kb.add(leg);
+  // o.rim: borde de color (Redragon Fizz Pro: contorno rojo arriba y franja roja abajo, según las fotos de Speed Logic; ancho aproximado)
+  if(o.rim){const rm=std(o.rim,.45,.2),w=3,yb=base+(o.hf+o.hb)/2,L=Math.hypot(x1-x0,o.hb-o.hf);
+    [z0-2.5+w/2,z1+2.5-w/2].forEach(z=>{const m=new THREE.Mesh(new THREE.BoxGeometry(L+5,1.2,w),rm);m.position.set((x0+x1)/2,yb+.6,z);m.rotation.z=slope;groups.kb.add(m)});
+    [[x0-2.5+w/2,o.hf],[x1+2.5-w/2,o.hb]].forEach(([x,h])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,1.2,z1-z0+5),rm);m.position.set(x,base+h+.6,(z0+z1)/2);m.rotation.z=slope;groups.kb.add(m)});
+    const b=new THREE.Mesh(new THREE.BoxGeometry(x1-x0+5.6,Math.min(o.hf,o.hb)*.35,z1-z0+5.6),rm);b.position.set((x0+x1)/2,base+Math.min(o.hf,o.hb)*.175,(z0+z1)/2);groups.kb.add(b)}
+  // o.logo = {t, d, s, w, color}: letrero sobre la placa en la fila d y la columna s (en teclas), w teclas de ancho
+  if(o.logo){const L=o.logo,lw=L.w*u,lh=u*.55,t=canvasTex(512,Math.round(512*lh/lw),(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle=L.color||'#e0202a';g.textAlign='center';g.textBaseline='middle';g.font='italic 800 '+Math.round(h*.8)+'px Arial';g.fillText(L.t,w/2,h/2)});
+    const x=kx(L.d,1),p=new THREE.Mesh(new THREE.PlaneGeometry(lw,lh).applyMatrix4(flatBasis),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));p.position.set(x,yp(x)+2.9,kz(L.s,0));p.rotation.z=slope;groups.kb.add(p)}
+  if(o.k75){const x=kx(5.25,1),z=kz(15,1);Cyl(u*.42,11,std(0x2a2b2f,.35,.7),'kb',V(x,yp(x)+5.5,z),'y',36)}   // perilla
+  // o.wrist: reposamuñecas pegado al frente (G213; alto aproximado). Las cotas miden el teclado completo
+  if(o.wrist){const m=new THREE.Mesh(THREE.RoundedBoxGeometry?new THREE.RoundedBoxGeometry(o.wrist+2,o.hf*.8,z1-z0+5,2,3):new THREE.BoxGeometry(o.wrist+2,o.hf*.8,z1-z0+5),o.plate);
+    m.position.set(x0-o.wrist/2+1,base+o.hf*.4,(z0+z1)/2);m.castShadow=m.receiveShadow=true;groups.kb.add(m)}
+  // o.media: 4 teclas multimedia pequeñas sobre el teclado numérico (G213, foto de Speed Logic; tamaño aproximado)
+  if(o.media)for(let i=0;i<4;i++){const x=kx(5.5,1),m=new THREE.Mesh(new THREE.BoxGeometry(9,4,12),std(0x0e0f11,.8,0));m.position.set(x,yp(x)+4.5,kz(18.6+i*.95,1));m.rotation.z=slope;groups.kb.add(m)}
+  const xw=x0-(o.wrist||0);
   if(o.cable)extra('kb',deskCable(o.cable));
-  PER_DIMS.push(['kb',[x0-22,F+2,z0],[x0-22,F+2,z1],o.labels[0]],['kb',[x0,F+2,z0-22],[x1,F+2,z0-22],o.labels[1]],['kb',[x1+12,F,z1+12],[x1+12,F+o.H,z1+12],o.labels[2]]);}
+  PER_DIMS.push(['kb',[xw-22,F+2,z0],[xw-22,F+2,z1],o.labels[0]],['kb',[xw,F+2,z0-22],[x1,F+2,z0-22],o.labels[1]],['kb',[x1+12,F,z1+12],[x1+12,F+o.H,z1+12],o.labels[2]]);}
 
 // ── Mouse: 'ergo' = diestro con apoyo para el pulgar; 'sym' = simétrico. Medidas L × W × H en mm
 function buildMouse(o){
   const g=new THREE.Group();g.position.set(o.x,F+(o.on||0),o.z);groups.mouse.add(g);
   const add=m=>{m.castShadow=m.receiveShadow=true;g.add(m);return m};
-  {const M=mouseModel(o.kind,{color:o.color,mat:std,srgb:true});M.traverse(x=>{if(x.isMesh){x.castShadow=true;x.receiveShadow=true}});g.add(M);if(o.rgb&&M.userData.rgbMats.length)LEDS.push({mats:M.userData.rgbMats,phase:.3})}
+  {const M=mouseModel(o.kind,{color:o.color,accent:o.accent,mat:std,srgb:true});M.traverse(x=>{if(x.isMesh){x.castShadow=true;x.receiveShadow=true}});g.add(M);if(o.rgb&&M.userData.rgbMats.length)LEDS.push({mats:M.userData.rgbMats,phase:.3})}
   if(o.cable)extra('mouse',deskCable(o.cable,1.5));
   const L=o.L/2,Wh=o.W/2;
   PER_DIMS.push(['mouse',[o.x-L,F+3,o.z+Wh+30],[o.x+L,F+3,o.z+Wh+30],o.labels[0]],['mouse',[o.x+L+20,F+3,o.z-Wh],[o.x+L+20,F+3,o.z+Wh],o.labels[1]],['mouse',[o.x-L-14,F,o.z],[o.x-L-14,F+o.H,o.z],o.labels[2]]);}
@@ -1169,7 +1198,7 @@ function buildMouse(o){
 function buildHeadset(o){
   const g=new THREE.Group();g.position.set(o.x,F,o.z);groups.headset.add(g);
   const add=m=>{m.castShadow=m.receiveShadow=true;g.add(m);return m};
-  const shell=std(o.shell,.45,.2,{map:o.shell===0xffffff?null:matteTex}),pad=std(0xffffff,.9,0,{map:fabricTex}),acc=std(o.accent,.35,o.metal?.8:.2),fork=std(o.fork||0x9aa0a8,.3,.9);
+  const shell=std(o.shell,.45,.2,{map:o.shell===0xffffff?null:matteTex}),pad=std(o.padColor!=null?o.padColor:0xffffff,.9,0,{map:fabricTex}),acc=std(o.accent,o.forkPlastic?.5:.35,o.metal?.8:o.forkPlastic?.05:.2,o.forkPlastic?{map:matteTex}:undefined),fork=std(o.fork||0x9aa0a8,o.forkPlastic?.55:.3,o.forkPlastic?.1:.9,o.forkPlastic?{map:matteTex}:undefined);
   const CZ0=70,CYc=52;
   [-1,1].forEach(sd=>{
     const c=add(new THREE.Mesh(new THREE.CylinderGeometry(1,1,24,56),shell));c.rotation.x=Math.PI/2;c.scale.set(36,1,46);c.position.set(0,CYc,sd*(CZ0+5));
@@ -1177,10 +1206,15 @@ function buildHeadset(o){
     const cu=add(new THREE.Mesh(new THREE.TorusGeometry(26,9,16,48),pad));cu.scale.set(1.05,1.38,1);cu.position.set(0,CYc,sd*(CZ0-11));
     const fk=add(new THREE.Mesh(new THREE.BoxGeometry(6,52,5),fork));fk.position.set(-31,CYc+26,sd*(CZ0+5));
     const fk2=add(new THREE.Mesh(new THREE.BoxGeometry(6,52,5),fork));fk2.position.set(31,CYc+26,sd*(CZ0+5));
-    const top=add(new THREE.Mesh(new THREE.BoxGeometry(68,6,8),fork));top.position.set(0,CYc+52,sd*(CZ0+5));});
+    const top=add(new THREE.Mesh(new THREE.BoxGeometry(68,6,8),fork));top.position.set(0,CYc+52,sd*(CZ0+5));
+    // o.inner: tela de color dentro de la almohadilla (H120: roja); o.rgbArc: arco de luz en la mitad de adelante de la tapa (H120; recorrido aproximado)
+    if(o.inner!=null){const t=add(new THREE.Mesh(new THREE.CircleGeometry(22,40),std(o.inner,.95,0,{map:fabricTex,side:THREE.DoubleSide})));t.scale.set(1.05,1.38,1);t.position.set(0,CYc,sd*(CZ0-6))}
+    if(o.rgbArc){const m=new THREE.MeshBasicMaterial({color:0xff3a8a,toneMapped:false}),a=add(new THREE.Mesh(new THREE.TorusGeometry(31,1.1,8,40,Math.PI*.9),m));a.scale.set(1,1.3,1);a.rotation.z=Math.PI*.55;a.position.set(0,CYc,sd*(CZ0+18.6));LEDS.push({mats:[m],phase:sd*.2})}
+    if(o.bisagra){const bz=add(new THREE.Mesh(new THREE.BoxGeometry(14,8,9),std(o.bisagra,.4,.3)));bz.position.set(0,CYc+54,sd*(CZ0+5))}});   // bisagra de color (G325: lila)
   const arc=(rz,ry,yc,w,th,mat)=>{for(let i=0;i<40;i++){const a0=i/40*Math.PI,a1=(i+1)/40*Math.PI,z0=rz*Math.cos(a0),y0=yc+ry*Math.sin(a0),z1=rz*Math.cos(a1),y1=yc+ry*Math.sin(a1);
     const m=add(new THREE.Mesh(new THREE.BoxGeometry(w,th,Math.hypot(z1-z0,y1-y0)+.8),mat));m.position.set(0,(y0+y1)/2,(z0+z1)/2);m.rotation.x=Math.atan2(-(y1-y0),z1-z0)}};
   arc(78,86,108,o.strap?14:30,o.strap?4:7,o.strap?fork:pad);
+  if(o.bandPad!=null)arc(74.5,82.5,108,26,2.5,std(o.bandPad,.9,0,{map:fabricTex}));   // cara de abajo de la banda de color (H120: roja)
   if(o.strap)arc(72,72,108,32,2.5,std(o.strapColor||0x2a2c31,.9,0,{map:fabricTex}));
   if(o.mic){add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-20,26,-(CZ0+14)),V(-60,16,-(CZ0+10)),V(-104,20,-52)]),40,2.3,8,false),std(0x16171a,.5,.1)));
     add(new THREE.Mesh(new THREE.SphereGeometry(o.foam?10:5,20,14),o.foam?pad:std(0x16171a,.5,.1))).position.set(-108,20,-50);}
@@ -1569,7 +1603,45 @@ function mouseModel(kind,o={}){
     // (refs/productos/mouse-logitech-g203-negro/4.jpg desde arriba, 3.jpg de lado): atrás ancho y redondo, cintura leve, joroba hacia atrás (perfil aproximado)
     g203:{L:116.6,W:62.15,H:38.2,a:2.3,pe:2.2,
       wl:[[0,.84],[.15,.98],[.3,1],[.48,.93],[.62,.88],[.8,.9],[.92,.88],[1,.8]],
-      h:[[0,.42],[.12,.76],[.3,.98],[.4,1],[.58,.88],[.78,.68],[.92,.55],[1,.5]]}};
+      h:[[0,.42],[.12,.76],[.3,.98],[.4,1],[.58,.88],[.78,.68],[.92,.55],[1,.5]]},
+    // Redragon Storm Pro M808-KS: 126,8 × 65,5 × 41 mm (TechPowerUp; Dangerfield: 127 × 66 × 41). Silueta simétrica con joroba al centro-atrás,
+    // según las fotos de Speed Logic (refs/productos/mouse-redragon-m808-ks-storm-pro/: 2.png desde arriba-adelante, 3.png de lado). Perfil aproximado
+    m808:{L:126.8,W:65.5,H:41,a:2.4,pe:2.3,
+      wl:[[0,.8],[.15,.96],[.3,1],[.5,.93],[.65,.9],[.8,.94],[.92,.94],[1,.84]],
+      h:[[0,.4],[.12,.72],[.3,.96],[.42,1],[.6,.87],[.8,.66],[.95,.52],[1,.47]]},
+    // Razer DeathAdder Essential: 127 × 73 × 44 mm (Razer). Diestro: lado izquierdo con cintura para el pulgar, lado derecho más lleno atrás,
+    // joroba atrás y algo cargada a la derecha, según las fotos de Speed Logic (refs/productos/mouse-razer-deathadder-essential/). Perfil aproximado
+    da:{L:127,W:73,H:44,a:2.5,pe:2.5,skew:.1,
+      wl:[[0,.7],[.15,.86],[.3,.88],[.48,.74],[.62,.76],[.78,.86],[.9,.86],[1,.78]],
+      wr:[[0,.72],[.15,.94],[.3,1],[.45,.98],[.6,.92],[.78,.88],[.9,.86],[1,.78]],
+      h:[[0,.4],[.12,.72],[.3,.96],[.38,1],[.55,.9],[.75,.7],[.9,.56],[1,.5]]},
+    // Logitech G305 LIGHTSPEED: 116,6 × 62,15 × 38,2 mm (ficha de Logitech). Simétrico, atrás ancho y redondo, según las fotos de Speed Logic
+    // (refs/productos/mouse-logitech-g305/: 3.png desde arriba, 2.png de lado). Perfil aproximado
+    g305:{L:116.6,W:62.15,H:38.2,a:2.2,pe:2.2,
+      wl:[[0,.84],[.15,.98],[.3,1],[.48,.95],[.62,.91],[.8,.92],[.92,.9],[1,.82]],
+      h:[[0,.44],[.12,.78],[.3,.98],[.4,1],[.58,.88],[.78,.68],[.92,.56],[1,.5]]},
+    // Redragon Centrophorus M601: 124 × 71 × 39 mm (Dangerfield). Simétrico, clics con puntas abiertas adelante, cintura y atrás ancho,
+    // según las fotos de Speed Logic (refs/productos/mouse-redragon-m601-centrophorus/: 2.png desde arriba, 4.png de lado). Perfil aproximado
+    m601:{L:124,W:71,H:39,a:2.3,pe:2.6,
+      wl:[[0,.8],[.12,.96],[.28,1],[.45,.85],[.6,.8],[.75,.88],[.88,.97],[1,.86]],
+      h:[[0,.42],[.12,.74],[.28,.97],[.38,1],[.55,.88],[.75,.66],[.9,.52],[1,.46]]},
+    // Logitech M110 Silent: 113 × 61,7 × 38,4 mm (Logitech). Simétrico, ovalado, cubierta negra y franja gris abajo, según las fotos de
+    // Speed Logic (refs/productos/mouse-logitech-m110-silent/: 2.png desde arriba, 3.png de lado). Perfil aproximado
+    m110:{L:113,W:61.7,H:38.4,a:2.1,pe:2.3,
+      wl:[[0,.82],[.15,.97],[.32,1],[.5,.96],[.68,.9],[.85,.86],[1,.8]],
+      h:[[0,.46],[.12,.78],[.3,.98],[.42,1],[.6,.9],[.8,.72],[.95,.58],[1,.52]]},
+    // Redragon Cobra M711: ≈ 127 × 66 × 40 mm (MouseSpecs; EloShapes: 130 × 60 × 42,1). Largo, diestro suave (cintura a la izquierda), según las
+    // fotos de Speed Logic (refs/productos/mouse-redragon-m711-cobra-blanco/: 5.png desde arriba, 4.png de lado). Perfil aproximado
+    m711:{L:127,W:66,H:40,a:2.4,pe:2.4,skew:.05,
+      wl:[[0,.74],[.15,.9],[.3,.94],[.48,.82],[.62,.82],[.78,.88],[.9,.88],[1,.8]],
+      wr:[[0,.74],[.15,.94],[.3,1],[.45,.98],[.62,.92],[.8,.88],[.92,.86],[1,.78]],
+      h:[[0,.4],[.12,.72],[.3,.96],[.4,1],[.58,.88],[.78,.68],[.92,.54],[1,.48]]},
+    // Redragon Impact M908: 122,5 × 92 × 42 mm (Dangerfield; RTINGS: 124 × 91 × 42). Diestro con ala ancha y baja para el pulgar
+    // (donde van los 12 botones), según las fotos de Speed Logic (refs/productos/mouse-redragon-m908-impact/: 4.png desde arriba, 1.png del lado izquierdo). Perfil aproximado
+    m908:{L:122.5,W:92,H:42,a:2.6,pe:2.6,wing:true,
+      wl:[[0,.72],[.15,.95],[.3,1.12],[.45,1.18],[.6,1.12],[.75,.95],[.9,.86],[1,.76]],
+      wr:[[0,.72],[.15,.86],[.3,.9],[.5,.84],[.7,.86],[.9,.86],[1,.76]],
+      h:[[0,.4],[.12,.72],[.3,.96],[.4,1],[.58,.9],[.78,.7],[.92,.56],[1,.5]]}};
   const S=SPECS[kind]||SPECS.sl2,L=S.L,W=S.W,H=S.H,base=3;
   const C=c=>{const k=new THREE.Color(c);return o.srgb?k.convertSRGBToLinear():k};
   const mat=o.mat||((c,r,m,x)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m},x||{})));
@@ -1577,24 +1649,30 @@ function mouseModel(kind,o={}){
     const m1=(p2[1]-p0[1])/((p2[0]-p0[0])||1)*(p2[0]-p1[0]),m2=(p3[1]-p1[1])/((p3[0]-p1[0])||1)*(p2[0]-p1[0]),t2=t*t,t3=t2*t;
     return (2*t3-3*t2+1)*p1[1]+(t3-2*t2+t)*m1+(-2*t3+3*t2)*p2[1]+(t3-t2)*m2}return T[n-1][1]};
   const ends=u=>Math.pow(Math.max(0,1-Math.pow(Math.abs(2*u-1),S.pe)),1/S.pe);
-  const norm=kind==='g502'?(W/2)/((Math.max(...S.wl.map(p=>p[1]))+Math.max(...S.wr.map(p=>p[1])))/2):W/2;
+  const norm=S.wr?(W/2)/((Math.max(...S.wl.map(p=>p[1]))+Math.max(...S.wr.map(p=>p[1])))/2):W/2;
   const hw=(u,side)=>norm*lerpT(side<0?S.wl:(S.wr||S.wl),u)*ends(u);
   const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
   const Hc=u=>base+(H-base)*lerpT(S.h,u)*Math.pow(ends(u),.35);
   // altura de la cubierta en (u, v); v = −1 borde izquierdo, +1 borde derecho
-  const topY=(u,v)=>{let g=Math.pow(Math.max(0,1-Math.pow(Math.abs(v),S.a)),1/S.a),y=base+(Hc(u)-base)*g;
-    if(kind==='g502'&&v<0){const wing=sm(.02,.14,u)*(1-sm(.42,.58,u))*sm(.5,.9,-v);y=base+(y-base)*(1-.62*wing)}
+  const topY=(u,v)=>{let g=Math.pow(Math.max(0,1-Math.pow(Math.abs(v),S.a)),1/S.a)*(1+(S.skew||0)*v),y=base+(Hc(u)-base)*g;
+    if((kind==='g502'||S.wing)&&v<0){const wing=sm(.02,.14,u)*(1-sm(.42,.58,u))*sm(.5,.9,-v);y=base+(y-base)*(1-.62*wing)}
     if(kind==='g502'&&v>0){y=base+(y-base)*(1-.12*sm(.6,1,v)*(1-sm(.45,.7,u)))}
     return y};
   const P=(u,v)=>new THREE.Vector3((u-.5)*L,topY(u,v),v*hw(u,Math.sign(v)||1));
   const vAtY=(u,y,side)=>{let a=0,b=1;for(let k=0;k<30;k++){const m=(a+b)/2;if(topY(u,side*m)>y)a=m;else b=m}return side*(a+b)/2};
   const N=(u,v)=>{const e=.004,a=P(Math.min(1,u+e),v).sub(P(Math.max(0,u-e),v)),b=P(u,Math.min(1,v+e)).sub(P(u,Math.max(-1,v-e)));return new THREE.Vector3().crossVectors(b,a).normalize()};
   // colores por zona (dos tonos en el MK235, agarres oscuros en el G502)
-  const body=o.color!=null?o.color:{sl2:0x111214,g502:0x15161a,m170:0x50535a,dx125:0x141517,g203:0x121315}[kind];
+  const body=o.color!=null?o.color:{sl2:0x111214,g502:0x15161a,m170:0x50535a,dx125:0x141517,g203:0x121315,m808:0x17181b,da:0x141517,g305:0x17181b,m601:0x141517,m110:0x141517,m711:0xf3f3f1,m908:0x141517}[kind];
   const colAt=(u,v,y)=>{
     if(kind==='m170'){const skirt=H*(.34+.32*(1-sm(0,.22,u)));return y<skirt?0x16171a:body}
     if(kind==='g502'){if(y<H*.42&&Math.abs(v)>.7&&u<.75)return 0x0b0b0c;return body}
     if(kind==='dx125')return Math.abs(v)>.86?0x0c0c0d:body;
+    if(kind==='m110')return y<H*.22?0x34363b:body;
+    if(kind==='m601'){if(u<.42&&Math.abs(v)>.55&&y>H*.25&&y<H*.62){const x=u*L,yy=y,sx=4.6,row=Math.round(yy/4),xc=Math.round((x-(row%2?sx/2:0))/sx)*sx+(row%2?sx/2:0);if(Math.hypot(x-xc,yy-row*4)<1.5)return 0x050506}return body}
+    if(kind==='m808'){   // panal de agujeros hexagonales en toda la cubierta (fotos 1 a 3), menos la franja baja de los lados y el hueco de la rueda
+      if(y<H*.36||(u>.64&&u<.9&&Math.abs(v)<.24))return body;
+      const x=u*L,z=v*W/2,sx=6.6,sz=sx*.866,row=Math.round(z/sz),xc=Math.round((x-(row%2?sx/2:0))/sx)*sx+(row%2?sx/2:0),dx=Math.abs(x-xc),dz=Math.abs(z-row*sz);
+      return Math.max(dz*.866+dx*.5,dx)<2.45?0x050506:body}
     return body};
   // malla: cubierta (grilla u × v) + faldón vertical + base plana
   const NU=150,NV=110,pos=[],col=[],idx=[],cc=new THREE.Color();
@@ -1670,12 +1748,86 @@ function mouseModel(kind,o={}){
     const tb=mat(C(0x17181b),.45,.1);sideBtn(.52,.62,-1,H*.5,H*.62,tb);sideBtn(.63,.73,-1,H*.5,H*.62,tb);
     {const pts=[];for(let k=0;k<=40;k++){const u=.55-.55*k/40;pts.push(P(u,vAtY(u,H*.2,1)))}for(let k=0;k<=40;k++){const u=.55*k/40;pts.push(P(u,vAtY(u,H*.2,-1)))}
      const band=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>p.multiply(new THREE.Vector3(1.002,1,1.012)))),160,.9,6,false),new THREE.MeshBasicMaterial({color:0xff5a8a,toneMapped:false}));G.add(band);rgbMats.push(band.material)}}
+  if(kind==='m808'){
+    // clics separados al centro, rueda iluminada, 2 botones de DPI detrás de la rueda, 2 botones a la izquierda y una franja de luz
+    // a cada lado, a media altura, de adelante hacia atrás (fotos 1 a 3; recorrido de las franjas aproximado). Inalámbrico: sin cable
+    seam(lineU(0,.6,1),.3);seam(lineV(.6,-.76,.76),.3);
+    const core=new THREE.MeshBasicMaterial({color:0x3ad1ff,toneMapped:false});wheel(.79,9,7,mat(C(0x1a1b1e),.8,0,{map:ridged('#1c1d20','#0a0a0b')}),core);rgbMats.push(core);
+    [[.6],[.55]].forEach(([u])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(4.5,1.6,7),mat(C(0x101113),.5,.1));onSurf(b,u,0,.5)});
+    const tb=mat(C(0x101113),.45,.1);sideBtn(.5,.61,-1,H*.5,H*.62,tb);sideBtn(.62,.73,-1,H*.5,H*.62,tb);
+    [-1,1].forEach(sd=>{const pts=[];for(let k=0;k<=50;k++){const u=.1+.78*k/50;pts.push(P(u,vAtY(u,H*.3,sd)).multiply(new THREE.Vector3(1,1,1.012)))}
+      const band=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),100,.8,6,false),new THREE.MeshBasicMaterial({color:sd>0?0xff3a8a:0x3affb0,toneMapped:false}));G.add(band);rgbMats.push(band.material)})}
+  if(kind==='da'){
+    // clics separados hasta la rueda, rueda iluminada en verde, 2 botones a la izquierda y el logo de tres serpientes iluminado en la palma
+    // (fotos 1 y 2; forma del logo aproximada)
+    seam(lineU(0,.6,1),.3);seam(lineV(.6,-.74,.78),.3);
+    const core=new THREE.MeshBasicMaterial({color:0x44d62c,toneMapped:false});wheel(.8,9,7,mat(C(0x1a1b1e),.8,0,{map:ridged('#1c1d20','#0a0a0b')}),core);rgbMats.push(core);
+    const lg=decal(16,16,(c,w,h)=>{c.strokeStyle='#fff';c.lineWidth=w*.07;c.lineCap='round';for(let k=0;k<3;k++){const a=k*2.094;c.beginPath();
+      c.arc(w/2+Math.cos(a)*w*.16,h/2+Math.sin(a)*h*.16,w*.22,a+.6,a+3.2);c.stroke()}},.3,.05,true);lg.material.color.set(0x44d62c);rgbMats.push(lg.material);
+    const tb=mat(C(0x121315),.45,.1);sideBtn(.52,.64,-1,H*.55,H*.67,tb);sideBtn(.65,.77,-1,H*.55,H*.67,tb)}
+  if(kind==='g305'){
+    // clics separados hasta la rueda, rueda y botón de DPI del color de acento, 2 botones a la izquierda y la G en la palma
+    // (sin luces; fotos 1 a 3 de la versión azul, donde el acento es turquesa). Inalámbrico: sin cable
+    const ac=o.accent!=null?o.accent:0x2a2b2f;
+    seam(lineU(0,.6,1),.3);seam(lineV(.6,-.76,.76),.3);
+    wheel(.8,8.5,6.5,mat(C(ac),.7,0,{map:ridged('#'+new THREE.Color(ac).getHexString(),'#0c3a3a')}));
+    {const b=new THREE.Mesh(new THREE.BoxGeometry(6,1.6,4.5),mat(C(ac),.5,.05));onSurf(b,.66,0,.5)}
+    decal(14,14,(c,w,h)=>gLogo(c,w,h,'#'+new THREE.Color(ac).getHexString()),.3,0);
+    const tb=mat(C(body),.45,.05);sideBtn(.52,.62,-1,H*.5,H*.62,tb);sideBtn(.63,.73,-1,H*.5,H*.62,tb)}
+  if(kind==='m601'){
+    // clics con canaletas hacia los lados, 2 botones de DPI detrás de la rueda, franja roja en el lomo, logo del dragón iluminado en la palma,
+    // rayas de luz a los lados adelante, una franja de luz baja atrás y agujeros en los costados de atrás (fotos 1 a 5; recorridos aproximados)
+    seam(lineU(0,.58,1),.3);seam(lineV(.58,-.7,.7),.3);seam([[.58,.7],[.5,.85],[.42,.97]],.3);seam([[.58,-.7],[.5,-.85],[.42,-.97]],.3);
+    wheel(.8,8.5,7,mat(C(0x1a1b1e),.8,0,{map:ridged('#1c1d20','#0a0a0b')}));
+    [[.66],[.62]].forEach(([u])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(3.5,1.6,6),mat(C(0x101113),.5,.1));onSurf(b,u,0,.5)});
+    const red=new THREE.MeshBasicMaterial({color:0xff2a3a,toneMapped:false});{const b=new THREE.Mesh(new THREE.BoxGeometry(9,.6,1.4),red);onSurf(b,.52,0,.2)}rgbMats.push(red);
+    const lg=decal(14,11,(c,w,h)=>{c.strokeStyle='#fff';c.lineWidth=w*.06;c.beginPath();c.ellipse(w/2,h/2,w*.44,h*.42,0,0,7);c.stroke();c.fillStyle='#fff';c.font='800 '+Math.round(h*.45)+'px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText('RD',w/2,h/2)},.24,0,true);
+    lg.material.color.set(0xff3ad0);rgbMats.push(lg.material);
+    [-1,1].forEach(sd=>{for(let k=0;k<2;k++){const u=.7+k*.06,s=new THREE.Mesh(new THREE.BoxGeometry(7,.8,1.6),new THREE.MeshBasicMaterial({color:sd>0?0x3aff6a:0x3affb0,toneMapped:false}));
+        const m=onSurf(s,u,vAtY(u,H*.55,sd),.3);m.rotateY(sd*.6);rgbMats.push(s.material)}
+      const pts=[];for(let k=0;k<=30;k++){const u=.08+.32*k/30;pts.push(P(u,vAtY(u,H*.22,sd)).multiply(new THREE.Vector3(1,1,1.012)))}
+      const band=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),60,.8,6,false),new THREE.MeshBasicMaterial({color:sd>0?0xff3a8a:0x8a3aff,toneMapped:false}));G.add(band);rgbMats.push(band.material)});
+    const tb=mat(C(0x101113),.45,.1);sideBtn(.55,.65,-1,H*.55,H*.67,tb);sideBtn(.66,.76,-1,H*.55,H*.67,tb)}
+  if(kind==='m110'){
+    // clics separados hasta la rueda, rueda gris, «logi» en la palma y franja gris en la parte baja de los lados (fotos 1 a 4)
+    seam(lineU(0,.6,1),.3);seam(lineV(.6,-.8,.8),.3);
+    [-1,1].forEach(sd=>{const pts=[];for(let k=0;k<=60;k++){const u=.01+.98*k/60;pts.push([u,vAtY(u,H*.22,sd)])}seam(pts,.25)});
+    wheel(.8,8,6.5,mat(C(0x2a2b2f),.7,0,{map:ridged('#2c2d31','#111214')}));
+    decal(14,5,(c,w,h)=>{c.fillStyle='rgba(120,122,128,.9)';c.font='600 '+Math.round(h*.8)+'px Arial, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('logi',w/2,h/2)},.22,0)}
+  if(kind==='m711'){
+    // blanco brillante: franja de luz alrededor de la parte baja, franja iluminada en el lomo con 3 botones de DPI,
+    // logo del dragón iluminado en la palma y 2 botones a la izquierda (fotos 1 a 5; recorridos aproximados)
+    seam(lineU(0,.62,1),.3);seam(lineV(.62,-.74,.76),.3);
+    wheel(.82,8.5,7,mat(C(0xe8e8e6),.6,0,{map:ridged('#ecebe8','#bdbcb8')}));
+    const lm=new THREE.MeshBasicMaterial({color:0x3affd0,toneMapped:false});rgbMats.push(lm);
+    {const e=new THREE.Mesh(new THREE.BoxGeometry(L*.2,.8,9),lm);onSurf(e,.62,0,.2)}for(let k=0;k<3;k++){const b=new THREE.Mesh(new THREE.BoxGeometry(5.5,1.4,7.5),mat(C(0xf2f2f0),.35,0));onSurf(b,.69-k*.065,0,.6);
+}
+    const lg=decal(13,11,(c,w,h)=>{c.strokeStyle='#fff';c.lineWidth=w*.06;c.beginPath();c.ellipse(w/2,h/2,w*.44,h*.42,0,0,7);c.stroke();c.fillStyle='#fff';c.font='800 '+Math.round(h*.45)+'px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText('RD',w/2,h/2)},.22,0,true);
+    lg.material.color.set(0x7aff3a);rgbMats.push(lg.material);
+    {const pts=[];for(let k=0;k<=60;k++){const u=.98-.97*k/60;pts.push(P(u,vAtY(u,H*.16,1)))}for(let k=0;k<=60;k++){const u=.01+.97*k/60;pts.push(P(u,vAtY(u,H*.16,-1)))}
+     const band=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>p.multiply(new THREE.Vector3(1.004,1,1.012)))),240,.9,6,false),new THREE.MeshBasicMaterial({color:0xff3a8a,toneMapped:false}));G.add(band);rgbMats.push(band.material)}
+    const tb=mat(C(0xf2f2f0),.35,0);sideBtn(.52,.63,-1,H*.5,H*.62,tb);sideBtn(.64,.75,-1,H*.5,H*.62,tb)}
+  if(kind==='m908'){
+    // negro: 12 botones iluminados en el ala del pulgar (4 × 3), logo del dragón iluminado atrás, 2 rayas de luz en las esquinas de atrás,
+    // franja de luz en el lomo, 2 botones al lado del clic izquierdo y cable (fotos 1 a 4; tamaño de los botones aproximado)
+    seam(lineU(0,.6,1),.3);seam(lineV(.6,-.7,.72),.3);
+    wheel(.81,9,7.5,mat(C(0x1a1b1e),.8,0,{map:ridged('#1c1d20','#0a0a0b')}));
+    [[.67],[.62]].forEach(([u])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(3.5,1.6,6),mat(C(0x101113),.5,.1));onSurf(b,u,0,.5)});
+    const lm=new THREE.MeshBasicMaterial({color:0x3ab0ff,toneMapped:false});rgbMats.push(lm);
+    for(let i=0;i<4;i++)for(let j=0;j<3;j++){const u=.46+i*.07,y=H*(.14+j*.085),b=new THREE.Mesh(new THREE.BoxGeometry(7,1.2,3.6),mat(C(0x16171a),.4,.1));onSurf(b,u,vAtY(u,y,-1),.6);
+      const e=new THREE.Mesh(new THREE.BoxGeometry(7.6,.5,4.2),lm);onSurf(e,u,vAtY(u,y,-1),.2)}
+    const lg=decal(14,12,(c,w,h)=>{c.strokeStyle='#fff';c.lineWidth=w*.06;c.beginPath();c.ellipse(w/2,h/2,w*.44,h*.42,0,0,7);c.stroke();c.fillStyle='#fff';c.font='800 '+Math.round(h*.45)+'px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText('RD',w/2,h/2)},.16,0,true);
+    lg.material.color.set(0xffb13a);rgbMats.push(lg.material);
+    [-1,1].forEach(sd=>{const pts=[];for(let k=0;k<=12;k++){const y=H*(.2+.4*k/12);pts.push(P(.14,vAtY(.14,y,sd)).multiply(new THREE.Vector3(1,1,1.01)))}
+      const s=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),20,.9,6,false),new THREE.MeshBasicMaterial({color:0xff6a2a,toneMapped:false}));G.add(s);rgbMats.push(s.material)});
+    {const b=new THREE.Mesh(new THREE.BoxGeometry(14,.6,1.4),new THREE.MeshBasicMaterial({color:0xff3a8a,toneMapped:false}));onSurf(b,.5,0,.2);rgbMats.push(b.material)}
+    [[.8],[.9]].forEach(([u])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(8,1.4,5.5),mat(C(0x1b1c20),.45,.15));onSurf(b,u,-.8,.5)})}
   // patas deslizantes
   {const f=mat(C(kind==='sl2'?0xf0f0ee:0x202124),.4,0);[[.33],[-.36]].forEach(([x])=>{const m=new THREE.Mesh(new THREE.CircleGeometry(1,28),f);m.scale.set(L*.06,W*.1,1);m.rotation.x=Math.PI/2;m.position.set(x*L,.02,0);G.add(m)})}
   // cable (con cable: G502 y Genius) saliendo del frente
-  if(kind==='g502'||kind==='dx125'||kind==='g203'){const p=P(1,0);const c=new THREE.CatmullRomCurve3([new THREE.Vector3(p.x-2,8,0),new THREE.Vector3(p.x+10,6.5,0),new THREE.Vector3(p.x+24,2.2,0)]);
-    const cm=new THREE.Mesh(new THREE.TubeGeometry(c,16,kind==='g502'?1.9:1.5,10,false),mat(C(0x101012),.7,0));G.add(cm);
-    const st=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.2,6,16),mat(C(0x101012),.6,0));st.rotation.z=Math.PI/2;st.position.set(p.x+2,7.6,0);G.add(st)}
+  if(kind==='g502'||kind==='dx125'||kind==='g203'||kind==='da'||kind==='m601'||kind==='m110'||kind==='m711'||kind==='m908'){const p=P(1,0);const c=new THREE.CatmullRomCurve3([new THREE.Vector3(p.x-2,8,0),new THREE.Vector3(p.x+10,6.5,0),new THREE.Vector3(p.x+24,2.2,0)]);
+    const cm=new THREE.Mesh(new THREE.TubeGeometry(c,16,kind==='g502'?1.9:1.5,10,false),mat(C(kind==='m711'?0xe8e8e6:0x101012),.7,0));G.add(cm);
+    const st=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.2,6,16),mat(C(kind==='m711'?0xe8e8e6:0x101012),.6,0));st.rotation.z=Math.PI/2;st.position.set(p.x+2,7.6,0);G.add(st)}
   G.userData={L,W,H,rgbMats,front:P(1,0).x};
   return G}
 
@@ -1938,7 +2090,7 @@ const DET=(()=>{
   // ── MOUSE con la forma de un mouse gamer simétrico (tipo G Pro X Superlight): base plana, joroba atrás, dos botones separados,
   //    rueda en su hueco, botones laterales y receptor USB. x = largo (frente en +x), y = alto, z = ancho
   function buildMouse(sp){const g=new THREE.Group(),k=mats(),L=sp.L,W=sp.W;
-    const M=mouseModel(sp.kind||'sl2',{color:sp.kind==='sl2'?sp.color:undefined,srgb:true});M.traverse(x=>{if(x.isMesh){x.castShadow=true;x.receiveShadow=true}});g.add(M);
+    const M=mouseModel(sp.kind||'sl2',{color:sp.kind==='sl2'||sp.kind==='g305'?sp.color:undefined,accent:sp.accent,srgb:true});M.traverse(x=>{if(x.isMesh){x.castShadow=true;x.receiveShadow=true}});g.add(M);
     // receptor USB al lado
     if(sp.receiver){const R2=new THREE.Group();R2.position.set(-L*.2,0,W/2+30);R2.rotation.y=.5;g.add(R2);bx(R2,14,5,13,k.black,0,2.5,0,1);bx(R2,12,4.5,12,std2(0xc9ccd1,.25,.95),-12.5,2.5,0,.3);
       bx(R2,6,1.6,2,std2(0x050506,.9,0),-14,4.2,-2.5);bx(R2,6,1.6,2,std2(0x050506,.9,0),-14,4.2,2.5);
@@ -1955,7 +2107,16 @@ const DET=(()=>{
     if(full){r(1.5,[[18.5,1,1,'Num'],[19.5,1,1,'/'],[20.5,1,1,'*'],[21.5,1,1,'-']]);r(2.5,[[18.5,1,1,'7'],[19.5,1,1,'8'],[20.5,1,1,'9'],[21.5,1,2,'+']]);r(3.5,[[18.5,1,1,'4'],[19.5,1,1,'5'],[20.5,1,1,'6']]);
       r(4.5,[[18.5,1,1,'1'],[19.5,1,1,'2'],[20.5,1,1,'3'],[21.5,1,2,'↵']]);r(5.5,[[18.5,2,1,'0'],[20.5,1,1,'.']])}
     return K}
-  function buildKB(sp){const g=new THREE.Group(),k=mats(),full=sp.layout==='full',s60=sp.layout==='60',cols=full?22.5:s60?15:18.25,rows=s60?5:6.5,W=sp.W,D=sp.D;   // layout '60' = compacto del 60 % (según la foto de cada teclado)
+  // 75 % (Redragon K673 Ucal Pro, fotos de Speed Logic): fila de funciones pegada, columna de navegación a la derecha, flechas en la esquina y perilla arriba a la derecha
+  function kbLayout75(){const K=[],r=(row,arr)=>arr.forEach(a=>K.push({r:row,c:a[0],w:a[1]||1,h:a[2]||1,l:a[3]||''}));
+    r(0,[[0,1,1,'Esc'],...['F1','F2','F3','F4'].map((l,i)=>[1.25+i,1,1,l]),...['F5','F6','F7','F8'].map((l,i)=>[5.5+i,1,1,l]),...['F9','F10','F11','F12'].map((l,i)=>[9.75+i,1,1,l]),[14,1,1,'Del']]);
+    r(1.25,[...'`1234567890-='.split('').map((l,i)=>[i,1,1,l]),[13,2,1,'⌫'],[15,1,1,'Home']]);
+    r(2.25,[[0,1.5,1,'Tab'],...'QWERTYUIOP[]'.split('').map((l,i)=>[1.5+i,1,1,l]),[13.5,1.5,1,'\\'],[15,1,1,'PgUp']]);
+    r(3.25,[[0,1.75,1,'Caps'],...'ASDFGHJKL;\''.split('').map((l,i)=>[1.75+i,1,1,l]),[12.75,2.25,1,'Enter'],[15,1,1,'PgDn']]);
+    r(4.25,[[0,2.25,1,'Shift'],...'ZXCVBNM,./'.split('').map((l,i)=>[2.25+i,1,1,l]),[12.25,1.75,1,'Shift'],[14,1,1,'↑'],[15,1,1,'End']]);
+    r(5.25,[[0,1.25,1,'Ctrl'],[1.25,1.25],[2.5,1.25,1,'Alt'],[3.75,6.25],[10,1,1,'Alt'],[11,1,1,'Fn'],[12,1,1,'Ctrl'],[13,1,1,'←'],[14,1,1,'↓'],[15,1,1,'→']]);
+    return K}
+  function buildKB(sp){const g=new THREE.Group(),k=mats(),full=sp.layout==='full',s60=sp.layout==='60',s75=sp.layout==='75',cols=full?22.5:s60?15:s75?16:18.25,rows=s60?5:s75?6.25:6.5,W=sp.W,D=sp.D;   // layout '60' = compacto del 60 % (según la foto de cada teclado); '75' = 75 % con perilla
     const wr=sp.wrist?70:0,kd=D,u=Math.min((W-(sp.slim?14:12))/cols,(kd-(sp.media?26:12))/rows),x0=-cols*u/2,z0=-kd/2+(sp.media?20:6)+wr*0-wr/2;
     const caseM=std2(sp.color,sp.alu?.35:.7,sp.alu?.75:.05),keyM=std2(sp.keyColor||0x0e0f11,.7,0),H=sp.H;
     // carcasa con el frente más bajo (perfil inclinado)
@@ -1965,7 +2126,7 @@ const DET=(()=>{
     const yTop=z=>H-(z+kd/2+wr/2)/kd*H*.38;   // altura de la placa según la fila
     if(sp.rgb){const t=new THREE.Mesh(new THREE.BoxGeometry(W+2,1.2,kd+2),new THREE.MeshBasicMaterial({map:gradTex(['#ff3b6b','#ffb13b','#3bff8a','#3bc8ff','#8a3bff','#ff3b6b']),toneMapped:false}));t.position.set(0,.8,-wr/2);g.add(t)}
     // teclas
-    const keys=s60?kbLayout(false).filter(q=>q.r>0&&q.c<15).map(q=>({...q,r:q.r-1.5})):kbLayout(full),kh=sp.slim?2.2:7.5,list=[];
+    const keys=s60?kbLayout(false).filter(q=>q.r>0&&q.c<15).map(q=>({...q,r:q.r-1.5})):s75?kbLayout75():kbLayout(full),kh=sp.slim?2.2:7.5,list=[];
     keys.forEach(q=>{const x=x0+(q.c+q.w/2)*u,z=z0+(q.r+q.h/2)*u;list.push([x,yTop(z)+kh/2,z,q.w*u-u*.16,kh,q.h*u-u*.16])});
     {const geo=THREE.RoundedBoxGeometry?new THREE.RoundedBoxGeometry(1,1,1,2,.18):new THREE.BoxGeometry(1,1,1);const im=new THREE.InstancedMesh(geo,keyM,list.length),q=new THREE.Object3D();
      list.forEach(([x,y,z,w,h,d],i)=>{q.position.set(x,y,z);q.rotation.set(-Math.atan(H*.38/kd),0,0);q.scale.set(w,h,d);q.updateMatrix();im.setMatrixAt(i,q.matrix)});im.castShadow=true;g.add(im)}
@@ -1973,6 +2134,10 @@ const DET=(()=>{
     {const cw=2048,ch=Math.round(2048*kd/W);const t=tex(cw,ch,(c,w,h)=>{c.clearRect(0,0,w,h);c.fillStyle=sp.legend||'rgba(235,237,240,.92)';c.textAlign='center';c.textBaseline='middle';
        keys.forEach(q=>{if(!q.l)return;const px=((x0+(q.c+q.w/2)*u)+W/2)/W*w,pz=((z0+(q.r+q.h/2)*u)+kd/2+wr/2)/kd*h;c.font=`600 ${u*(q.l.length>2?.28:.4)/W*w}px Inter,Arial`;c.fillText(q.l,px,pz)})});
      const p=new THREE.Mesh(new THREE.PlaneGeometry(W,kd),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false,opacity:sp.rgb?1:.85}));p.rotation.x=-Math.PI/2-Math.atan(H*.38/kd);p.position.set(0,(yTop(-kd/2)+yTop(kd/2))/2+kh+.15,-wr/2);g.add(p)}
+    // borde de color (Redragon Fizz Pro: franja roja abajo y contorno rojo arriba; aproximado)
+    if(sp.rim){const rm=std2(sp.rim,.45,.2);bx(g,W+4.6,H*.3,kd+4.6,rm,0,H*.15,-wr/2);bx(g,W+4.4,1.2,3,rm,0,H+1,-kd/2-wr/2-1);bx(g,W+4.4,1.2,3,rm,0,H*.62+1,kd/2-wr/2+1)}
+    // perilla arriba a la derecha (75 %), en el lugar de la tecla 16 de la fila de funciones
+    if(s75&&sp.knob){const x=x0+15.5*u,z=z0+.5*u;cyl(g,u*.42,11,std2(0x2a2b2f,.35,.7),x,yTop(z)+5.5,z,'y',36);cyl(g,u*.43,1.2,std2(0x111214,.6,.2),x,yTop(z)+11.2,z,'y',36)}
     // barra multimedia (K100): rueda, botones y franja de luz
     if(sp.media){const zm=-kd/2-wr/2+9;cyl(g,6,10,k.alu2,W*.32,H+1,zm,'x',28);for(let i=0;i<4;i++)bx(g,9,3,6,keyM,W*.36+i*12,H+.5,zm,1);for(let i=0;i<4;i++)bx(g,7,2.5,5,keyM,-W*.42+i*10,H+.5,zm,1);
       const b=new THREE.Mesh(new THREE.BoxGeometry(W*.3,1,2),new THREE.MeshBasicMaterial({map:gradTex(['#3bc8ff','#8a3bff','#ff3b6b']),toneMapped:false}));b.position.set(-W*.02,H+.3,zm);g.add(b);
@@ -1988,9 +2153,11 @@ const DET=(()=>{
     const shell=std2(sp.color,.45,sp.metal?.5:.05),acc=std2(sp.accent||sp.color,.35,.7),pad=std2(sp.pad||0x1a1b1e,.92,0),band=std2(sp.band||0x9da2a9,.3,.9);
     // arco de la diadema (metal) y almohadilla
     {const a=new THREE.Mesh(new THREE.TorusGeometry(R+6,t==='onear'?2.2:3.2,10,64,Math.PI),band);a.position.y=cupR*1.25;a.scale.z=t==='onear'?3:5;g.add(a);a.castShadow=true;
-     if(t!=='onear'){const p=new THREE.Mesh(new THREE.TorusGeometry(R-2,9,14,48,Math.PI*.7),t==='pro'?std2(0xf1f1ef,.85,0):pad);p.rotation.z=Math.PI*.15;p.position.y=cupR*1.25;p.scale.z=2.4;g.add(p);p.castShadow=true}
+     if(t!=='onear'){const p=new THREE.Mesh(new THREE.TorusGeometry(R-2,9,14,48,Math.PI*.7),t==='pro'?std2(0xf1f1ef,.85,0):sp.bandPad!=null?std2(sp.bandPad,.9,0):pad);p.rotation.z=Math.PI*.15;p.position.y=cupR*1.25;p.scale.z=2.4;g.add(p);p.castShadow=true}
      if(sp.strap){const s=new THREE.Mesh(new THREE.TorusGeometry(R-8,1.6,6,48,Math.PI*.75),std2(0x2a2c30,.9,0));s.rotation.z=Math.PI*.125;s.position.y=cupR*1.25;s.scale.z=18;g.add(s)}}
     [-1,1].forEach(sd=>{const C=new THREE.Group();C.position.set(sd*cx,0,0);g.add(C);
+      if(sp.oval)C.scale.set(1,sp.oval,1);   // copas ovaladas (más altas que anchas), p. ej. Logitech G325
+      if(sp.bisagra&&t!=='onear'){const bz=new THREE.Mesh(new THREE.BoxGeometry(9,7,11),std2(sp.bisagra,.4,.3));bz.position.set(-sd*cupD*.2,cupR+8,0);C.add(bz)}   // bisagra de color (G325: lila)
       // horquilla
       if(t!=='onear'){const f=new THREE.Mesh(new THREE.TorusGeometry(cupR+6,2.6,8,40,Math.PI),acc);f.rotation.y=Math.PI/2;f.rotation.z=Math.PI/2*0;f.position.set(-sd*cupD*.2,0,0);f.rotation.x=0;C.add(f);
         const lk=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,cupR*1.25-cupR-6+4,10),acc);lk.position.set(-sd*cupD*.2,cupR+6+(cupR*1.25-cupR-6)/2,0);C.add(lk)}
@@ -2000,7 +2167,7 @@ const DET=(()=>{
       cyl(C,cupR*.72,2,t==='pro'?std2(0xe6e7e9,.4,.1):acc,sd*(cupD*.65+.8),0,0,'x',48);
       if(t==='pro'||t==='gaming'){plate(C,cupR*.9,cupR*.9,(c,w,h)=>{c.fillStyle=sp.logoColor||'#2a2b2f';c.textAlign='center';fit(c,sp.logo||'G',w/2,h*.65,w*.8,h*.5,800,'center')},sd*(cupD*.65+1.9),0,0,0,sd*Math.PI/2)}
       const cush=new THREE.Mesh(new THREE.TorusGeometry(cupR*(t==='onear'?.75:.72),cupR*(t==='onear'?.22:.3),14,40),pad);cush.rotation.y=Math.PI/2;cush.position.x=-sd*(cupD*.38+cupR*.12);cush.scale.set(1,1,1.25);C.add(cush);
-      const mesh=new THREE.Mesh(new THREE.CircleGeometry(cupR*.5,32),std2(0x0b0b0c,.95,0));mesh.rotation.y=sd*-Math.PI/2;mesh.position.x=-sd*(cupD*.38-1);C.add(mesh);
+      const mesh=new THREE.Mesh(new THREE.CircleGeometry(cupR*.5,32),std2(sp.padIn!=null?sp.padIn:0x0b0b0c,.95,0));mesh.rotation.y=sd*-Math.PI/2;mesh.position.x=-sd*(cupD*.38-1);C.add(mesh);
       if(sp.rgb&&sd>0){const r=new THREE.Mesh(new THREE.TorusGeometry(cupR*.72,.8,8,48),glowM(sp.rgb));r.rotation.y=Math.PI/2;r.position.x=sd*(cupD*.65+1.2);C.add(r)}
       if(t==='gaming'&&sd<0){cyl(C,2,6,k.black,-cupD*.5,-cupR*.6,cupR*.3,'x',10)}});
     // micrófono (lado izquierdo)
@@ -2068,7 +2235,19 @@ const DET=(()=>{
     plate(g,sp.single?44:56,20,(c,w,h)=>{c.fillStyle=sp.labelBg||'#18191c';c.fillRect(0,0,w,h);c.fillStyle=sp.labelFg||'#e7e9ec';c.font=`700 ${h*.2}px Inter,Arial`;c.fillText(sp.brand,w*.06,h*.32);c.font=`600 ${h*.15}px Inter,Arial`;c.fillText(sp.model,w*.06,h*.56);c.font=`500 ${h*.12}px Inter,Arial`;c.fillText(sp.cap+' · NVMe M.2 2280',w*.06,h*.8)},sp.single?32:40,2.08,0,-Math.PI/2,0,false);
     return g}
   // ── PROCESADOR (vista de arriba y de abajo) y disipador Wraith Stealth
-  function chip(sp,bottom){const g=new THREE.Group(),k=mats();
+  // Intel LGA1700 (Core de 12.ª a 14.ª generación): paquete de 45 × 37,5 mm (ficha de Intel), tapa con alas en los lados cortos y
+  // contactos planos abajo. Forma de la tapa aproximada (no se encontró foto del chip en las tiendas consultadas)
+  function chipIntel(sp,bottom){const g=new THREE.Group(),k=mats();
+    bx(g,37.5,1.2,45,std2(0x1f3d2a,.5,.15),0,.6,0);
+    if(!bottom){const s=new THREE.Shape(),w=14.5,h=17,e=6;s.moveTo(-w,-h);s.lineTo(w,-h);s.lineTo(w,-h+e);s.lineTo(w+3.5,-h+e);s.lineTo(w+3.5,h-e);s.lineTo(w,h-e);s.lineTo(w,h);s.lineTo(-w,h);s.lineTo(-w,h-e);s.lineTo(-w-3.5,h-e);s.lineTo(-w-3.5,-h+e);s.lineTo(-w,-h+e);s.lineTo(-w,-h);
+      const m=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:2,bevelEnabled:true,bevelSize:.5,bevelThickness:.4,bevelSegments:3}),std2(0xc8ccd1,.25,.9));m.rotation.x=-Math.PI/2;m.position.y=1.2;m.castShadow=true;g.add(m);
+      plate(g,28,32,(c,w,h)=>{c.fillStyle='rgba(70,72,76,.85)';c.textAlign='center';c.font=`700 ${w*.2}px Inter,Arial`;c.fillText('intel',w/2,h*.3);c.font=`700 ${w*.13}px Inter,Arial`;c.fillText(sp.l1||'CORE',w/2,h*.5);c.font=`600 ${w*.1}px Inter,Arial`;c.fillText(sp.l2||'',w/2,h*.66);c.font=`500 ${w*.05}px Inter,Arial`;c.fillText('LGA1700',w/2,h*.84)},0,3.65,0,-Math.PI/2);
+      {const a=[],r=rnd(9);for(let i=0;i<30;i++){const t=-15+r()*30;a.push(i%2?[t,1.4,i%4<2?21:-21]:[i%4<2?17.5:-17.5,1.4,t*.4])}inst(g,new THREE.BoxGeometry(1.2,.5,.7),k.chip,a)}
+      const tri=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(0,0),new THREE.Vector2(4,0),new THREE.Vector2(0,4)])),k.gold);tri.rotation.x=-Math.PI/2;tri.position.set(-18.2,1.22,21.9);g.add(tri)}
+    else{const a=[];for(let i=0;i<36;i++)for(let j=0;j<43;j++){const x=-17.5+i*1,z=-21+j*1;if(Math.abs(x)<6&&Math.abs(z)<8)continue;a.push([x,-.03,z])}inst(g,new THREE.BoxGeometry(.55,.06,.55),k.gold,a);
+      const c=[];for(let i=0;i<5;i++)for(let j=0;j<6;j++)c.push([-3.2+i*1.6,-.25,-4+j*1.6]);inst(g,new THREE.BoxGeometry(1,.5,.6),std2(0x8a6a3a,.4,.4),c)}
+    return g}
+  function chip(sp,bottom){if(sp.intel)return chipIntel(sp,bottom);const g=new THREE.Group(),k=mats();
     bx(g,40,1.2,40,std2(0x1d5230,.5,.15),0,.6,0);
     if(!bottom){const s=new THREE.Shape(),h=sp.am5?17.5:18,c=2;s.moveTo(-h+c,-h);s.lineTo(h-c,-h);s.lineTo(h,-h+c);s.lineTo(h,h-c);s.lineTo(h-c,h);s.lineTo(-h+c,h);s.lineTo(-h,h-c);s.lineTo(-h,-h+c);s.lineTo(-h+c,-h);
       if(sp.am5)[[-1,-9],[-1,9],[1,-9],[1,9]].forEach(([sx,y])=>{const p=new THREE.Path(),x=sx*h;p.moveTo(x-sx*.01,y-3.5);p.lineTo(x-sx*5,y-3.5);p.lineTo(x-sx*5,y+3.5);p.lineTo(x-sx*.01,y+3.5);s.holes.push(p)});
@@ -2119,7 +2298,7 @@ const DET=(()=>{
       c.font=`500 ${h*.06}px Inter,Arial`;c.fillText(e.linea||'',w*.5,h*.66);
       c.strokeStyle=e.acento;c.lineWidth=3;c.strokeRect(w*.86,h*.62,w*.09,h*.18);c.fillStyle=e.acento;c.font=`800 ${h*.06}px Inter,Arial`;c.fillText('80',w*.875,h*.7);c.font=`700 ${h*.035}px Inter,Arial`;c.fillText(sp.cert.replace('80 Plus ','').toUpperCase(),w*.87,h*.77)},75.2,43,L/2,0,Math.PI/2,false)}
     else plate(g,L*.75,62,(c,w,h)=>{c.fillStyle='#d9dadd';c.fillRect(0,0,w,h);c.fillStyle='#16171a';fit(c,sp.brand,w*.05,h*.24,w*.66,h*.2,800);fit(c,sp.watt+' · '+sp.cert,w*.05,h*.45,w*.66,h*.16,700);
-      c.font=`500 ${Math.min(h*.075,w*.034)}px Inter,Arial`;['AC INPUT 100-240V~ 10-5A 50-60Hz','+3.3V 20A  +5V 20A  +12V '+sp.amps+'A  -12V 0.3A  +5Vsb 3A','MAX OUTPUT '+sp.watt.replace(' ','')].forEach((t,i)=>c.fillText(t,w*.05,h*(.62+i*.12)));
+      c.font=`500 ${Math.min(h*.075,w*.034)}px Inter,Arial`;['AC INPUT 100-240V~ 10-5A 50-60Hz',sp.amps?'+3.3V 20A  +5V 20A  +12V '+sp.amps+'A  -12V 0.3A  +5Vsb 3A':'','MAX OUTPUT '+sp.watt.replace(' ','')].filter(Boolean).forEach((t,i)=>c.fillText(t,w*.05,h*(.62+i*.12)));
       c.strokeStyle='#16171a';c.lineWidth=3;c.strokeRect(w*.75,h*.08,w*.2,h*.38);c.font=`700 ${h*.08}px Inter,Arial`;c.fillText('80 PLUS',w*.77,h*.24);c.fillText(sp.cert.replace('80 Plus ','').toUpperCase(),w*.77,h*.38)},75.2,43,L/2,0,Math.PI/2,false);
     // cara frontal: conectores modulares o cables
     if(sp.modular){const a=[];[[-48,62],[-20,62],[8,62],[36,62],[-48,40],[-20,40],[8,40],[36,40],[-34,18],[0,18]].forEach(([x,y])=>a.push([x,y,L+1.6]));inst(g,new THREE.BoxGeometry(20,10,3.2),k.black,a);
@@ -2142,7 +2321,9 @@ const DET=(()=>{
     // franjas diagonales blancas (diseño ASUS Prime), dibujadas en coordenadas de la foto de referencia (board de 515 × 525 px desde 250, 240)
     if(sp.franjas)plate(g,W,H,(c,w,h)=>{c.clearRect(0,0,w,h);c.setTransform(w/515,0,0,h/525,-250*w/515,-240*h/525);c.strokeStyle='rgba(236,238,240,.86)';c.lineWidth=3.4;
       [[560,800],[880,1110],[1180,1400]].forEach(([a,b])=>{for(let s=a;s<=b;s+=9){c.beginPath();c.moveTo(s-200,200);c.lineTo(s-820,820);c.stroke()}})},W/2,H/2,.03);
-    if(sp.am5){bx(g,46,46,3,k.black,sx,sy,1.5);plate(g,38,38,(c,w,h)=>{c.fillStyle='#2a2418';c.fillRect(0,0,w,h);c.fillStyle='#c9a24e';for(let y=3;y<h;y+=6.4)for(let x=3;x<w;x+=6.4)c.fillRect(x,y,2.4,2.4)},sx,sy,3.05,0,0,false);
+    if(sp.intel){bx(g,44,52,3,k.black,sx,sy,1.5);plate(g,36,42,(c,w,h)=>{c.fillStyle='#2a2418';c.fillRect(0,0,w,h);c.fillStyle='#c9a24e';for(let y=3;y<h;y+=5.4)for(let x=3;x<w;x+=5.4)c.fillRect(x,y,2,2)},sx,sy,3.05,0,0,false);
+      const il=std2(0xb3b8bf,.3,.9);bx(g,50,4,2,il,sx,sy+28,4);bx(g,50,4,2,il,sx,sy-28,4);bx(g,4,52,2,il,sx-24,sy,4);bx(g,4,52,2,il,sx+24,sy,4);cyl(g,1,60,il,sx+29,sy,3,'y',10).name='lever'}
+    else if(sp.am5){bx(g,46,46,3,k.black,sx,sy,1.5);plate(g,38,38,(c,w,h)=>{c.fillStyle='#2a2418';c.fillRect(0,0,w,h);c.fillStyle='#c9a24e';for(let y=3;y<h;y+=6.4)for(let x=3;x<w;x+=6.4)c.fillRect(x,y,2.4,2.4)},sx,sy,3.05,0,0,false);
       const il=std2(0xb3b8bf,.3,.9);bx(g,52,4,2,il,sx,sy+24,4);bx(g,52,4,2,il,sx,sy-24,4);bx(g,4,44,2,il,sx-24,sy,4);bx(g,4,44,2,il,sx+24,sy,4);cyl(g,1,54,il,sx+29,sy,3,'y',10).name='lever'}
     else{bx(g,44,48,4,k.ivory,sx,sy,2);plate(g,40,40,(c,w,h)=>{c.fillStyle='#e9e4d6';c.fillRect(0,0,w,h);c.fillStyle='#57534a';for(let y=4;y<h;y+=6.6)for(let x=4;x<w;x+=6.6){if(Math.abs(x-w/2)<26&&Math.abs(y-h/2)<26)continue;c.beginPath();c.arc(x,y,1.3,0,7);c.fill()}},sx,sy,4.05,0,0,false);
       cyl(g,1.1,50,k.nickel,sx+24,sy,2.5,'y',10).name='lever';[[sx-29,sy+35],[sx+29,sy+35],[sx-29,sy-35],[sx+29,sy-35]].forEach(([x,y])=>bx(g,9,6,4,k.black,x,y,2))}
