@@ -38,6 +38,14 @@
    "k": 5210,
    "u": "https://www.cpubenchmark.net/cpu.php?cpu=AMD+Ryzen+3+3200G&id=3497",
    "consultado": "2026-11-29"
+  },
+  "i512400f": {
+   "n": "Core i5-12400F",
+   "m": 19513,
+   "s": 3483,
+   "k": 18773,
+   "u": "https://www.cpubenchmark.net/cpu.php?cpu=Intel+Core+i5-12400F",
+   "consultado": "2026-12-04"
   }
  },
  "gpu": {
@@ -94,6 +102,12 @@
    "v": 20146,
    "u": "https://www.videocardbenchmark.net/gpu.php?gpu=Radeon+RX+9060+XT+16GB&id=5957",
    "consultado": "2026-12-03"
+  },
+  "g5050": {
+   "n": "RTX 5050",
+   "v": 16679,
+   "u": "https://www.videocardbenchmark.net/gpu.php?gpu=GeForce+RTX+5050&id=6668",
+   "consultado": "2026-12-04"
   }
  }
 }

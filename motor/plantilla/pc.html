@@ -930,7 +930,7 @@ const DET=(()=>{
     {const a=[];for(let i=0;i<82;i++){const x=41+i*1.06;if(x>51&&x<53.5)continue;a.push([x,-3.6,3.45],[x,-3.6,1.75])}inst(g,new THREE.BoxGeometry(.7,6,.08),k.gold,a)}
     // disipador: aletas que llegan hasta el canto superior (se ven por arriba, como en las fotos) y tubos de cobre
     {const a=[],fh=H-10,fd=T-12;for(let x=10;x<L-8;x+=1.7)a.push([x,H/2+1,3.6+fd/2]);inst(g,new THREE.BoxGeometry(.3,fh,fd),k.alu,a);
-     const n=H>120?6:4;for(let i=0;i<n;i++){const y=14+(H-28)*(i+.5)/n,z=3.6+fd*.4;cyl(g,3,L*.82,k.copper,L*.48,y,z,'x',18)}
+     const n=sp.tubos||(H>120?6:4);for(let i=0;i<n;i++){const y=14+(H-28)*(i+.5)/n,z=3.6+fd*.4;cyl(g,3,L*.82,k.copper,L*.48,y,z,'x',18)}
      for(let i=0;i<n;i++){const x=st==='challengerA'?L-12-i*9:L*.2+i*9,b=new THREE.Mesh(new THREE.TorusGeometry(6,3,10,20,Math.PI),k.copper);b.position.set(x,H-4,3.6+fd*.4+6);b.rotation.y=Math.PI/2;g.add(b)}}
     // carcasa frontal
     const nf=sp.fans,fr=sp.fanR||Math.min(H/2-7,(L-28)/nf/2-3),fx=Array.isArray(sp.fanX)?(i=>L*sp.fanX[i]):sp.fanX||(i=>14+(L-28)*(i+.5)/nf);   // fanX: lista con el centro de cada ventilador como fracción del largo desde el soporte (medido en la foto)
@@ -1017,12 +1017,12 @@ const DET=(()=>{
     if(st==='astral'){const l=new THREE.PointLight(0x9a4dff,.6,140,2);l.position.set(L/2,H/2,T-12);g.add(l)}
     // conector de corriente en el canto superior
     if(sp.conn){const w=sp.conn===16?19:21,n=sp.conn===16?12:8,nc=sp.connN||1;   // connN: cuántos conectores (A580 Challenger: 2 de 8 pines, al final de la PCB)
-      for(let j=0;j<nc;j++){const cx=(sp.placaTrasera?L*sp.placaTrasera-w*nc/2-6:L*.62)+(j-(nc-1)/2)*(w+2);bx(g,w,9,8,k.black,cx,H-1.5,8,.6);
+      for(let j=0;j<nc;j++){const cx=(sp.connX!=null?L*sp.connX:sp.placaTrasera?L*sp.placaTrasera-w*nc/2-6:L*.62)+(j-(nc-1)/2)*(w+2);bx(g,w,9,8,k.black,cx,H-1.5,8,.6);
       const a=[];for(let i=0;i<n;i++){const r=i%2,c2=i>>1;a.push([cx-w/2+3+c2*(w-6)/(n/2-1),H+3.05,6+r*4])}inst(g,new THREE.BoxGeometry(2.2,.2,2.2),std2(0x050506,.9,0),a);bx(g,3,2,2,k.black,cx,H+4,12)}}
     // soporte metálico con puertos (3 DisplayPort + 1 HDMI) y rejilla perforada
     {const slots=Math.max(2,Math.ceil(T/20.32)),bw=slots*20.32,bz0=-3,br=std2(0xc3c7cc,.3,.9);
      bx(g,.9,H+22,bw,br,-.45,H/2-3,bz0+bw/2);bx(g,10,.9,bw,br,-5,H+8,bz0+bw/2);
-     const ports=st==='astral'?[[18,'dp'],[38,'dp'],[58,'dp'],[80,'hdmi'],[100,'hdmi']]:[[20,'dp'],[40,'dp'],[60,'hdmi'],[80,'dp']];
+     const ports=Array.isArray(sp.puertos)?sp.puertos.map((t,i)=>[20+i*20,t]):st==='astral'?[[18,'dp'],[38,'dp'],[58,'dp'],[80,'hdmi'],[100,'hdmi']]:[[20,'dp'],[40,'dp'],[60,'hdmi'],[80,'dp']];
      ports.forEach(([y,t])=>{if(y>H-12)return;const ph=t==='dp'?16:14.5,pw=t==='dp'?5.4:5.2;bx(g,9,ph,pw+1.4,std2(0x9a9ea5,.3,.9),-4.6,y,4.5,.4);bx(g,9.2,ph-2.6,pw-1.2,std2(0x060607,.9,0),-4.7,y,4.5)});
      const a=[];if(st==='astral'){for(let r=0;r<Math.floor((H-6)/9);r++)for(let c=1;c<slots;c++)a.push([-.95,6+r*9,bz0+c*20.32+10,0,0,0,1,1,3.4])}else for(let r=0;r<Math.floor((H-6)/5);r++)for(let c=1;c<slots;c++)for(let q=0;q<5;q++)a.push([-.95,4+r*5,bz0+c*20.32+2+q*3.6,0,0,0,1,.55,.55]);
      inst(g,new THREE.BoxGeometry(.1,5.5,3.6),std2(0x050506,.9,0),a);cyl(g,3.2,4,k.nickel,-6,H+9.5,bz0+10,'y',20)}
@@ -1273,6 +1273,9 @@ const DET=(()=>{
     // franjas diagonales blancas (diseño ASUS Prime), dibujadas en coordenadas de la foto de referencia (board de 515 × 525 px desde 250, 240)
     if(sp.franjas)plate(g,W,H,(c,w,h)=>{c.clearRect(0,0,w,h);c.setTransform(w/515,0,0,h/525,-250*w/515,-240*h/525);c.strokeStyle='rgba(236,238,240,.86)';c.lineWidth=3.4;
       [[560,800],[880,1110],[1180,1400]].forEach(([a,b])=>{for(let s=a;s<=b;s+=9){c.beginPath();c.moveTo(s-200,200);c.lineTo(s-820,820);c.stroke()}})},W/2,H/2,.03);
+    if(sp.rayasAsrock)plate(g,W,H,(c,w,h)=>{c.clearRect(0,0,w,h);c.setTransform(w/960,0,0,h/1110,-88*w/960,-55*h/1110);
+      for(let s0=-1100;s0<1100;s0+=150){c.fillStyle='rgba(138,141,146,.85)';c.beginPath();c.moveTo(s0,55);c.lineTo(s0+48,55);c.lineTo(s0+48+1110,1165);c.lineTo(s0+1110,1165);c.fill();
+        c.strokeStyle='rgba(120,124,130,.45)';c.lineWidth=2;for(let q=70;q<140;q+=14){c.beginPath();c.moveTo(s0+q,55);c.lineTo(s0+q+1110,1165);c.stroke()}}},W/2,H/2,.03);
     if(sp.intel){bx(g,44,52,3,k.black,sx,sy,1.5);plate(g,36,42,(c,w,h)=>{c.fillStyle='#2a2418';c.fillRect(0,0,w,h);c.fillStyle='#c9a24e';for(let y=3;y<h;y+=5.4)for(let x=3;x<w;x+=5.4)c.fillRect(x,y,2,2)},sx,sy,3.05,0,0,false);
       const il=std2(0xb3b8bf,.3,.9);bx(g,50,4,2,il,sx,sy+28,4);bx(g,50,4,2,il,sx,sy-28,4);bx(g,4,52,2,il,sx-24,sy,4);bx(g,4,52,2,il,sx+24,sy,4);cyl(g,1,60,il,sx+29,sy,3,'y',10).name='lever'}
     else if(sp.am5){bx(g,46,46,3,k.black,sx,sy,1.5);plate(g,38,38,(c,w,h)=>{c.fillStyle='#2a2418';c.fillRect(0,0,w,h);c.fillStyle='#c9a24e';for(let y=3;y<h;y+=6.4)for(let x=3;x<w;x+=6.4)c.fillRect(x,y,2.4,2.4)},sx,sy,3.05,0,0,false);
