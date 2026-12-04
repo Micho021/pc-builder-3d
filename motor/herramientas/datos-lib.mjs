@@ -30,20 +30,23 @@ export const leerBuild = N => JSON.parse(fs.readFileSync(`builds/opcion-${N}.jso
 
 // Catálogo para «cambiar una pieza»: todas las piezas de las opciones 1–7 con los datos que ya están en cada JSON
 // (socket, tipo de RAM, largo de la gráfica, consumo, PassMark, largo máximo de gráfica del gabinete). Nada nuevo: solo se reúne.
-export function catalogo() {
+export function catalogo(propia) {   // propia: número de la opción que se arma, si está fuera de 1–8 (sus piezas también entran)
   const PM = JSON.parse(fs.readFileSync('datos/passmark.json', 'utf8')), GAB = JSON.parse(fs.readFileSync('datos/gabinetes.json', 'utf8'));
   const out = [], vistos = new Set();
-  for (let n = 1; n <= 8; n++) {
+  const ops = [1, 2, 3, 4, 5, 6, 7, 8]; if (propia && !ops.includes(+propia)) ops.push(+propia);
+  for (const n of ops) {
     if (!fs.existsSync(`builds/opcion-${n}.json`)) continue;   // en el repositorio público puede no estar
     const D = leerBuild(n), d = D.detalle || {}, C = D.consumo || {}, R = D.rendimiento || {};
     const texto = JSON.stringify(D);
     for (const p of D.piezas) {
       if (!p.name || !p.price) continue;
       const a = {};
-      if (p.id === 'cpu') { a.am5 = !!(d.cpu && d.cpu.am5); a.disipador = !!(d.cpu && d.cpu.wraith); a.w = C.cpu; const c = PM.cpu[R.cpu]; if (c) { a.cpuMark = c.m; a.single = c.s; }
+      if (p.id === 'cpu') { a.am5 = !!(d.cpu && d.cpu.am5); a.socket = d.cpu && d.cpu.intel ? 'LGA1700' : a.am5 ? 'AM5' : 'AM4'; a.disipador = !!(d.cpu && (d.cpu.wraith || d.cpu.laminar)); a.w = C.cpu; const c = PM.cpu[R.cpu]; if (c) { a.cpuMark = c.m; a.single = c.s; }
         a.igpu = /gráficos integrados/i.test(p.name) ? true : /sin video integrado|no tiene gráficos integrados/i.test(texto) ? false : null;
         if (R.gpu === 'igpu' && PM.gpu.igpu) a.igpuG3D = PM.gpu.igpu.v; }
-      if (p.id === 'mb' && d.mb) { a.am5 = !!d.mb.am5; a.formato = d.mb.H >= 300 ? 'ATX' : 'Micro-ATX'; }
+      if (p.id === 'mb' && d.mb) { a.am5 = !!d.mb.am5; a.socket = d.mb.intel ? 'LGA1700' : a.am5 ? 'AM5' : 'AM4';
+        // memoria de la board: AMD AM5 = DDR5 y AM4 = DDR4; en Intel hay de las dos, así que se lee del nombre o la descripción
+        { const t = p.name + ' ' + (p.d || ''); a.ddr5 = d.mb.ddr5 != null ? !!d.mb.ddr5 : !d.mb.intel ? a.am5 : /DDR5/i.test(t) && !/DDR4/i.test(t) ? true : /DDR4/i.test(t) && !/DDR5/i.test(t) ? false : null; } a.formato = d.mb.H >= 300 ? 'ATX' : 'Micro-ATX'; }
       if (p.id === 'ram') a.ddr5 = !!(d.ram && d.ram.ddr5);
       if (p.id === 'gpu') { if (d.gpu) a.largo = d.gpu.L; a.w = C.gpu; const g = PM.gpu[R.gpu]; if (g) a.g3d = g.v; }
       if (p.id === 'psu') a.w = C.psu;
@@ -161,7 +164,7 @@ export function aplicar(s, D, N, tr = t => t) {   // tr: traducción de los text
   // catálogo de piezas para «cambiar una pieza» (solo en la plantilla de las opciones 1–7)
   // en modo tienda no se ofrecen piezas de otras tiendas: el catálogo queda vacío y «Probar con otra pieza» no aparece
   // el catálogo sale de las opciones 1–7 (precios en COP): una build en otra moneda no lo usa (no se mezclan monedas)
-  if (s.includes('const CATALOGO=[];') && !D.tienda && (!D.moneda || D.moneda === 'COP')) s = s.replace('const CATALOGO=[];', () => 'const CATALOGO=' + js(catalogo()) + ';');
+  if (s.includes('const CATALOGO=[];') && !D.tienda && (!D.moneda || D.moneda === 'COP')) s = s.replace('const CATALOGO=[];', () => 'const CATALOGO=' + js(catalogo(D.opcion)) + ';');
   if (D.tienda) { if (!s.includes('const TIENDA=null;')) throw new Error('La página no tiene el módulo modo-tienda'); s = s.replace('const TIENDA=null;', () => 'const TIENDA=' + js(D.tienda) + ';'); }
   // nombres cortos de las etiquetas 3D
   if (D.etiquetas) regla(/const short=\{.*\};/, 'const short=' + js(D.etiquetas) + ';');
