@@ -2050,7 +2050,7 @@ const DET=(()=>{
       plate(g,L*.16,T*.5,(c,w,h)=>{c.fillStyle='#e8c21c';c.fillRect(w*.02,h*.12,h*.7,h*.7);c.fillStyle='rgba(216,218,222,.95)';fit(c,'TUF GAMING',w*.62,h*.62,w*.6,h*.32,700,'center')},L*.8,H+.15,T*.55,-Math.PI/2)}
     else if(st==='windforce'||st==='ventus'){front(Array.from({length:nf},(_,i)=>circ(i)));
       plate(g,L,H,(c,w,h)=>{const sx=w/L,sy=h/H;c.clearRect(0,0,w,h);
-        if(st==='windforce'){c.fillStyle='#4a4d53';[[L*.5,0],[L*.5,H]].forEach(([x,y])=>{c.beginPath();c.moveTo((x-14)*sx,(y?h:0));c.lineTo((x+14)*sx,(y?h:0));c.lineTo(x*sx,(y?H-22:22)*sy);c.fill()});
+        if(st==='windforce'){c.fillStyle='#4a4d53';(nf>2?Array.from({length:nf-1},(_,i)=>(fx(i)+fx(i+1))/2):[L*.5]).flatMap(x=>[[x,0],[x,H]]).forEach(([x,y])=>{c.beginPath();c.moveTo((x-14)*sx,(y?h:0));c.lineTo((x+14)*sx,(y?h:0));c.lineTo(x*sx,(y?H-22:22)*sy);c.fill()});
           c.fillStyle='#3a3d42';c.beginPath();c.moveTo((L-6)*sx,8*sy);c.lineTo((L-30)*sx,H*.5*sy);c.lineTo((L-6)*sx,(H-8)*sy);c.fill();c.fillStyle='rgba(225,228,232,.9)';fit(c,'GIGABYTE',(L*.08)*sx,(H-6)*sy,L*.18*sx,5*sy,800)}
         else{c.strokeStyle='#55595f';c.lineWidth=3*sx;for(let i=0;i<3;i++){c.beginPath();c.moveTo((L*.5-10+i*6)*sx,4*sy);c.lineTo((L*.5-18+i*6)*sx,(H-4)*sy);c.stroke()}
           c.fillStyle='#6b6f76';c.fillRect(6*sx,(H-9)*sy,L*.3*sx,2.2*sy);c.fillRect((L*.68)*sx,6*sy,L*.28*sx,2.2*sy);c.fillStyle='rgba(225,228,232,.9)';fit(c,'msi',(L*.9)*sx,(H-6)*sy,L*.12*sx,6*sy,800,'right')}},L/2,H/2,T+.35);

@@ -1,6 +1,6 @@
 # Guía: modelar una pieza nueva para la biblioteca
 
-Se usa cuando una build pide una pieza que **no está en `componentes/`**. La pieza se busca en internet y se modela desde cero, fiel a sus fotos y a su ficha; no se reemplaza por otra parecida. Al terminar queda en la biblioteca para la próxima build.
+Se usa cuando una build pide una pieza que **no está en `componentes/`** (comprobarlo antes con `node herramientas/buscar-pieza.mjs "<nombre de la tienda>" --tipo <tipo>`: si dice VARIANTE, la pieza no está; si dice PROBABLE, comparar las fotos primero). La pieza se busca en internet y se modela desde cero, fiel a sus fotos y a su ficha; no se reemplaza por otra parecida. Al terminar queda en la biblioteca para la próxima build.
 
 Regla de siempre: ninguna medida inventada. Lo que sale de una ficha lleva su fuente; lo que se estima de una foto se marca «aproximado».
 

@@ -10,7 +10,7 @@ Cada pieza tiene:
 - `//@@datos {…}`: ficha en JSON de una línea con nombre, medidas, fuentes, fotos, `detalle` para el visor y, según el tipo, zócalo, memoria, formato, anclas, etc.
 - el código de la escena, con comentarios que dicen de dónde sale cada forma y medida.
 
-Para saber qué hay, listar las carpetas y leer la línea `//@@datos` de cada pieza.
+Para saber si una pieza ya está: `node herramientas/buscar-pieza.mjs "<nombre de la tienda>" --tipo <tipo>` (MISMA, PROBABLE, VARIANTE o PARECIDA; ver el paso 4 de la skill). Solo MISMA, o PROBABLE confirmada con las fotos, cuenta como la misma pieza; una VARIANTE se modela aparte (modelos exactos) o se usa como «modelo 3D aproximado» (modelos rápidos). Para ver todo lo que hay, listar las carpetas y leer la línea `//@@datos` de cada pieza.
 
 ## Una escena es una lista de piezas
 `escenas/opcion-N.js`, en este orden (cada pieza usa lo que definen las anteriores):

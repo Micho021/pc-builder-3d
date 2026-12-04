@@ -54,7 +54,12 @@ Antes de armar el 3D, revisar cada pieza con [references/control-de-calidad.md](
 
 ### 4. Armar el 3D con la biblioteca
 Seguir [references/escena-3d.md](references/escena-3d.md):
-- Si la pieza ya está en `componentes/<tipo>/`, se usa directamente con `//@@usa <tipo>/<nombre>`.
+- **Primero, buscar cada pieza en la biblioteca** con `node herramientas/buscar-pieza.mjs "<nombre como sale en la tienda>" --tipo <tipo>` (desde la carpeta del motor). Responde:
+  - **MISMA**: mismo modelo, versión y capacidad. Se usa con `//@@usa <tipo>/<nombre>`, después de mirar que las fotos de la tienda se parezcan a las de la pieza (`refs/productos/…`).
+  - **PROBABLE**: coincide todo lo que dice la tienda, pero la pieza dice algo más que la tienda no menciona (ej.: «OC SFF», «RGB», un color). Se decide comparando las fotos de la tienda con las de la pieza: si se ven iguales, se usa; si no, es otra variante.
+  - **VARIANTE**: misma familia, pero cambia la versión, la capacidad, el color, el tipo de memoria o el número de módulos. **No es la misma pieza**: nunca se usa como si lo fuera (el NV3 de 500 GB y el de 1 TB, por ejemplo, se ven distintos).
+  - **PARECIDA** o nada: la pieza no está.
+  Leer siempre la «nota de fotos» que muestra (ej.: la tienda pone fotos de otra versión) y llevarla a la página si afecta lo que se compra.
 - **Si no está y la persona eligió modelos rápidos:** se usa la pieza de la biblioteca más parecida del mismo tipo (mismo tamaño o formato, misma cantidad de ventiladores, color parecido; para una gráfica, largo y ventiladores; para un gabinete, formato de board y color). Las medidas de la página son las de la ficha real, no las del modelo. En el JSON se agrega a la pieza `"modelo3d":"aproximado: se usa el de <pieza de la biblioteca>"` y al final de su `d` « · modelo 3D aproximado», y en las notas de «medida real y aproximado» se nombran las piezas aproximadas. No se modela nada nuevo.
 - **Si no está y la persona eligió modelos exactos, se modela desde cero.** Se buscan las fotos y la ficha de esa pieza exacta (no se reemplaza por una parecida) y se sigue `GUIA-modelar-pieza.md` del proyecto. Se compara con las fotos (`herramientas/comparar-fotos.mjs`, `herramientas/comparar-detalle.mjs`) y se prueba (`pruebas/prueba-piezas.mjs <tipo>`). La pieza queda en la biblioteca para la próxima vez.
 
