@@ -26,6 +26,20 @@ const inner=new THREE.PointLight(0xffffff,0.5,500);inner.position.set(...LUZ_IN)
 // ── Texturas procedurales
 function rng(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
 function canvasTex(w,h,draw,rep,srgb=true){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);if(srgb)t.encoding=THREE.sRGBEncoding;t.anisotropy=renderer.capabilities.getMaxAnisotropy();if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep[0],rep[1])}return t}
+// ── Fondo de pantalla de los monitores (5/12/2026, pedido por la persona: «usa el fondo de pantalla de Windows 11»): dibujo propio al estilo
+//    del fondo de Windows 11 (flor azul de pétalos curvos sobre azul oscuro, barra de tareas centrada). No es la imagen de Microsoft, que tiene
+//    derechos de autor. etiqueta: texto pequeño arriba de la barra (ej. «180 Hz»).
+function fondoPantalla(g,w,h,etiqueta){const cx=w*.5,cy=h*.6,S=h*.42;
+  let gr=g.createRadialGradient(cx,cy-S*.4,0,cx,cy-S*.4,Math.hypot(w,h)*.62);gr.addColorStop(0,'#9cc6f5');gr.addColorStop(.3,'#3f7fd9');gr.addColorStop(.7,'#123a8f');gr.addColorStop(1,'#06143d');g.fillStyle=gr;g.fillRect(0,0,w,h);
+  const petalo=(a,esc,alfa)=>{g.save();g.translate(cx,cy);g.rotate(a);g.scale(esc,esc);const pg=g.createLinearGradient(0,0,S*.2,-S*1.2);
+    pg.addColorStop(0,'rgba(8,30,120,'+alfa+')');pg.addColorStop(.55,'rgba(50,120,235,'+alfa+')');pg.addColorStop(1,'rgba(200,228,255,'+alfa+')');g.fillStyle=pg;
+    g.beginPath();g.moveTo(0,0);g.bezierCurveTo(S*.62,-S*.3,S*.5,-S*1.05,S*.04,-S*1.22);g.bezierCurveTo(-S*.22,-S*.92,-S*.28,-S*.32,0,0);g.fill();
+    g.strokeStyle='rgba(225,242,255,'+(alfa*.6)+')';g.lineWidth=2.5/esc;g.beginPath();g.moveTo(S*.04,-S*1.22);g.bezierCurveTo(-S*.22,-S*.92,-S*.28,-S*.32,0,0);g.stroke();g.restore()};
+  for(let i=0;i<9;i++)petalo((i-4)*.36,.82,.55);for(let i=0;i<7;i++)petalo((i-3)*.42+.12,1,.92);
+  const tb=Math.round(h*.065);g.fillStyle='rgba(22,30,52,.78)';g.fillRect(0,h-tb,w,tb);
+  const n=7,t=tb*.62,x0=cx-n*(t+tb*.25)/2;for(let i=0;i<n;i++){g.fillStyle=i===0?'#4aa3ff':['#e8eef7','#f2c14e','#5bc0eb','#9ad15a','#ef6f6c','#c7a3ff'][(i-1)%6];
+    const x=x0+i*(t+tb*.25),y=h-tb+(tb-t)/2,r=t*.22;g.beginPath();g.moveTo(x+r,y);g.arcTo(x+t,y,x+t,y+t,r);g.arcTo(x+t,y+t,x,y+t,r);g.arcTo(x,y+t,x,y,r);g.arcTo(x,y,x+t,y,r);g.fill()}
+  if(etiqueta){g.fillStyle='rgba(0,0,0,.35)';g.fillRect(24,h-tb-58,150,40);g.fillStyle='#fff';g.font='600 26px Inter,Arial';g.fillText(etiqueta,44,h-tb-30)}}
 function speckle(g,w,h,n,a,seed){const r=rng(seed);for(let i=0;i<n;i++){const v=r()*255|0;g.fillStyle=`rgba(${v},${v},${v},${a})`;g.fillRect(r()*w,r()*h,1+r()*1.5,1+r()*1.5)}}
 function hexes(g,w,h,base,hole,R,step){g.fillStyle=base;g.fillRect(0,0,w,h);g.fillStyle=hole;for(let y=0;y<h+step;y+=step*.875)for(let x=((Math.round(y/(step*.875)))%2)*step/2;x<w+step;x+=step){g.beginPath();for(let a=0;a<6;a++){const t=a*Math.PI/3+Math.PI/6;g.lineTo(x+R*Math.cos(t),y+R*Math.sin(t))}g.fill()}}
 const powderBump=canvasTex(256,256,(g,w,h)=>{g.fillStyle='#808080';g.fillRect(0,0,w,h);speckle(g,w,h,9000,.55,3)},[8,8],false);
@@ -48,7 +62,7 @@ const gpuPcb=canvasTex(1024,512,(g,w,h)=>{g.fillStyle='#16191d';g.fillRect(0,0,w
   g.strokeStyle='rgba(232,234,238,.7)';g.lineWidth=2;g.strokeRect(w*.35,h*.25,180,180);});
 const glowTex=canvasTex(128,128,(g,w,h)=>{const gr=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,255,255,.45)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,w,h)});
 
-const std=(c,r=.6,m=.2,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r,metalness:m,envMapIntensity:.9},o));
+const std=(c,r=.6,m=.2,o={})=>new THREE.MeshStandardMaterial((typeof superficie==='function'?superficie:p=>p)(Object.assign({color:c,roughness:r,metalness:m,envMapIntensity:.9},o)));   // superficie(): grano y brillo irregular (modulos/superficies.js)
 const M={
  shell:std(0xffffff,.72,.18,{map:shellTex,roughnessMap:shellRough,bumpMap:powderBump,bumpScale:.4,envMapIntensity:.55}),
  shellIn:std(0xffffff,.8,.15,{map:innerTex,bumpMap:powderBump,bumpScale:.3,envMapIntensity:.45}),

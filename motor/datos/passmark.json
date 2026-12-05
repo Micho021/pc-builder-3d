@@ -108,6 +108,12 @@
    "v": 16679,
    "u": "https://www.videocardbenchmark.net/gpu.php?gpu=GeForce+RTX+5050&id=6668",
    "consultado": "2026-12-04"
+  },
+  "g3060": {
+   "n": "GeForce RTX 3060 12GB",
+   "v": 16693,
+   "u": "https://www.videocardbenchmark.net/gpu.php?gpu=GeForce+RTX+3060+12GB&id=4345",
+   "consultado": "2026-12-04"
   }
  }
 }

@@ -903,5 +903,38 @@
   "foto": "https://tienda.computadoresepc.com/wp-content/uploads/2026/07/INTEL-ARC-A580-8GB-ASROCK-CHALLENGER-5.png",
   "archivo": "gpu-asrock-arc-a580-challenger/2.png",
   "consultado": "2026-12-02"
+ },
+ "gpu-msi-rtx-3060-ventus-2x-12g-oc": {
+  "pieza": "MSI GeForce RTX 3060 Ventus 2X 12G OC",
+  "tienda": "Cometware",
+  "pagina": "https://cometware.com/tienda/msi-geforce-rtx-3060-ventus-2x-12g-oc-v1/",
+  "fotos": [
+   "gpu-msi-rtx-3060-ventus-2x-12g-oc/1.png",
+   "gpu-msi-rtx-3060-ventus-2x-12g-oc/2.png",
+   "gpu-msi-rtx-3060-ventus-2x-12g-oc/3.png",
+   "gpu-msi-rtx-3060-ventus-2x-12g-oc/4.png"
+  ],
+  "consultado": "2026-12-04"
+ },
+ "gabinete-clanm-kaesar-mesh": {
+  "pieza": "Clanm Kaesar Mesh",
+  "tienda": "PC Masters Bogotá",
+  "pagina": "https://pcmastersbogota.com.co/producto/clanm-kaesar-mesh/",
+  "fotos": [
+   "gabinete-clanm-kaesar-mesh/1.png",
+   "gabinete-clanm-kaesar-mesh/2.png",
+   "gabinete-clanm-kaesar-mesh/3.png",
+   "gabinete-clanm-kaesar-mesh/4.png"
+  ],
+  "consultado": "2026-12-04"
+ },
+ "ram-dtechco-ddr4-2666-16gb": {
+  "pieza": "DTECHCO 16 GB DDR4-2666",
+  "tienda": "Mundo Tech Colombia",
+  "pagina": "https://mundotechcolombia.com/producto/memoria-ram-dtechco-ddr4-16gb-2666mhz-1-2v-escritorio/",
+  "fotos": [
+   "ram-dtechco-ddr4-2666-16gb/1.png"
+  ],
+  "consultado": "2026-12-04"
  }
 }

@@ -513,7 +513,9 @@
   "Ver los gabinetes en 3D": "Voir les boîtiers en 3D",
   "ancho ${c.ancho} mm": "largeur ${c.ancho} mm",
   "fondo ${c.fondo} mm": "profondeur ${c.fondo} mm",
-  "alto ${c.alto} mm": "hauteur ${c.alto} mm"
+  "alto ${c.alto} mm": "hauteur ${c.alto} mm",
+  "Habitación": "Pièce",
+  "Pone el PC sobre un escritorio, en un cuarto con una ventana por la que entra el sol": "Place le PC sur un bureau, dans une pièce avec une fenêtre qui laisse entrer le soleil"
  },
  "actualizado": "2026-12-02"
 }

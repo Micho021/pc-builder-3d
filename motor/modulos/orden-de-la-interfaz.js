@@ -2,7 +2,7 @@
 (()=>{const view=document.getElementById('view'),tb=document.querySelector('.toolbar'),bR=document.getElementById('bReset');
   // ── barra del modelo
   if(view&&tb&&bR){
-    const G=[['Ver',['bPanel','bDims','bAir','bConn','bTv']],['Recorridos',['bTour','bAsm','bDet']],['Compartir',['bShot']],['Ajustes',['bRgb','rgbColor']]];
+    const G=[['Ver',['bPanel','bRoom','bDims','bAir','bConn','bTv']],['Recorridos',['bTour','bAsm','bDet']],['Compartir',['bShot']],['Ajustes',['bRgb','rgbColor']]];
     const xb=document.createElement('button');xb.className='tb xp-btn';xb.id='bExplore';xb.type='button';xb.setAttribute('aria-expanded','false');xb.setAttribute('aria-controls','xpMenu');xb.innerHTML='Explorar <span aria-hidden="true">▾</span>';
     tb.insertBefore(xb,bR);
     const menu=document.createElement('div');menu.className='xp-menu';menu.id='xpMenu';menu.hidden=true;menu.setAttribute('role','group');menu.setAttribute('aria-label','Más opciones del modelo');view.appendChild(menu);

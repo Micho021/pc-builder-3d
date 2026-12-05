@@ -125,10 +125,7 @@ function buildHeadset(o){
 // ── Monitor 16:9: pantalla calculada de la diagonal; marco, base y cuello aproximados
 function buildMonitor(o){
   const d=o.diag*25.4,W=d*16/Math.hypot(16,9),H=d*9/Math.hypot(16,9);
-  const tex=canvasTex(1024,576,(g,w,h)=>{const sk=g.createLinearGradient(0,0,0,h);sk.addColorStop(0,'#2a5bd7');sk.addColorStop(.55,'#8fc5ff');sk.addColorStop(.56,'#5aa64a');sk.addColorStop(1,'#2f6b2a');g.fillStyle=sk;g.fillRect(0,0,w,h);
-    g.fillStyle='#fff6c8';g.beginPath();g.arc(820,110,46,0,7);g.fill();g.fillStyle='#3d7a36';for(let i=0;i<7;i++){g.beginPath();g.ellipse(i*170+40,330,180,60,0,Math.PI,0);g.fill()}
-    g.fillStyle='rgba(255,255,255,.85)';[[160,90],[420,140],[600,70]].forEach(([x,y])=>{g.beginPath();g.ellipse(x,y,70,22,0,0,7);g.fill()});
-    g.fillStyle='rgba(0,0,0,.35)';g.fillRect(24,h-64,150,40);g.fillStyle='#fff';g.font='600 26px Inter,Arial';g.fillText(o.hz,44,h-36)});
+  const tex=canvasTex(1024,576,(g,w,h)=>fondoPantalla(g,w,h,o.hz));
   const g=new THREE.Group();g.position.set(o.x,F,o.z);groups.monitor.add(g);
   const mm2=std(0xffffff,.55,.15,{map:matteTex});const add=(m,p=g)=>{m.castShadow=m.receiveShadow=true;p.add(m);return m};
   // base: o.rect = [fondo, ancho] rectangular de esquinas redondeadas (según la foto de cada monitor); si no, ovalada
@@ -154,3 +151,17 @@ function marcar(p){_marcas[p]=[groups[p].children.length,extraOf[p]?extraOf[p].c
 function correr(p){const d=ESCRITORIO[p];if(!d)return;const [n0,e0,c0]=_marcas[p],nuevos=groups[p].children.slice(n0),b=new THREE.Box3();nuevos.forEach(o=>b.expandByObject(o));if(b.isEmpty())return;
   const c=b.getCenter(new THREE.Vector3()),dx=d[0]-c.x,dz=d[1]-c.z;nuevos.concat(extraOf[p]?extraOf[p].children.slice(e0):[]).forEach(o=>{o.position.x+=dx;o.position.z+=dz});
   PER_DIMS.slice(c0).forEach(c=>{if(c[0]===p)[c[1],c[2]].forEach(q=>{q[0]+=dx;q[2]+=dz})})}
+// ── Audífonos acostados (5/12/2026, pedido por la persona: «la posición de los audífonos es muy poco natural»). Antes quedaban parados,
+//    como si los tuviera puesta una cabeza invisible. Ahora quedan como se dejan en un escritorio: acostados, las almohadillas de canto
+//    sobre la mesa y la diadema hacia el fondo (lejos de quien mira desde la cámara inicial), un poco girados. El cable de escritorio de los
+//    alámbricos se oculta (su recorrido estaba hecho para la pose de pie). La plantilla lo llama después de armar la escena.
+function acostarAudifonos(){const G=groups.headset;if(!G||!G.children.length||typeof HOME==='undefined')return;
+  const kids=G.children.slice(),b0=new THREE.Box3();kids.forEach(o=>b0.expandByObject(o));if(b0.isEmpty())return;
+  const c0=b0.getCenter(new THREE.Vector3()),sz=b0.getSize(new THREE.Vector3()),y0=b0.min.y,d=HOME.tgt.clone().sub(HOME.pos);
+  if(sz.y<.7*Math.max(sz.x,sz.z))return;   // ya está acostada (ej. la G Pro X 2 de la opción 7)
+  const P=new THREE.Group();P.position.set(c0.x,y0,c0.z);G.add(P);kids.forEach(o=>{o.position.sub(P.position);P.add(o)});
+  // las copas van a lo largo del eje horizontal más largo; la diadema (+y) se acuesta hacia el fondo
+  if(sz.z>=sz.x)P.rotation.set(0,d.x>0?.3:-.3,d.x>0?Math.PI/2:-Math.PI/2,'YXZ');else P.rotation.set(d.z>0?-Math.PI/2:Math.PI/2,d.z>0?-.3:.3,0,'YXZ');
+  P.updateMatrixWorld(true);const b1=new THREE.Box3().setFromObject(P),c1=b1.getCenter(new THREE.Vector3());
+  P.position.x+=c0.x-c1.x;P.position.z+=c0.z-c1.z;P.position.y+=y0-b1.min.y;
+  if(extraOf.headset)extraOf.headset.visible=false}
