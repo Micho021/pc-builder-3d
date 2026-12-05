@@ -20,6 +20,7 @@ Es la misma skill «PC builder 3D», pero arranca directo en el modo tienda y de
 
 ### 1. Tu tienda
 - Si ya hay una carpeta suya en `tiendas/` (con `catalogo.json` y `perfil.json`), usarla. Si el catálogo tiene más de unos días, preguntarle si tiene uno más reciente.
+- Las carpetas sin `perfil.json` son catálogos públicos que el proyecto importó para comparar precios, no tiendas que usen este comando. Si quien escribe dice ser una de ellas, se puede partir de ese catálogo, pero sus datos (contacto, logo, condiciones) se le piden a ella.
 - **`tiendas/tienda-de-ejemplo/` es una tienda ficticia para pruebas del motor:** nunca se usa como su tienda, no se le nombra ni se le ofrece. Si es la única carpeta, la tienda es nueva.
 - Si es nueva: cargar su catálogo y sus datos como dice el paso 1 de `modo-tienda.md`. Lo más fácil para ella es el panel de la tienda (`tiendas/panel-tienda.html`), que ya trae las casillas de «Funciones ocultas»: se le entrega para que lo abra con doble clic.
 - La marca (logo, colores, contacto) solo puede venir de quien la está usando y es la tienda. Nunca se arma una página con la marca de otra empresa.
