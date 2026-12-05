@@ -68,7 +68,7 @@ Probar: `node pruebas/prueba-tienda.mjs <página.html> <salida.pdf> [captura.png
 El número de cotización, si no se da, se arma con las 3 primeras letras de la tienda, la fecha y la hora (ej.: `TIE-20261128-1423`). Si la tienda tiene su propia numeración, usar `--cotizacion`.
 
 ## Su marca: cuidado
-Solo con lo que entregue la propia tienda (logo, colores, contacto). Nunca se arma una página con la marca de una empresa sin que esa empresa sea quien la pide. Para mostrar cómo se ve hay una tienda ficticia: `tiendas/tienda-de-ejemplo/` (logo inventado, correo `example.com`, WhatsApp de ceros).
+Solo con lo que entregue la propia tienda (logo, colores, contacto). Nunca se arma una página con la marca de una empresa sin que esa empresa sea quien la pide. Para probar el motor hay una tienda ficticia: `tiendas/tienda-de-ejemplo/` (logo inventado, correo `example.com`, WhatsApp de ceros). Es solo para pruebas: no se le menciona ni se le ofrece a una tienda real, ni se usa como su tienda.
 
 ## Estado
 Hecho y probado (28/11/2026): plantilla, importador (Excel, CSV, tienda en línea WooCommerce/Shopify, enlaces), informe de lo que falta, página con la marca, contacto y cotización en PDF.
