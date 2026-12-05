@@ -69,6 +69,9 @@ ul.lista{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}ul.lista
 ul.lista li i{font-style:normal;font-weight:800;width:22px;text-align:center}ul.lista li.ok i{color:var(--ok)}ul.lista li.falta i{color:var(--bad)}ul.lista li.opcional i{color:var(--warn)}
 .nota{font-size:13px;color:var(--muted)}.msg{min-height:1.5em;font-weight:600}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:10px}
+.campo.ancho{grid-column:1/-1}fieldset.campo{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}fieldset.campo legend{font-weight:600;font-size:14px;padding:0}fieldset.campo small{color:var(--muted)}
+.funciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 14px;margin:4px 0}
+.funciones .fn{display:flex;gap:6px;align-items:center;font-weight:400;font-size:14px}
 </style>
 </head>
 <body>
@@ -232,7 +235,13 @@ const CAMPOS=[
  ['Nombre de la tienda','Como debe aparecer en la cotización','text',true],['Ciudad','','text'],['País','','text'],['Moneda','COP, MXN, PEN…','text'],
  ['WhatsApp','Con indicativo del país, solo números (ej.: 573001234567)','tel'],['Correo','','email'],['Página web','Si tienes tienda en línea (https://…)','url'],
  ['Logo','PNG o JPG; se ajusta solo','logo'],['Color principal','El de tu marca','color'],['Validez de la cotización (días)','Cuántos días respetas los precios','number'],
- ['Formas de pago','Ej.: efectivo, transferencia, tarjeta','text',false,true],['¿El precio cambia con tarjeta?','','sino'],['Garantía','Ej.: 1 año en piezas','text'],['Armado y envío','Si armas el equipo, si envías y cuánto cuesta','text',false,true]];
+ ['Formas de pago','Ej.: efectivo, transferencia, tarjeta','text',false,true],['¿El precio cambia con tarjeta?','','sino'],['Garantía','Ej.: 1 año en piezas','text'],['Armado y envío','Si armas el equipo, si envías y cuánto cuesta','text',false,true],
+ ['Funciones ocultas','Marca lo que NO quieres que vea tu cliente en la página. Lo demás queda como siempre.','funciones',false,true]];
+// funciones que se pueden ocultar (las mismas de datos-lib.mjs FUNCIONES_TIENDA; las aplica modulos/modo-tienda.js)
+const FUNCIONES=[['passmark','Puntajes de rendimiento (PassMark)'],['consumo','Consumo y costo de la luz'],['resenas','Reseñas de cada pieza'],['pregunta-claude','«Pregúntale a Claude»'],
+ ['compatibilidad','Revisión de compatibilidad'],['encendido','Guía del primer encendido'],['escritorio','«¿Cabe en tu escritorio?»'],['lista-compras','Lista de compras (marcar lo comprado)'],
+ ['habitacion','Habitación (cuarto con ventana)'],['medidas','Medidas en 3D'],['flujo-aire','Flujo de aire'],['conexiones','Guía de conexiones'],
+ ['recorrido','Recorrido de cámara'],['ensamblado','Ensamblado paso a paso'],['detalle','Pieza en detalle'],['foto','Foto para compartir'],['rgb','Colores de la iluminación RGB']];
 let E={perfil:{'Color principal':'#2f62c9','Moneda':''},productos:[],archivo:''};
 try{const g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.perfil&&Array.isArray(g.productos))E=g}catch(e){}
 let guardarT=0;const guardar=()=>{clearTimeout(guardarT);guardarT=setTimeout(()=>{try{localStorage.setItem(CLAVE,JSON.stringify(E))}catch(e){$('#msg4').textContent='El navegador no dejó guardar (catálogo muy grande): descarga el archivo para no perderlo.'}},300)};
@@ -250,6 +259,11 @@ const cont=$('#campos');
 CAMPOS.forEach(([k,ayuda,tipo,obl,ancho],i)=>{const id='c'+i,L=document.createElement('label');L.className='campo'+(ancho||tipo==='logo'?' ancho':'');L.htmlFor=id;
  L.innerHTML=`<span class="${obl?'obligatorio':''}">${esc(k)}</span>`;
  let el;
+ if(tipo==='funciones'){const F=document.createElement('fieldset');F.className='campo ancho';F.innerHTML=`<legend>${esc(k)}</legend>`;const f=document.createElement('div');f.className='funciones';f.id=id;
+   const marcadas=()=>new Set(String(E.perfil[k]||'').split(',').map(x=>x.trim()).filter(Boolean));
+   f.innerHTML=FUNCIONES.map(([v,t])=>`<label class="fn"><input type="checkbox" value="${v}"${marcadas().has(v)?' checked':''}> ${esc(t)}</label>`).join('');
+   f.onchange=()=>{E.perfil[k]=[...f.querySelectorAll('input:checked')].map(x=>x.value).join(', ');guardar();previa()};
+   if(ayuda)F.insertAdjacentHTML('beforeend',`<small>${esc(ayuda)}</small>`);F.appendChild(f);cont.appendChild(F);return}
  if(tipo==='sino'){el=document.createElement('select');el.innerHTML='<option value="">—</option><option>Sí</option><option>No</option>'}
  else if(tipo==='logo'){const f=document.createElement('div');f.className='logo-fila';f.innerHTML=`<img alt="" id="logoVer" hidden><input type="file" id="${id}" accept="image/png,image/jpeg,image/webp"><button type="button" class="b" id="logoQuitar" hidden>Quitar</button>`;L.appendChild(f);
    if(ayuda)L.insertAdjacentHTML('beforeend',`<small>${esc(ayuda)}</small>`);cont.appendChild(L);return}

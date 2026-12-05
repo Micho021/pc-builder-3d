@@ -56,6 +56,13 @@ Toma los datos de `tiendas/<tienda>/perfil.json`. El logo, si es un archivo de e
 
 «Probar con otra pieza» no aparece en modo tienda, porque solo mostraría piezas de otras tiendas. Sin `--tienda`, la página queda como siempre.
 
+### Funciones ocultas (5/12/2026)
+La tienda puede apagar las funciones de la página que no quiera mostrarle a su cliente. Se guardan en su `perfil.json` como `"Funciones ocultas": "passmark, consumo"` (el panel de la tienda trae casillas para esto; la plantilla de Excel tiene la fila «Funciones ocultas») o se pasan para una sola cotización con `herramientas/generar.mjs … --ocultar clave,clave` (se suman). Claves: `passmark`, `consumo`, `resenas`, `pregunta-claude`, `compatibilidad`, `encendido`, `escritorio`, `lista-compras`, `habitacion`, `medidas`, `flujo-aire`, `conexiones`, `recorrido`, `ensamblado`, `detalle`, `foto`, `rgb` (`FUNCIONES_TIENDA` en `herramientas/datos-lib.mjs`; una clave desconocida detiene la generación y dice cuáles valen).
+- `modulos/modo-tienda.js` las oculta con estilos (no borra nada); si se ocultan PassMark y consumo desaparece la pestaña «Rendimiento», y si se ocultan compatibilidad, primer encendido y escritorio, la de «Compatibilidad». En «Explorar» no quedan títulos de grupos vacíos.
+- «Pregúntale a Claude» no recibe los datos ocultos ni abre pestañas ocultas.
+- Aunque la tienda oculte la compatibilidad, se revisa igual antes de cotizar. La cotización, el contacto y el PDF no se pueden ocultar.
+- El comando `/pc-builder-3d-store` (skill `pc-builder-3d-store`) hace este flujo de punta a punta: tienda, funciones ocultas con la herramienta de preguntas, cotización y página.
+
 Probar: `node pruebas/prueba-tienda.mjs <página.html> <salida.pdf> [captura.png]` abre la página en Chrome, saca el PDF y una captura. Mirar los dos antes de entregar.
 
 El número de cotización, si no se da, se arma con las 3 primeras letras de la tienda, la fecha y la hora (ej.: `TIE-20261128-1423`). Si la tienda tiene su propia numeración, usar `--cotizacion`.

@@ -79,6 +79,8 @@ Después pide un PC, por ejemplo: *«Ármame un PC para jugar por unos 4 millone
 - Google Chrome, para probar las páginas.
 - **[Claude in Chrome](https://claude.com/chrome)** (extensión de Chrome), **muy recomendada**: muchas tiendas bloquean la lectura automática (Newegg, la tienda de este ejemplo, es una de ellas) y Claude solo puede leer sus precios a través de tu navegador. Sin ella, Claude te pedirá capturas de pantalla de esas páginas.
 
+**Para tiendas de computadores:** `skill/pc-builder-3d-store/` es la misma skill, que se llama con `/pc-builder-3d-store` (se instala igual, en `~/.claude/skills/pc-builder-3d-store`, junto a la principal). La tienda carga su catálogo y su marca una vez, elige qué funciones de la página no quiere que vea su cliente (PassMark, costo de la luz, reseñas, «Pregúntale a Claude», habitación, recorrido…) y cotiza solo con sus productos, con su logo, su contacto y la cotización en PDF. El panel de la tienda (`motor/tiendas/panel-tienda.html`) trae las mismas casillas.
+
 ### Modelos 3D: rápidos o exactos
 
 La biblioteca de [`motor/componentes/`](motor/componentes/) ya trae más de 90 piezas modeladas a partir de fotos reales: gabinetes, tarjetas madre, procesadores, disipadores, memorias, discos, tarjetas gráficas, fuentes, monitores, teclados, mouse, audífonos, pads y adaptadores WiFi. Cuando Claude te arma un PC, te pregunta cómo hacer las piezas que todavía no están:

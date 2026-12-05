@@ -79,6 +79,8 @@ Then ask for a PC, for example: *"Build me a gaming PC for about $1,000 with sto
 - Google Chrome, to test the pages.
 - **[Claude in Chrome](https://claude.com/chrome)** (Chrome extension), **strongly recommended**: many stores block automatic reading (Newegg, the store in this example, is one of them), and Claude can only read their prices through your browser. Without it, Claude will ask you for screenshots of those pages.
 
+**For computer stores:** `skill/pc-builder-3d-store/` is the same skill, started as `/pc-builder-3d-store` (install it the same way, in `~/.claude/skills/pc-builder-3d-store`, next to the main one). The store loads its catalog and brand once, picks which page features its customers should not see (PassMark, power cost, reviews, "Ask Claude", room view, tour…), and quotes PCs only with its own products, with its logo, contact and a PDF quote. The store panel (`motor/tiendas/panel-tienda.html`) has the same checkboxes.
+
 The skill's instructions are in Spanish, but it answers in your language.
 
 ### 3D models: quick or exact

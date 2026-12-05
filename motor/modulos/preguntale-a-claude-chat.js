@@ -15,12 +15,17 @@
   ['¿Para qué me sirve este PC?','¿Qué mejoraría primero si tengo más plata?','¿Cuánto gasta de luz al mes?','¿Qué piezas tienen problemas de existencias?'].forEach(q=>{
     const b=document.createElement('button');b.type='button';b.className='ask-chip';b.textContent=q;b.onclick=()=>{inp.value=q;ask()};box.querySelector('.ask-sug').appendChild(b)});
   // datos de la opción: lo mismo que se ve en la página
-  function datos(){const g=id=>{const e=document.getElementById(id);return e?t(e.textContent):undefined};
+  // modo tienda: lo que la tienda ocultó en la página tampoco se le pasa a Claude
+  const oculto=k=>{try{return!!(TIENDA&&TIENDA.ocultar&&TIENDA.ocultar.includes(k))}catch(e){return false}};
+  function datos(){const g=id=>{const e=document.getElementById(id);if(!e)return undefined;
+      if(id==='panelPerf'){if(oculto('passmark')&&oculto('consumo'))return undefined;if(oculto('passmark')){const pw=e.querySelector('.pw');return pw?t(pw.textContent):undefined}
+        if(oculto('consumo')){const c=e.cloneNode(true);c.querySelectorAll('.pw').forEach(x=>x.remove());return t(c.textContent)}}
+      return t(e.textContent)};
     return JSON.stringify({pagina:document.title,titulo:t((aside.querySelector('h1')||{}).textContent),resumen:t((aside.querySelector('.eyebrow')||{}).textContent),
       total:t((aside.querySelector('.total')||{}).textContent),
       piezas:typeof PARTS!=='undefined'?PARTS.filter(p=>p.name).map(p=>({id:p.id,nombre:p.name,tipo:p.cat==='per'?'periférico':'computador',tienda:p.store,precio:p.price,precioConTarjeta:p.pt,detalle:p.d,existencias:p.st,enlace:p.url})):undefined,
-      compatibilidad:typeof COMPAT!=='undefined'?COMPAT.map(c=>({revision:c.t,estado:c.s,detalle:c.d})):undefined,
-      consumoWatts:typeof POWER!=='undefined'?POWER:undefined,conexiones:typeof CONN!=='undefined'?CONN:undefined,
+      compatibilidad:typeof COMPAT!=='undefined'&&!oculto('compatibilidad')?COMPAT.map(c=>({revision:c.t,estado:c.s,detalle:c.d})):undefined,
+      consumoWatts:typeof POWER!=='undefined'&&!oculto('consumo')?POWER:undefined,conexiones:typeof CONN!=='undefined'&&!oculto('conexiones')?CONN:undefined,
       rendimiento:g('panelPerf'),notas:[...aside.querySelectorAll('.note')].map(n=>t(n.textContent)),
       opcionActual:typeof BOOT_OPT!=='undefined'?'opcion-'+BOOT_OPT:undefined,
       todasLasOpciones:(()=>{try{return[...window.parent.document.querySelectorAll('button.opt[data-k]')].map(b=>({clave:b.dataset.k,nombre:t((b.querySelector('b')||{}).textContent),resumenYTotal:t((b.querySelector('span')||{}).textContent)}))}catch(e){return undefined}})(),
@@ -32,7 +37,7 @@
      execute:i=>{const id=String(i.id);if(typeof select!=='function'||!ids.includes(id))throw new Error('pieza desconocida');select(id);return 'listo'}},
     {name:'abrir_pestana',description:'Abre una pestaña del panel: piezas, rendimiento (PassMark) o compatibilidad. Devuelve «listo».',
      inputSchema:{type:'object',properties:{pestana:{type:'string',enum:['piezas','rendimiento','compatibilidad']}},required:['pestana']},
-     execute:i=>{const b=document.getElementById({piezas:'tabParts',rendimiento:'tabPerf',compatibilidad:'tabComp'}[String(i.pestana)]);if(!b)throw new Error('esa pestaña no existe aquí');b.click();return 'listo'}}];
+     execute:i=>{const b=document.getElementById({piezas:'tabParts',rendimiento:'tabPerf',compatibilidad:'tabComp'}[String(i.pestana)]);if(!b||getComputedStyle(b).display==='none')throw new Error('esa pestaña no existe aquí');b.click();return 'listo'}}];
   {const PD=(()=>{try{return window.parent.document}catch(e){return null}})();
    if(PD&&PD.getElementById('cmpOpen'))tools.push({name:'abrir_comparador',description:'Abre «Comparar opciones» de la página principal (precio, piezas, PassMark, consumo, existencias y tamaño de los gabinetes, lado a lado) con 2 o 3 opciones ya marcadas. Devuelve «listo». Úsala cuando quieran comparar opciones.',
      inputSchema:{type:'object',properties:{opciones:{type:'array',items:{type:'string',enum:['opcion-1','opcion-2','opcion-3','opcion-4','opcion-5','opcion-6','opcion-7']},minItems:1,maxItems:3,description:'claves de las opciones a comparar; la opción actual se incluye si cabe'}},required:['opciones']},
@@ -42,7 +47,7 @@
        const ch=v=>{const x=pick.querySelector('input[value="'+v+'"]');return x};
        [...pick.querySelectorAll('input:checked')].forEach(x=>{x.checked=false;x.dispatchEvent(new Event('change',{bubbles:true}))});
        L.forEach(k=>{const x=ch(k);if(x){x.disabled=false;x.checked=true;x.dispatchEvent(new Event('change',{bubbles:true}))}});return 'listo: comparando '+L.join(', ')}})}
-  if(typeof DET!=='undefined')tools.push({name:'ver_en_detalle',description:'Abre el visor de detalle 3D de una pieza del computador. Devuelve «listo».',
+  if(typeof DET!=='undefined'&&!oculto('detalle'))tools.push({name:'ver_en_detalle',description:'Abre el visor de detalle 3D de una pieza del computador. Devuelve «listo».',
      inputSchema:{type:'object',properties:{id:{type:'string',enum:ids}},required:['id']},execute:i=>{const id=String(i.id);if(!ids.includes(id))throw new Error('pieza desconocida');DET.open(id);return 'listo'}});
   const REGLAS='Eres un asesor que ayuda a una persona no técnica de Colombia a entender una opción de computador o consola. Responde en español claro, sin jerga, en pocas frases (máximo 6 o una lista corta).\n'+
     'Usa SOLO los DATOS de abajo. Si la respuesta no está en los datos, dilo («Eso no está en los datos de esta opción») y sugiere confirmarlo en la página de la tienda. No inventes precios, existencias, medidas, consumo ni rendimiento. Para rendimiento usa solo los puntajes PassMark de los datos; no des fps de juegos.\n'+

@@ -49,7 +49,24 @@ cerrarGabinete();
 5. Comparar con las fotos (`herramientas/comparar-fotos.mjs` para la escena, `herramientas/comparar-detalle.mjs` para el visor) y corregir hasta que coincidan.
 6. Probar con `node pruebas/prueba-piezas.mjs <tipo>`: la pone en otras escenas y revisa errores, la ficha y la compatibilidad.
 
+## Plataformas y casos especiales
+- **Intel (LGA1700):** el visor de detalle acepta `intel:true` en `cpu` y en `mb` (zócalo LGA1700), y `laminar:true` en el `detalle` de los procesadores que traen el disipador Intel Laminar RM1 (`disipador/intel-laminar-rm1`). El simulador y el ensamblado leen el zócalo de la ficha (`socket`), no suponen AM4/AM5. Ensayo completo: `node pruebas/prueba-pc-intel.mjs`.
+- **Fuente arriba** (ej.: `gabinete/clanm-kaesar-mesh`): el gabinete da `FUENTE` con su posición en coordenadas internas; la fuente y los cables se acomodan solos.
+- **Servidor o PC sin periféricos:** la escena no usa `base/perifericos` ni periféricos, y `HOME` se acerca a la torre.
+- **Board con la ranura x16 más abajo que en el modelo común:** se dibuja la ranura donde encajan las gráficas de la biblioteca y se anota en la ficha cuánto difiere de la real.
+- **Audífonos nuevos:** se modelan de pie (copas a lo largo de z, diadema hacia +y, micrófono como tubo hacia −x); la plantilla los acuesta sola sobre la mesa (`acostarAudifonos()`).
+- **Monitores:** la pantalla usa `fondoPantalla(g,w,h,etiqueta)` de `base/escena-pc.js` (fondo propio al estilo de Windows 11), no una imagen bajada.
+
+## Trampas al modelar
+- Si los huecos de los ventiladores en una tapa se tocan entre sí o con el borde, three.js no los recorta y el ventilador queda tapado: revisar `fanR`/`fanX` y los radios.
+- En el costado de un módulo de RAM, el ancho del dibujo cae sobre la altura del módulo: puede hacer falta girar y voltear la textura (ver `ram/patriot-viper-venom-ddr5-6000-16`).
+- En `logo` de los teclados, `d`, `s` y `w` van en unidades de tecla (fila, columna, ancho), no en mm.
+- Colores en three r128: usar `convertSRGBToLinear()`.
+
 ## Comprobar
+- **No correr dos `prueba-piezas` a la vez:** las dos cambian las escenas por turnos y dejan una opción con la pieza equivocada.
+- Ver una pieza de la biblioteca sin tocar ninguna opción: `node .piezas-tmp/ver-lib.mjs <tipo/nombre> <grupo> <dx,dy,dz> <salida.png> [k] [opción]`. Varias piezas juntas (aunque `prueba-piezas` las salte por incompatibles): `node .piezas-tmp/ver-varias.mjs …`. Visor de detalle con ficha propia: `node .piezas-tmp/ver-detalle.mjs …` (uso completo en el `CLAUDE.md` del motor).
+- Captura en calidad «alta» (con reflejos y sombras de contacto; en Chrome sin ventana el bucle normal es muy lento): `node .piezas-tmp/captura-alta.mjs <página> "<js que mueve la cámara>" <salida.png> [ancho] [alto]` dibuja un solo cuadro.
 - `node pruebas/prueba-piezas.mjs <tipo> [opciones]`: que la pieza funcione en otras escenas.
 - `node herramientas/huella-escenas.mjs guardar|comparar <archivo>`: para reorganizar código sin cambiar lo que se ve.
 - Una captura en Chrome sin ventana (ver «Cómo probar» en `motor/CLAUDE.md`) para mirar el resultado (una o pocas: cada imagen consume bastante).

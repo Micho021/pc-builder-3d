@@ -159,9 +159,33 @@ function acostarAudifonos(){const G=groups.headset;if(!G||!G.children.length||ty
   const kids=G.children.slice(),b0=new THREE.Box3();kids.forEach(o=>b0.expandByObject(o));if(b0.isEmpty())return;
   const c0=b0.getCenter(new THREE.Vector3()),sz=b0.getSize(new THREE.Vector3()),y0=b0.min.y,d=HOME.tgt.clone().sub(HOME.pos);
   if(sz.y<.7*Math.max(sz.x,sz.z))return;   // ya está acostada (ej. la G Pro X 2 de la opción 7)
-  const P=new THREE.Group();P.position.set(c0.x,y0,c0.z);G.add(P);kids.forEach(o=>{o.position.sub(P.position);P.add(o)});
-  // las copas van a lo largo del eje horizontal más largo; la diadema (+y) se acuesta hacia el fondo
-  if(sz.z>=sz.x)P.rotation.set(0,d.x>0?.3:-.3,d.x>0?Math.PI/2:-Math.PI/2,'YXZ');else P.rotation.set(d.z>0?-Math.PI/2:Math.PI/2,d.z>0?-.3:.3,0,'YXZ');
+  // el brazo del micrófono se sube junto a la diadema (gira en su base hacia arriba, como se guarda en la diadema real): si no, al acostarla
+  // queda saliendo hacia un lado en el aire. Se reconoce como el tubo del modelo y la esfera (punta) que está adelante de la copa.
+  kids.forEach(k=>{const tubos=[];k.traverse(o=>{if(o.isMesh&&o.geometry.type==='TubeGeometry')tubos.push(o)});tubos.forEach(t=>{
+    const pts=t.geometry.parameters&&t.geometry.parameters.path&&t.geometry.parameters.path.points;if(!pts||pts.length<2||t.parent!==k)return;
+    const base=pts[0].clone().applyMatrix4(t.matrix),punta=pts[pts.length-1].clone().applyMatrix4(t.matrix);if(punta.x>base.x-30)return;   // no apunta hacia adelante: no es el micrófono
+    const piv=new THREE.Group();piv.position.copy(base);k.add(piv);k.updateMatrixWorld(true);
+    k.children.filter(o=>o.isMesh&&(o===t||(o.geometry.type==='SphereGeometry'&&o.position.distanceTo(punta)<25))).forEach(o=>piv.attach(o));
+    piv.rotation.z=Math.PI/2-Math.atan2(punta.y-base.y,punta.x-base.x);   // de «hacia adelante» a «hacia arriba»
+  })});
+  b0.makeEmpty();kids.forEach(o=>b0.expandByObject(o));
+  const P=new THREE.Group();P.position.set(c0.x,y0,c0.z);G.add(P);const P0=P.position.clone();kids.forEach(o=>{o.position.sub(P.position);P.add(o)});
+  // las copas van a lo largo del eje horizontal más largo; la diadema (+y) se acuesta hacia el fondo. Se inclina un poco más de 90° hasta que
+  // la diadema también toca la mesa (como cae de verdad: apoyada en el canto de las copas y en la diadema, sin quedar flotando)
+  const ejeZ=sz.z>=sz.x,sg=ejeZ?(d.x>0?1:-1):(d.z>0?-1:1);
+  P.updateMatrixWorld(true);const inv=P.matrixWorld.clone().invert(),pts=[],q=new THREE.Vector3();let ymax=0;
+  P.traverse(o=>{if(!o.isMesh||!o.geometry.attributes.position)return;const pa=o.geometry.attributes.position,m=inv.clone().multiply(o.matrixWorld),k=Math.max(1,Math.floor(pa.count/400));
+    for(let i=0;i<pa.count;i+=k){q.fromBufferAttribute(pa,i).applyMatrix4(m);pts.push([q.x,q.y,q.z]);ymax=Math.max(ymax,q.y)}});
+  const yd=ymax*.72,giro=(t,p)=>ejeZ?p[0]*Math.sin(t)+p[1]*Math.cos(t):p[1]*Math.cos(t)-p[2]*Math.sin(t);
+  let th=sg*Math.PI/2;for(let ph=0;ph<=.7;ph+=.01){const t=sg*(Math.PI/2+ph);let mb=1e9,mo=1e9;pts.forEach(p=>{const y=giro(t,p);if(p[1]>yd)mb=Math.min(mb,y);else mo=Math.min(mo,y)});th=t;if(mb<=mo+1)break}
+  if(ejeZ)P.rotation.set(0,d.x>0?.3:-.3,th,'YXZ');else P.rotation.set(th,d.z>0?-.3:.3,0,'YXZ');
   P.updateMatrixWorld(true);const b1=new THREE.Box3().setFromObject(P),c1=b1.getCenter(new THREE.Vector3());
   P.position.x+=c0.x-c1.x;P.position.z+=c0.z-c1.z;P.position.y+=y0-b1.min.y;
-  if(extraOf.headset)extraOf.headset.visible=false}
+  // cable de escritorio de los alámbricos: su primer punto (donde sale de la copa) se lleva a la nueva posición de la copa; desde ahí baja a
+  // la mesa y sigue el recorrido de antes sobre el escritorio
+  if(extraOf.headset){P.updateMatrixWorld(true);const T=P.matrixWorld.clone().multiply(new THREE.Matrix4().makeTranslation(-P0.x,-P0.y,-P0.z));
+    extraOf.headset.children.forEach(m=>{const pa=m.isMesh&&m.geometry.type==='TubeGeometry'&&m.geometry.parameters.path;if(!pa||!pa.points)return;
+      const w=pa.points.map(p=>p.clone().add(m.position)),ini=w[0].clone().applyMatrix4(T),piso=Math.min(...w.slice(1).map(p=>p.y));
+      const resto=w.slice(1).filter(p=>p.distanceTo(ini)>60),baja=new THREE.Vector3(ini.x,piso,ini.z).lerp(resto[0]||ini,.25);baja.y=piso;
+      const nuevos=[ini,new THREE.Vector3(ini.x,(ini.y+piso)/2,ini.z).lerp(baja,.4),baja,...resto].map(p=>p.sub(m.position));
+      m.geometry.dispose();m.geometry=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(nuevos),80,m.geometry.parameters?m.geometry.parameters.radius:1.4,8,false)})}}

@@ -1299,12 +1299,36 @@ function acostarAudifonos(){const G=groups.headset;if(!G||!G.children.length||ty
   const kids=G.children.slice(),b0=new THREE.Box3();kids.forEach(o=>b0.expandByObject(o));if(b0.isEmpty())return;
   const c0=b0.getCenter(new THREE.Vector3()),sz=b0.getSize(new THREE.Vector3()),y0=b0.min.y,d=HOME.tgt.clone().sub(HOME.pos);
   if(sz.y<.7*Math.max(sz.x,sz.z))return;   // ya está acostada (ej. la G Pro X 2 de la opción 7)
-  const P=new THREE.Group();P.position.set(c0.x,y0,c0.z);G.add(P);kids.forEach(o=>{o.position.sub(P.position);P.add(o)});
-  // las copas van a lo largo del eje horizontal más largo; la diadema (+y) se acuesta hacia el fondo
-  if(sz.z>=sz.x)P.rotation.set(0,d.x>0?.3:-.3,d.x>0?Math.PI/2:-Math.PI/2,'YXZ');else P.rotation.set(d.z>0?-Math.PI/2:Math.PI/2,d.z>0?-.3:.3,0,'YXZ');
+  // el brazo del micrófono se sube junto a la diadema (gira en su base hacia arriba, como se guarda en la diadema real): si no, al acostarla
+  // queda saliendo hacia un lado en el aire. Se reconoce como el tubo del modelo y la esfera (punta) que está adelante de la copa.
+  kids.forEach(k=>{const tubos=[];k.traverse(o=>{if(o.isMesh&&o.geometry.type==='TubeGeometry')tubos.push(o)});tubos.forEach(t=>{
+    const pts=t.geometry.parameters&&t.geometry.parameters.path&&t.geometry.parameters.path.points;if(!pts||pts.length<2||t.parent!==k)return;
+    const base=pts[0].clone().applyMatrix4(t.matrix),punta=pts[pts.length-1].clone().applyMatrix4(t.matrix);if(punta.x>base.x-30)return;   // no apunta hacia adelante: no es el micrófono
+    const piv=new THREE.Group();piv.position.copy(base);k.add(piv);k.updateMatrixWorld(true);
+    k.children.filter(o=>o.isMesh&&(o===t||(o.geometry.type==='SphereGeometry'&&o.position.distanceTo(punta)<25))).forEach(o=>piv.attach(o));
+    piv.rotation.z=Math.PI/2-Math.atan2(punta.y-base.y,punta.x-base.x);   // de «hacia adelante» a «hacia arriba»
+  })});
+  b0.makeEmpty();kids.forEach(o=>b0.expandByObject(o));
+  const P=new THREE.Group();P.position.set(c0.x,y0,c0.z);G.add(P);const P0=P.position.clone();kids.forEach(o=>{o.position.sub(P.position);P.add(o)});
+  // las copas van a lo largo del eje horizontal más largo; la diadema (+y) se acuesta hacia el fondo. Se inclina un poco más de 90° hasta que
+  // la diadema también toca la mesa (como cae de verdad: apoyada en el canto de las copas y en la diadema, sin quedar flotando)
+  const ejeZ=sz.z>=sz.x,sg=ejeZ?(d.x>0?1:-1):(d.z>0?-1:1);
+  P.updateMatrixWorld(true);const inv=P.matrixWorld.clone().invert(),pts=[],q=new THREE.Vector3();let ymax=0;
+  P.traverse(o=>{if(!o.isMesh||!o.geometry.attributes.position)return;const pa=o.geometry.attributes.position,m=inv.clone().multiply(o.matrixWorld),k=Math.max(1,Math.floor(pa.count/400));
+    for(let i=0;i<pa.count;i+=k){q.fromBufferAttribute(pa,i).applyMatrix4(m);pts.push([q.x,q.y,q.z]);ymax=Math.max(ymax,q.y)}});
+  const yd=ymax*.72,giro=(t,p)=>ejeZ?p[0]*Math.sin(t)+p[1]*Math.cos(t):p[1]*Math.cos(t)-p[2]*Math.sin(t);
+  let th=sg*Math.PI/2;for(let ph=0;ph<=.7;ph+=.01){const t=sg*(Math.PI/2+ph);let mb=1e9,mo=1e9;pts.forEach(p=>{const y=giro(t,p);if(p[1]>yd)mb=Math.min(mb,y);else mo=Math.min(mo,y)});th=t;if(mb<=mo+1)break}
+  if(ejeZ)P.rotation.set(0,d.x>0?.3:-.3,th,'YXZ');else P.rotation.set(th,d.z>0?-.3:.3,0,'YXZ');
   P.updateMatrixWorld(true);const b1=new THREE.Box3().setFromObject(P),c1=b1.getCenter(new THREE.Vector3());
   P.position.x+=c0.x-c1.x;P.position.z+=c0.z-c1.z;P.position.y+=y0-b1.min.y;
-  if(extraOf.headset)extraOf.headset.visible=false}
+  // cable de escritorio de los alámbricos: su primer punto (donde sale de la copa) se lleva a la nueva posición de la copa; desde ahí baja a
+  // la mesa y sigue el recorrido de antes sobre el escritorio
+  if(extraOf.headset){P.updateMatrixWorld(true);const T=P.matrixWorld.clone().multiply(new THREE.Matrix4().makeTranslation(-P0.x,-P0.y,-P0.z));
+    extraOf.headset.children.forEach(m=>{const pa=m.isMesh&&m.geometry.type==='TubeGeometry'&&m.geometry.parameters.path;if(!pa||!pa.points)return;
+      const w=pa.points.map(p=>p.clone().add(m.position)),ini=w[0].clone().applyMatrix4(T),piso=Math.min(...w.slice(1).map(p=>p.y));
+      const resto=w.slice(1).filter(p=>p.distanceTo(ini)>60),baja=new THREE.Vector3(ini.x,piso,ini.z).lerp(resto[0]||ini,.25);baja.y=piso;
+      const nuevos=[ini,new THREE.Vector3(ini.x,(ini.y+piso)/2,ini.z).lerp(baja,.4),baja,...resto].map(p=>p.sub(m.position));
+      m.geometry.dispose();m.geometry=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(nuevos),80,m.geometry.parameters?m.geometry.parameters.radius:1.4,8,false)})}}
 ESCRITORIO.monitor=[-235,-687];ESCRITORIO.kb=[-271,-518];ESCRITORIO.mouse=[-440,-300];ESCRITORIO.headset=[-470,-1010];   // como en la opción 12 (sin pad)
 // ══ HyperX Alloy Origins Core: placa de aluminio, RGB
 //    Periféricos de gama media (Amazon). Formas aproximadas; medidas con "≈" donde no se pudo leer la ficha
@@ -1402,7 +1426,7 @@ const HAB=(()=>{
     const texPiso=madera(1024,1024,64,'#9a6b45','#a87850',26);texPiso.wrapS=texPiso.wrapT=THREE.RepeatWrapping;texPiso.repeat.set(LX/2400,LZ/2400);
     const texMesa=madera(1024,512,128,'#b88d60','#bd9265',14);
     const texPared=canvasTex(256,256,(t,W,Hh)=>{t.fillStyle='#d9d2c4';t.fillRect(0,0,W,Hh);speckle(t,W,Hh,4000,.03,7)},[6,3]);
-    const mPiso=std(0xd8d8d8,.55,0,{map:texPiso}),mPared=std(0xffffff,.92,0,{map:texPared}),mBlanco=std(new THREE.Color('#f4f2ee').convertSRGBToLinear(),.5,0),
+    const mPiso=std(0xd8d8d8,.55,0,{map:texPiso}),mPared=std(0xffffff,.92,0,{map:texPared}),mBlanco=std(new THREE.Color('#e4e0d8').convertSRGBToLinear(),.5,0),
       mMesa=std(0xffffff,.45,0,{map:texMesa}),mPata=std(new THREE.Color('#1d1e21').convertSRGBToLinear(),.45,.7);
     mPared.shadowSide=THREE.DoubleSide;
     const caja3=(x0,x1,ya,yb,z0,z1,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,yb-ya,z1-z0),m);o.position.set((x0+x1)/2,(ya+yb)/2,(z0+z1)/2);o.castShadow=o.receiveShadow=true;g.add(o);return o};
@@ -1428,9 +1452,17 @@ const HAB=(()=>{
      const vidrio=new THREE.Mesh(new THREE.PlaneGeometry(vw,vh),new THREE.MeshStandardMaterial({color:0xdfeaf2,roughness:.05,metalness:0,transparent:true,opacity:.12,depthWrite:false}));
      vidrio.rotation.y=s>0?Math.PI:0;vidrio.position.set(vx,(vy0+vy1)/2,zm);g.add(vidrio);
      // afuera: luz blanca pareja, como sale una ventana en una foto de interior (la exposición es la del cuarto, lo de afuera se quema).
-     // Pedido por la persona el 5/12/2026 en vez del cielo dibujado. Brilla un poco con el resplandor de «media» y «alta».
-     const fuera=new THREE.Mesh(new THREE.PlaneGeometry(3600,2000),new THREE.MeshBasicMaterial({color:new THREE.Color(1.15,1.15,1.12),toneMapped:false}));fuera.rotation.y=s>0?Math.PI:0;
-     fuera.position.set(vx,vy0+500,WZ+s*1400);g.add(fuera)}
+     // Pedido por la persona el 5/12/2026 en vez del cielo dibujado. No escribe profundidad, así las sombras de contacto no marcan sus esquinas.
+     // es una caja blanca alrededor de la ventana, por fuera, sin la cara pegada al muro: se ve blanca desde cualquier ángulo (antes, un plano;
+     // mirando hacia abajo se veía por debajo de su borde, gris) y, como sus caras miran hacia adentro, no tapa nada cuando la cámara sale del cuarto
+     // degradado vertical como el cielo de una foto: muy claro arriba (de ahí sale el resplandor) y blanco suave abajo (no se come el marco).
+     // El color depende solo de la altura, así que las uniones de las caras de la caja no se notan.
+     {const D=5000,yc=piso+1500,geo=new THREE.BoxGeometry(9000,9000,D,1,36,1),pos=geo.attributes.position,col=new Float32Array(pos.count*3);
+      for(let i=0;i<pos.count;i++){const t=Math.min(1,Math.max(0,(yc+pos.getY(i)-vy0)/(vh*1.3))),v=.88+.34*t;col[i*3]=v*.97;col[i*3+1]=v*.99;col[i*3+2]=v*1.03}
+      geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+      const blanco=new THREE.MeshBasicMaterial({vertexColors:true,toneMapped:false,side:THREE.BackSide,depthWrite:false}),nada=new THREE.MeshBasicMaterial({visible:false});
+      const mats=[blanco,blanco,blanco,blanco,s>0?blanco:nada,s>0?nada:blanco];   // caras +x, −x, +y, −y, +z, −z: la del lado del muro no se dibuja
+      const fuera=new THREE.Mesh(geo,mats);fuera.position.set(vx,yc,WZ+s*D/2);g.add(fuera)}}
     // ── zócalo blanco de 8 cm en las dos paredes
     caja3(X-14,X,piso,piso+80,Math.min(WZ,zLejos),Math.max(WZ,zLejos),mBlanco);
     caja3(X-LX,X,piso,piso+80,Math.min(WZ,WZ-s*14),Math.max(WZ,WZ-s*14),mBlanco);
@@ -3056,6 +3088,20 @@ try{document.documentElement.lang=IDIOMA}catch(e){}
  .tienda-movil small{display:block;font-size:11px;opacity:.85}.tienda-movil b{font-size:17px}
  .tienda-movil button{border:0;border-radius:10px;padding:10px 14px;font-weight:800;background:${sobre};color:${hex};font-size:14px}
  body.tienda-con-barra{padding-bottom:76px}}`;document.head.appendChild(st);
+  // funciones que la tienda no quiere mostrar (perfil.json «Funciones ocultas» o generar.mjs --ocultar). Se ocultan con estilos, sin borrar nada,
+  // para que el resto del código siga encontrando sus elementos; «Pregúntale a Claude» tampoco recibe esos datos (ver preguntale-a-claude-chat.js).
+  const OC=new Set(T.ocultar||[]);
+  if(OC.size){const Q={passmark:'#panelPerf>:not(.pw)',consumo:'#panelPerf>.pw',resenas:'.rev','pregunta-claude':'.ask',
+      compatibilidad:'#panelComp>:not(#bootGuide):not(.desk)',encendido:'#bootGuide',escritorio:'.desk','lista-compras':'.buy-box',
+      habitacion:'#bRoom',medidas:'#bDims','flujo-aire':'#bAir',conexiones:'#bConn',recorrido:'#bTour',ensamblado:'#bAsm,#detAsm,#asmMode',detalle:'#bDet',foto:'#bShot',rgb:'#bRgb,#rgbColor'};
+    const sel=[...OC].map(k=>Q[k]).filter(Boolean);
+    if(OC.has('passmark')&&OC.has('consumo'))sel.push('#tabPerf');
+    if(OC.has('compatibilidad')&&OC.has('encendido')&&OC.has('escritorio'))sel.push('#tabComp');
+    const so=document.createElement('style');so.id='tienda-ocultar';so.textContent=sel.join(',')+'{display:none!important}';document.head.appendChild(so);
+    // en «Explorar», un grupo que se quedó sin botones visibles no muestra su título
+    const vacias=()=>document.querySelectorAll('.xp-menu section').forEach(s=>{if(![...s.querySelectorAll('.xp-row>*')].some(e=>getComputedStyle(e).display!=='none'))s.hidden=true});
+    document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#bExplore'))setTimeout(vacias,0)},true);
+    addEventListener('load',()=>setTimeout(()=>{vacias();if(OC.has('habitacion')&&typeof HAB!=='undefined'&&HAB.activa)HAB.poner(false,false)},900))}
   document.title=(T.nombre?T.nombre+' · ':'')+document.title;
   // barra con la marca
   const bar=document.createElement('div');bar.className='tienda-bar';
@@ -3299,12 +3345,17 @@ const CATALOGO=[];
   ['What is this PC good for?','What should I upgrade first if I have more money?','How much electricity does it use per month?','Which parts have stock problems?'].forEach(q=>{
     const b=document.createElement('button');b.type='button';b.className='ask-chip';b.textContent=q;b.onclick=()=>{inp.value=q;ask()};box.querySelector('.ask-sug').appendChild(b)});
   // datos de la opción: lo mismo que se ve en la página
-  function datos(){const g=id=>{const e=document.getElementById(id);return e?t(e.textContent):undefined};
+  // modo tienda: lo que la tienda ocultó en la página tampoco se le pasa a Claude
+  const oculto=k=>{try{return!!(TIENDA&&TIENDA.ocultar&&TIENDA.ocultar.includes(k))}catch(e){return false}};
+  function datos(){const g=id=>{const e=document.getElementById(id);if(!e)return undefined;
+      if(id==='panelPerf'){if(oculto('passmark')&&oculto('consumo'))return undefined;if(oculto('passmark')){const pw=e.querySelector('.pw');return pw?t(pw.textContent):undefined}
+        if(oculto('consumo')){const c=e.cloneNode(true);c.querySelectorAll('.pw').forEach(x=>x.remove());return t(c.textContent)}}
+      return t(e.textContent)};
     return JSON.stringify({pagina:document.title,titulo:t((aside.querySelector('h1')||{}).textContent),resumen:t((aside.querySelector('.eyebrow')||{}).textContent),
       total:t((aside.querySelector('.total')||{}).textContent),
       piezas:typeof PARTS!=='undefined'?PARTS.filter(p=>p.name).map(p=>({id:p.id,nombre:p.name,tipo:p.cat==='per'?'peripheral':'computador',tienda:p.store,precio:p.price,precioConTarjeta:p.pt,detalle:p.d,existencias:p.st,enlace:p.url})):undefined,
-      compatibilidad:typeof COMPAT!=='undefined'?COMPAT.map(c=>({revision:c.t,estado:c.s,detalle:c.d})):undefined,
-      consumoWatts:typeof POWER!=='undefined'?POWER:undefined,conexiones:typeof CONN!=='undefined'?CONN:undefined,
+      compatibilidad:typeof COMPAT!=='undefined'&&!oculto('compatibilidad')?COMPAT.map(c=>({revision:c.t,estado:c.s,detalle:c.d})):undefined,
+      consumoWatts:typeof POWER!=='undefined'&&!oculto('consumo')?POWER:undefined,conexiones:typeof CONN!=='undefined'&&!oculto('conexiones')?CONN:undefined,
       rendimiento:g('panelPerf'),notas:[...aside.querySelectorAll('.note')].map(n=>t(n.textContent)),
       opcionActual:typeof BOOT_OPT!=='undefined'?'opcion-'+BOOT_OPT:undefined,
       todasLasOpciones:(()=>{try{return[...window.parent.document.querySelectorAll('button.opt[data-k]')].map(b=>({clave:b.dataset.k,nombre:t((b.querySelector('b')||{}).textContent),resumenYTotal:t((b.querySelector('span')||{}).textContent)}))}catch(e){return undefined}})(),
@@ -3316,7 +3367,7 @@ const CATALOGO=[];
      execute:i=>{const id=String(i.id);if(typeof select!=='function'||!ids.includes(id))throw new Error('pieza desconocida');select(id);return 'listo'}},
     {name:'abrir_pestana',description:'Opens a panel tab: parts, performance (PassMark) or compatibility. Returns «listo».',
      inputSchema:{type:'object',properties:{pestana:{type:'string',enum:['piezas','rendimiento','compatibilidad']}},required:['pestana']},
-     execute:i=>{const b=document.getElementById({piezas:'tabParts',rendimiento:'tabPerf',compatibilidad:'tabComp'}[String(i.pestana)]);if(!b)throw new Error('esa pestaña no existe aquí');b.click();return 'listo'}}];
+     execute:i=>{const b=document.getElementById({piezas:'tabParts',rendimiento:'tabPerf',compatibilidad:'tabComp'}[String(i.pestana)]);if(!b||getComputedStyle(b).display==='none')throw new Error('esa pestaña no existe aquí');b.click();return 'listo'}}];
   {const PD=(()=>{try{return window.parent.document}catch(e){return null}})();
    if(PD&&PD.getElementById('cmpOpen'))tools.push({name:'abrir_comparador',description:'Opens «Compare options» on the main page (price, parts, PassMark, power use, stock and case size, side by side) with 2 or 3 options already checked. Returns «listo». Use it when they want to compare options.',
      inputSchema:{type:'object',properties:{opciones:{type:'array',items:{type:'string',enum:['opcion-1','opcion-2','opcion-3','opcion-4','opcion-5','opcion-6','opcion-7']},minItems:1,maxItems:3,description:'keys of the options to compare; the current option is included if there’s room'}},required:['opciones']},
@@ -3326,7 +3377,7 @@ const CATALOGO=[];
        const ch=v=>{const x=pick.querySelector('input[value="'+v+'"]');return x};
        [...pick.querySelectorAll('input:checked')].forEach(x=>{x.checked=false;x.dispatchEvent(new Event('change',{bubbles:true}))});
        L.forEach(k=>{const x=ch(k);if(x){x.disabled=false;x.checked=true;x.dispatchEvent(new Event('change',{bubbles:true}))}});return 'listo: comparando '+L.join(', ')}})}
-  if(typeof DET!=='undefined')tools.push({name:'ver_en_detalle',description:'Opens the 3D detail viewer for one part of the computer. Returns «listo».',
+  if(typeof DET!=='undefined'&&!oculto('detalle'))tools.push({name:'ver_en_detalle',description:'Opens the 3D detail viewer for one part of the computer. Returns «listo».',
      inputSchema:{type:'object',properties:{id:{type:'string',enum:ids}},required:['id']},execute:i=>{const id=String(i.id);if(!ids.includes(id))throw new Error('pieza desconocida');DET.open(id);return 'listo'}});
   const REGLAS='Eres un asesor que ayuda a una persona no técnica de Estados Unidos a entender una opción de computador o consola. Responde en inglés (English) claro, sin jerga, en pocas frases (máximo 6 o una lista corta).\n'+
     'Usa SOLO los DATOS de abajo. Si la respuesta no está en los datos, dilo («Eso no está en los datos de esta opción») y sugiere confirmarlo en la página de la tienda. No inventes precios, existencias, medidas, consumo ni rendimiento. Para rendimiento usa solo los puntajes PassMark de los datos; no des fps de juegos.\n'+

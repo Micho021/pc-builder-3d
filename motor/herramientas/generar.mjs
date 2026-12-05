@@ -2,7 +2,7 @@
 //   Opciones 1–8 (y las de prueba): plantilla/pc.html (lo común) + escenas/opcion-N.js (la escena 3D) + builds/opcion-N.json (los datos).
 //   Opciones 9 y 10: ambientes/opcion-N.html (su página, con su escena) + builds/opcion-N.json.
 //   En todas, «/*@@modulo nombre@@*/» se reemplaza por modulos/nombre.js (código idéntico en las 10 opciones).
-// Uso: node herramientas/generar.mjs 6 [--salida archivo.html] [--tienda <carpeta de tiendas/> [--cotizacion número]] [--idioma <código>]
+// Uso: node herramientas/generar.mjs 6 [--salida archivo.html] [--tienda <carpeta de tiendas/> [--cotizacion número] [--ocultar passmark,consumo,…]] [--idioma <código>]
 import fs from 'fs';
 import { aplicar, leerBuild, tiendaDe } from './datos-lib.mjs';
 import { aplicar as traducir } from './idioma-lib.mjs';
@@ -10,7 +10,8 @@ const N = +process.argv[2]; if (!N) throw new Error('Falta el número de opción
 const k = process.argv.indexOf('--salida'), salida = k > 0 ? process.argv[k + 1] : `pc-opcion-${N}.html`;
 const D = leerBuild(N);
 // modo tienda: --tienda <carpeta en tiendas/> [--cotizacion número] le pone la marca y el contacto de esa tienda a la página
-{ const t = process.argv.indexOf('--tienda'), c = process.argv.indexOf('--cotizacion'); if (t > 0) D.tienda = tiendaDe(process.argv[t + 1], c > 0 ? process.argv[c + 1] : ''); }
+{ const t = process.argv.indexOf('--tienda'), c = process.argv.indexOf('--cotizacion'), o = process.argv.indexOf('--ocultar'); if (t > 0) D.tienda = tiendaDe(process.argv[t + 1], c > 0 ? process.argv[c + 1] : '', o > 0 ? process.argv[o + 1] : ''); }
+// --ocultar: funciones de la página que la tienda no quiere mostrar (se suman a «Funciones ocultas» de su perfil.json; lista en datos-lib.mjs FUNCIONES_TIENDA)
 const ambiente = `ambientes/opcion-${N}.html`, esAmbiente = fs.existsSync(ambiente);
 let s = fs.readFileSync(esAmbiente ? ambiente : 'plantilla/pc.html', 'utf8');
 

@@ -39,10 +39,15 @@ Se arma con la carpeta `motor/` del repositorio https://github.com/Micho021/pc-b
 - «Probar con otra pieza».
 - «Pregúntale a Claude».
 - Niveles de calidad (básica, media y alta, con diferencias grandes). Calidad va siempre visible en la barra principal.
+- Realismo (5/12/2026): superficies con grano y brillo irregular (`modulos/superficies.js`, media y alta) y, solo en alta, reflejos de un estudio fotográfico real y sombras de contacto en rincones y uniones (`modulos/realismo.js`). Viene solo con la plantilla: no hay que hacer nada por opción.
+- «Habitación» (Explorar → Ver): escritorio de madera, cuarto con ventana y sol. Se acomoda sola a la escena de cada opción (usa la caja de las piezas y `HOME`); no hay que configurarla. Si una escena nueva no define `floor` a la altura del escritorio, el escritorio queda a y = 0. Afuera de la ventana se ve blanco con un resplandor hacia arriba, como en una foto de interior (lo pidió la persona en vez de un cielo dibujado). Se recuerda en el navegador (`HAB.poner(true|false)`).
+- Periféricos naturales: los audífonos se acuestan solos sobre la mesa (diadema apoyada, micrófono recogido, cable desde la copa) y los monitores muestran un fondo al estilo de Windows 11 (`fondoPantalla()`, dibujo propio). Al modelar unos audífonos nuevos, hacerlos de pie como los demás (copas a lo largo de z, diadema hacia +y, micrófono como tubo hacia −x): la plantilla los acuesta.
+- Después de cambiar algo que se vea en la escena, volver a tomar las vistas previas (`node previas-capturar.mjs N`).
 - Estilos: neón, minimalista, plano técnico y vidrio.
 - Interfaz simple: Calidad, Etiquetas, Despiece, Explorar ▾, Centrar vista; 3 pestañas; tarjetas que se expanden.
 - Las etiquetas 3D no se agrandan al pasar el mouse.
 - Botones «Cerrar» bien visibles.
+- En modo tienda, la tienda puede ocultar cualquiera de estas funciones (ver «Funciones ocultas» en [modo-tienda.md](modo-tienda.md)); en una página normal van todas.
 
 ## Idioma de la página
 La página sale en el idioma que se eligió en el cuestionario. Hay dos partes:

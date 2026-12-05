@@ -35,6 +35,7 @@ escribirXlsx('tiendas/plantilla-catalogo.xlsx', [
     ['¿El precio cambia con tarjeta?', '', 'Sí / No'],
     ['Garantía', '', 'Ej.: 1 año en piezas'],
     ['Armado y envío', '', 'Si arma el equipo, si envía y cuánto cuesta'],
+    ['Funciones ocultas', '', 'Opcional. Lo que no quiere mostrar, separado por comas: passmark, consumo, resenas, pregunta-claude, compatibilidad, encendido, escritorio, lista-compras, habitacion, medidas, flujo-aire, conexiones, recorrido, ensamblado, detalle, foto, rgb'],
   ] },
   { nombre: 'Catálogo', encabezado: true, anchos: [18, 16, 20, 48, 14, 16, 14, 50, 40, 40], listas: { columna: 'A', valores: TIPOS },
     filas: [['Tipo', 'Marca', 'Modelo', 'Nombre', 'Precio', 'Precio con tarjeta', 'Existencias', 'Enlace del producto', 'Foto (enlace o archivo)', 'Notas']] },

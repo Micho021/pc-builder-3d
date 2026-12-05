@@ -36,6 +36,20 @@ try{document.documentElement.lang=IDIOMA}catch(e){}
  .tienda-movil small{display:block;font-size:11px;opacity:.85}.tienda-movil b{font-size:17px}
  .tienda-movil button{border:0;border-radius:10px;padding:10px 14px;font-weight:800;background:${sobre};color:${hex};font-size:14px}
  body.tienda-con-barra{padding-bottom:76px}}`;document.head.appendChild(st);
+  // funciones que la tienda no quiere mostrar (perfil.json «Funciones ocultas» o generar.mjs --ocultar). Se ocultan con estilos, sin borrar nada,
+  // para que el resto del código siga encontrando sus elementos; «Pregúntale a Claude» tampoco recibe esos datos (ver preguntale-a-claude-chat.js).
+  const OC=new Set(T.ocultar||[]);
+  if(OC.size){const Q={passmark:'#panelPerf>:not(.pw)',consumo:'#panelPerf>.pw',resenas:'.rev','pregunta-claude':'.ask',
+      compatibilidad:'#panelComp>:not(#bootGuide):not(.desk)',encendido:'#bootGuide',escritorio:'.desk','lista-compras':'.buy-box',
+      habitacion:'#bRoom',medidas:'#bDims','flujo-aire':'#bAir',conexiones:'#bConn',recorrido:'#bTour',ensamblado:'#bAsm,#detAsm,#asmMode',detalle:'#bDet',foto:'#bShot',rgb:'#bRgb,#rgbColor'};
+    const sel=[...OC].map(k=>Q[k]).filter(Boolean);
+    if(OC.has('passmark')&&OC.has('consumo'))sel.push('#tabPerf');
+    if(OC.has('compatibilidad')&&OC.has('encendido')&&OC.has('escritorio'))sel.push('#tabComp');
+    const so=document.createElement('style');so.id='tienda-ocultar';so.textContent=sel.join(',')+'{display:none!important}';document.head.appendChild(so);
+    // en «Explorar», un grupo que se quedó sin botones visibles no muestra su título
+    const vacias=()=>document.querySelectorAll('.xp-menu section').forEach(s=>{if(![...s.querySelectorAll('.xp-row>*')].some(e=>getComputedStyle(e).display!=='none'))s.hidden=true});
+    document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#bExplore'))setTimeout(vacias,0)},true);
+    addEventListener('load',()=>setTimeout(()=>{vacias();if(OC.has('habitacion')&&typeof HAB!=='undefined'&&HAB.activa)HAB.poner(false,false)},900))}
   document.title=(T.nombre?T.nombre+' · ':'')+document.title;
   // barra con la marca
   const bar=document.createElement('div');bar.className='tienda-bar';

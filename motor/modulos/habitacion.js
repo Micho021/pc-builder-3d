@@ -33,7 +33,7 @@ const HAB=(()=>{
     const texPiso=madera(1024,1024,64,'#9a6b45','#a87850',26);texPiso.wrapS=texPiso.wrapT=THREE.RepeatWrapping;texPiso.repeat.set(LX/2400,LZ/2400);
     const texMesa=madera(1024,512,128,'#b88d60','#bd9265',14);
     const texPared=canvasTex(256,256,(t,W,Hh)=>{t.fillStyle='#d9d2c4';t.fillRect(0,0,W,Hh);speckle(t,W,Hh,4000,.03,7)},[6,3]);
-    const mPiso=std(0xd8d8d8,.55,0,{map:texPiso}),mPared=std(0xffffff,.92,0,{map:texPared}),mBlanco=std(new THREE.Color('#f4f2ee').convertSRGBToLinear(),.5,0),
+    const mPiso=std(0xd8d8d8,.55,0,{map:texPiso}),mPared=std(0xffffff,.92,0,{map:texPared}),mBlanco=std(new THREE.Color('#e4e0d8').convertSRGBToLinear(),.5,0),
       mMesa=std(0xffffff,.45,0,{map:texMesa}),mPata=std(new THREE.Color('#1d1e21').convertSRGBToLinear(),.45,.7);
     mPared.shadowSide=THREE.DoubleSide;
     const caja3=(x0,x1,ya,yb,z0,z1,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,yb-ya,z1-z0),m);o.position.set((x0+x1)/2,(ya+yb)/2,(z0+z1)/2);o.castShadow=o.receiveShadow=true;g.add(o);return o};
@@ -59,9 +59,17 @@ const HAB=(()=>{
      const vidrio=new THREE.Mesh(new THREE.PlaneGeometry(vw,vh),new THREE.MeshStandardMaterial({color:0xdfeaf2,roughness:.05,metalness:0,transparent:true,opacity:.12,depthWrite:false}));
      vidrio.rotation.y=s>0?Math.PI:0;vidrio.position.set(vx,(vy0+vy1)/2,zm);g.add(vidrio);
      // afuera: luz blanca pareja, como sale una ventana en una foto de interior (la exposición es la del cuarto, lo de afuera se quema).
-     // Pedido por la persona el 5/12/2026 en vez del cielo dibujado. Brilla un poco con el resplandor de «media» y «alta».
-     const fuera=new THREE.Mesh(new THREE.PlaneGeometry(3600,2000),new THREE.MeshBasicMaterial({color:new THREE.Color(1.15,1.15,1.12),toneMapped:false}));fuera.rotation.y=s>0?Math.PI:0;
-     fuera.position.set(vx,vy0+500,WZ+s*1400);g.add(fuera)}
+     // Pedido por la persona el 5/12/2026 en vez del cielo dibujado. No escribe profundidad, así las sombras de contacto no marcan sus esquinas.
+     // es una caja blanca alrededor de la ventana, por fuera, sin la cara pegada al muro: se ve blanca desde cualquier ángulo (antes, un plano;
+     // mirando hacia abajo se veía por debajo de su borde, gris) y, como sus caras miran hacia adentro, no tapa nada cuando la cámara sale del cuarto
+     // degradado vertical como el cielo de una foto: muy claro arriba (de ahí sale el resplandor) y blanco suave abajo (no se come el marco).
+     // El color depende solo de la altura, así que las uniones de las caras de la caja no se notan.
+     {const D=5000,yc=piso+1500,geo=new THREE.BoxGeometry(9000,9000,D,1,36,1),pos=geo.attributes.position,col=new Float32Array(pos.count*3);
+      for(let i=0;i<pos.count;i++){const t=Math.min(1,Math.max(0,(yc+pos.getY(i)-vy0)/(vh*1.3))),v=.88+.34*t;col[i*3]=v*.97;col[i*3+1]=v*.99;col[i*3+2]=v*1.03}
+      geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+      const blanco=new THREE.MeshBasicMaterial({vertexColors:true,toneMapped:false,side:THREE.BackSide,depthWrite:false}),nada=new THREE.MeshBasicMaterial({visible:false});
+      const mats=[blanco,blanco,blanco,blanco,s>0?blanco:nada,s>0?nada:blanco];   // caras +x, −x, +y, −y, +z, −z: la del lado del muro no se dibuja
+      const fuera=new THREE.Mesh(geo,mats);fuera.position.set(vx,yc,WZ+s*D/2);g.add(fuera)}}
     // ── zócalo blanco de 8 cm en las dos paredes
     caja3(X-14,X,piso,piso+80,Math.min(WZ,zLejos),Math.max(WZ,zLejos),mBlanco);
     caja3(X-LX,X,piso,piso+80,Math.min(WZ,WZ-s*14),Math.max(WZ,WZ-s*14),mBlanco);

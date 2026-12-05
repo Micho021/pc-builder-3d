@@ -62,7 +62,16 @@ export function catalogo(propia) {   // propia: número de la opción que se arm
 
 // Modo tienda: datos de la tienda (tiendas/<tienda>/perfil.json, de la hoja «Tienda» de la plantilla) para ponerle su marca a la página.
 // El logo, si es un archivo de la carpeta de la tienda, se incrusta en la página. La cotización lleva número, fecha y vigencia.
-export function tiendaDe(slug, numero) {
+// Funciones de la página que una tienda puede ocultar (perfil.json «Funciones ocultas» o generar.mjs --ocultar): las aplica modulos/modo-tienda.js
+export const FUNCIONES_TIENDA = ['passmark', 'consumo', 'resenas', 'pregunta-claude', 'compatibilidad', 'encendido', 'escritorio', 'lista-compras',
+  'habitacion', 'medidas', 'flujo-aire', 'conexiones', 'recorrido', 'ensamblado', 'detalle', 'foto', 'rgb'];
+export function funcionesOcultas(v) {
+  const L = (Array.isArray(v) ? v : String(v || '').split(/[,;\n]/)).map(x => String(x).trim().toLowerCase()).filter(Boolean);
+  const mal = L.filter(x => !FUNCIONES_TIENDA.includes(x));
+  if (mal.length) throw new Error(`Funciones desconocidas para ocultar: ${mal.join(', ')}. Valen: ${FUNCIONES_TIENDA.join(', ')}`);
+  return [...new Set(L)];
+}
+export function tiendaDe(slug, numero, ocultarExtra) {
   const dir = `tiendas/${slug}`, P = JSON.parse(fs.readFileSync(`${dir}/perfil.json`, 'utf8'));
   const v = (...ks) => { for (const k of ks) for (const [a, b] of Object.entries(P)) if (a.toLowerCase().startsWith(k) && b !== '' && b !== null) return String(b).trim(); return ''; };
   let logo = v('logo');
@@ -85,6 +94,7 @@ export function tiendaDe(slug, numero) {
   if (web && !/^https?:\/\/[^\s<>"']+$/i.test(web)) throw new Error('La página web de la tienda debe empezar por https://');
   return limpiar({ nombre: v('nombre') || P.tienda, ciudad: v('ciudad'), pais: v('país', 'pais'), moneda: v('moneda'), web, whatsapp: v('whatsapp').replace(/[^\d]/g, ''),
     correo, logo, color, formasPago: v('formas'), cambiaConTarjeta: v('¿el precio', 'el precio'), garantia: v('garant'), armado: v('armado'),
+    ocultar: funcionesOcultas([...funcionesOcultas(P.ocultar ?? P['Funciones ocultas']), ...funcionesOcultas(ocultarExtra)]),
     catalogoActualizado: cat, cotizacion: { numero: numero || `${slug.slice(0, 3).toUpperCase()}-${iso(hoy).replace(/-/g, '')}-${String(hoy.getHours()).padStart(2, '0')}${String(hoy.getMinutes()).padStart(2, '0')}`, fecha: iso(hoy), validaHasta: hasta ? iso(hasta) : '' } });
 }
 
