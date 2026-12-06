@@ -2,34 +2,86 @@
 
 *[Leer en español](README.es.md)*
 
-### ▶ [Open the live page](https://micho021.github.io/pc-builder-3d/)
+**A free, open-source tool for computer stores: send every customer a quote they can see in 3D.**
 
-Interactive pages that show a desktop PC build part by part, with **real prices from real stores**, a **3D model of every part**, and the checks a buyer actually needs: compatibility, power use and electricity cost, PassMark performance, shopping list, cabling guide and first boot.
+Instead of a plain list of parts and prices, your customer gets an interactive page with **their PC built part by part in 3D**, your **logo, colors and contact**, an **"Order this quote on WhatsApp"** button (or email) and a **"Download PDF"** button with the quote ready to print or send. The page also answers the questions customers usually call about: does everything fit together, how much electricity it uses, how fast it is, what each part is for.
+
+### ▶ [See a live example](https://micho021.github.io/pc-builder-3d/)
 
 ![PC Builder 3D demo](docs/pc-builder-3d.gif)
 
 The full video (90 s) is in the [Releases](../../releases) section.
 
-## How to open it
+## Why a store would use it
 
-**Online:** [micho021.github.io/pc-builder-3d](https://micho021.github.io/pc-builder-3d/), nothing to install.
+- **Sell with confidence:** the customer sees the exact case, graphics card, RAM and monitor they are buying, assembled in 3D, before paying. Fewer "that's not what I expected" returns.
+- **Your brand on every quote:** logo, main color, WhatsApp, email, quote number, validity in days, payment methods, warranty, and assembly and delivery terms.
+- **Answers before the customer asks:** compatibility check (socket, DDR4/DDR5, graphics card length vs. case, power supply, cooler), power use and monthly electricity cost, PassMark performance, a cabling guide and first-boot guide.
+- **Only your products:** quotes are built with your catalog and your stock. If a part is missing for a good build, it tells you ("you have no 650 W power supply in stock") instead of sending the customer to another store.
+- **You decide what customers see:** hide any feature you don't want to show (PassMark, power cost, reviews, "Ask Claude", room view, camera tour, assembly, measurements, shareable photo…). The data is not changed, only hidden.
+- **Works on phones**, where most customers will open the link: its own mobile layout, touch controls and a quality button for slower phones.
+- **Free and open source** ([MIT](LICENSE)): no subscription, no fees per quote. The page is a single HTML file you can send, host on your own website or open offline.
 
-**On your computer:** open `index.html`. That's the whole page, in one file. To get it: green **Code** button → **Download ZIP**, unzip, double-click `index.html`.
+## How it works for a store
 
-## What's in this repository
+1. **Load your catalog once.** Any of these works:
+   - the Excel template [`motor/tiendas/plantilla-catalogo.xlsx`](motor/tiendas/plantilla-catalogo.xlsx) (a sheet for your store details and one for your products);
+   - your own Excel or CSV, with the columns you already have;
+   - the address of your online store, if it runs on **WooCommerce or Shopify** (its public catalog is read automatically);
+   - a list of product links.
+   
+   Or use the **[store panel](https://micho021.github.io/pc-builder-3d/motor/tiendas/panel-tienda.html)**: fill in your details with a live preview, upload your Excel or CSV, fix anything missing, tick the features you want to hide, and download one file with everything. Nothing is uploaded anywhere: the panel works in your browser.
+2. **Quote a PC.** With Claude (below), type `/pc-builder-3d-store` and describe the customer: what they will use it for, their budget, what they already have. Claude picks parts **only from your catalog**, checks compatibility, and builds the 3D page with your brand.
+3. **Send it.** Share the page or its PDF. The customer opens it, explores the PC and taps "Order this quote on WhatsApp" (or writes to you by email). If the quote has expired, the button asks you for an updated one.
 
-| | What it is | Do you need it? |
+Your catalog and store details stay on your computer: the engine keeps them out of git.
+
+## Use it with Claude (skills)
+
+The quotes are made with [Claude Code](https://claude.com/claude-code) (terminal, desktop app or VS Code) and two skills included in `skill/`:
+
+| Skill | Command | For |
 |---|---|---|
-| `index.html` | **The page** | **Yes: open this** |
-| `README.md`, `README.es.md` | This text | — |
-| `docs/` | The GIF above | No |
-| `skill/` | A Claude skill that builds a new PC page end to end: questionnaire, store search, price checks, quality control, 3D scene and page | Only if you use Claude |
-| `motor/` | The engine that builds the page: data, 3D parts library, tools, tests ([how it works](motor/README.md)) | Only to build your own PC page |
-| `LICENSE` | MIT license | — |
+| `skill/pc-builder-3d-store/` | `/pc-builder-3d-store` | **Stores:** loads your catalog and brand, asks which features your customers should not see, and quotes only with your products |
+| `skill/pc-builder-3d/` | `/pc-builder-3d` | Anyone: builds a PC page searching real stores of a country, with prices checked one by one |
 
-## The example PC
+**To install them**, paste this into Claude Code:
 
-A build for the United States: **a 1080p gaming PC with monitor and peripherals, $1,392.18** before tax and shipping, all new, all from Newegg (prices checked on Dec 2, 2026).
+> Clone https://github.com/Micho021/pc-builder-3d into a folder of your choice and install the skills in its skill/pc-builder-3d and skill/pc-builder-3d-store folders as personal skills (~/.claude/skills/pc-builder-3d and ~/.claude/skills/pc-builder-3d-store).
+
+**What you need:**
+- [Claude Code](https://claude.com/claude-code), [Node.js](https://nodejs.org/) and Git.
+- Google Chrome, to test the pages.
+- **[Claude in Chrome](https://claude.com/chrome)** (Chrome extension), recommended when searching other stores: many block automatic reading, and Claude can only read their prices through your browser. A store quoting from its own catalog does not need it.
+
+The skills' instructions are in Spanish, but they answer in your language. The page can be built in English, Spanish or French.
+
+### 3D models: quick or exact
+
+The library in [`motor/componentes/`](motor/componentes/) already has more than 90 parts modeled from real photos: cases, motherboards, CPUs, coolers, RAM, SSDs, graphics cards, power supplies, monitors, keyboards, mice, headsets, mouse pads and Wi-Fi adapters. For parts that are not in it yet, Claude asks:
+
+- **Quick (recommended):** uses the closest model in the library, and the page marks it as "approximate 3D model". Prices, sizes and data are still real and sourced.
+- **Exact:** models each new part from scratch from its photos, and adds it to the library for the next quotes.
+
+> ⚠️ **Modeling from scratch can use a lot of your Claude usage.** For each new part, Claude looks up photos and specs, models it twice (scene and detail viewer), compares it with the photos and tests it. One PC with 9 new parts used about 7 % of a plan's weekly usage. Once a part is in the library, every later quote that uses it is free of that cost.
+
+## What the page includes
+
+- 3D scene (three.js r128): orbit, exploded view, cinematic tour, step-by-step assembly, airflow, cabling guide, a room view with a desk.
+- Quality levels (low / medium / high) and four visual styles (neon, minimal, blueprint, glass).
+- Compatibility checks with sources, power draw and monthly electricity cost, performance from **PassMark only** (CPU Mark, Single Thread, G3D Mark).
+- Reviews under every part, with links.
+- Shopping list, "does it fit on your desk?", shareable photo, first-boot guide.
+- Several builds in one page: a menu to switch between them and **Compare options** (prices, parts, PassMark, power, stock, and the cases side by side to scale, also in 3D). Useful to offer a customer two or three budgets at once.
+- "Ask Claude about this option": only appears when the page is opened as an artifact inside Claude, and each question uses the Claude account of the person asking. It is not available on GitHub Pages.
+
+## The data rule
+
+**No made-up data.** Every price, stock status, size, power figure and score comes from a cited page (or the store's own catalog), with the date it was checked. Anything that could not be verified says so ("not found", "approximate"). When two sources disagree, both are shown. 3D models are built from real product photos; anything not confirmed by a photo is marked as approximate.
+
+## The example on this site
+
+The [live page](https://micho021.github.io/pc-builder-3d/) is a build for the United States made with the general skill (not in store mode): **a 1080p gaming PC with monitor and peripherals, $1,392.18** before tax and shipping, all new, all from Newegg (prices checked on Dec 2, 2026).
 
 | Part | Price |
 |---|---|
@@ -47,50 +99,17 @@ A build for the United States: **a 1080p gaming PC with monitor and peripherals,
 
 Six of these are sold by Newegg Marketplace sellers; the page says which ones. Prices change every week: check the date next to each one before buying. The demo GIF was recorded with another build made with the same engine.
 
-## What the page does
+**To open it on your computer:** green **Code** button → **Download ZIP**, unzip, double-click `index.html`. That is the whole page, in one file.
 
-- 3D scene (three.js r128): orbit, exploded view, cinematic tour, step-by-step assembly, airflow, cabling guide.
-- Quality levels (low / medium / high) and four visual styles (neon, minimal, blueprint, glass).
-- **Works on phones:** its own mobile layout, touch controls (drag to rotate, pinch to zoom) and the quality button always at hand for slower phones.
-- Compatibility checks (socket, DDR4/DDR5, GPU length vs. case, PSU, cooler…), with sources.
-- Power draw and monthly electricity cost.
-- Performance from **PassMark only** (CPU Mark, Single Thread, G3D Mark).
-- Reviews under every part (quality check), with links to the reviews.
-- Shopping list with links, "does it fit on your desk?", shareable photo, first-boot guide.
-- Several builds in one page: a menu to switch between them and **Compare options** (prices, parts, PassMark, power, stock, the cases drawn to scale, and the complete towers in 3D side by side at real scale).
-- Store mode: a computer store can add its logo, colors and contact, and export a quote as PDF.
-- The interface can be built in English, Spanish or French (this page is in English).
-- "Ask Claude about this option": **not available on this site.** It only appears when the page is opened as an artifact inside Claude, and then each question uses the Claude account of the person asking.
+## What's in this repository
 
-## The data rule
-
-**No made-up data.** Every price, stock status, size, power figure and score comes from a cited page, with a link and the date it was checked. Anything that could not be verified says so ("not found", "approximate"). When two sources disagree, both are shown. 3D models are built from real product photos; the source of each shape and size is written in the code, and anything not confirmed by a photo is marked as approximate.
-
-## Let Claude build one for you (skill)
-
-`skill/pc-builder-3d/` is a skill for [Claude Code](https://claude.com/claude-code) (terminal, desktop app or VS Code). To install it, paste this into Claude Code:
-
-> Clone https://github.com/Micho021/pc-builder-3d into a folder of your choice and install the skill in its skill/pc-builder-3d folder as a personal skill (~/.claude/skills/pc-builder-3d).
-
-Then ask for a PC, for example: *"Build me a gaming PC for about $1,000 with stores in the United States"*. Claude asks a few questions, searches real stores, checks every price, and builds the 3D page with the engine in `motor/`.
-
-**What you need:**
-- [Claude Code](https://claude.com/claude-code), [Node.js](https://nodejs.org/) and Git.
-- Google Chrome, to test the pages.
-- **[Claude in Chrome](https://claude.com/chrome)** (Chrome extension), **strongly recommended**: many stores block automatic reading (Newegg, the store in this example, is one of them), and Claude can only read their prices through your browser. Without it, Claude will ask you for screenshots of those pages.
-
-**For computer stores:** `skill/pc-builder-3d-store/` is the same skill, started as `/pc-builder-3d-store` (install it the same way, in `~/.claude/skills/pc-builder-3d-store`, next to the main one). The store loads its catalog and brand once, picks which page features its customers should not see (PassMark, power cost, reviews, "Ask Claude", room view, tour…), and quotes PCs only with its own products, with its logo, contact and a PDF quote. The store panel (`motor/tiendas/panel-tienda.html`) has the same checkboxes.
-
-The skill's instructions are in Spanish, but it answers in your language.
-
-### 3D models: quick or exact
-
-The library in [`motor/componentes/`](motor/componentes/) already has more than 90 parts modeled from real photos: cases, motherboards, CPUs, coolers, RAM, SSDs, graphics cards, power supplies, monitors, keyboards, mice, headsets, mouse pads and Wi-Fi adapters. When Claude builds a PC for you, it asks how to handle the parts that are not in it yet:
-
-- **Quick (recommended):** uses the closest model in the library, and the page marks it as "approximate 3D model". Prices, sizes and data are still real and sourced.
-- **Exact:** models each new part from scratch from its photos, and adds it to the library for next time.
-
-> ⚠️ **Modeling from scratch can use a lot of your Claude usage.** For each new part, Claude looks up photos and specs, models it twice (scene and detail viewer), compares it with the photos and tests it. One PC with 9 new parts used about 7 % of a plan's weekly usage. Choose "exact" only if it really matters that the parts look identical to the real ones.
+| | What it is |
+|---|---|
+| `index.html` | The example page |
+| `skill/` | The two Claude skills: for stores (`pc-builder-3d-store`) and general (`pc-builder-3d`) |
+| `motor/` | The engine: catalog import, store panel and Excel template (`motor/tiendas/`), 3D parts library, page template, tools and tests ([how it works](motor/README.md)) |
+| `docs/` | The GIF and preview image |
+| `LICENSE` | MIT license |
 
 ## Build your own
 
@@ -98,8 +117,8 @@ Everything needed is in [`motor/`](motor/README.md): it explains each folder and
 
 ## Contributing
 
-Pull requests are welcome, for example new parts for the 3D library, translations, or builds for other countries and budgets. Please keep the data rule: every number needs a link and a date.
+Pull requests are welcome: new parts for the 3D library, translations, catalog formats from other store platforms, or builds for other countries. Please keep the data rule: every number needs a source and a date.
 
 ## License
 
-[MIT](LICENSE). Product names and brands belong to their owners. Prices and specs are quoted from the linked store and manufacturer pages; PassMark scores are © PassMark Software.
+[MIT](LICENSE): free to use, also commercially, in your store. Product names and brands belong to their owners. Prices and specs are quoted from the linked store and manufacturer pages; PassMark scores are © PassMark Software.

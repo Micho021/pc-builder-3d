@@ -41,7 +41,8 @@ for (const n of ops) {
     const q = pal(p.name.replace(/^\d+\s*[×x]\s*/, '')), nums = q.filter(w => /\d/.test(w) && w.length >= 3), marca = q[0];
     const requeridas = q.filter(w => !BLANDAS.has(w) && !(w.length < 2 && !/\d/.test(w)));
     if (!nums.length) { filas.push([p.name, `${p.store} ${fmt(p.price)}`, '—', 'sin número de modelo para buscar']); continue; }
-    const cand = prods.filter(x => (!x.tipoPieza || x.tipoPieza === TIPO[p.id]) && !/^(pc gamer|computador|combo pc|equipo)/i.test(x.nombre || '') && !PORTATIL.test(x.nombre || '')).map(x => {
+    // solo tiendas de la misma moneda (6/12/2026: PCMIG, de México y en MXN, salía como «ahorro» frente a precios en COP)
+    const cand = prods.filter(x => (x.moneda || 'COP') === (D.moneda || 'COP') && (!x.tipoPieza || x.tipoPieza === TIPO[p.id]) && !/^(pc gamer|computador|combo pc|equipo)/i.test(x.nombre || '') && !PORTATIL.test(x.nombre || '')).map(x => {
       const s = pal([x.marca, x.modelo, x.nombre].join(' ')); const S = new Set(s);
       if (!S.has(marca) || !requeridas.every(w => S.has(w))) return null;   // todas las palabras del modelo y la capacidad exacta
       const extra = s.filter(w => VARIANTE.has(w) && !q.includes(w)); return { ...x, variante: extra };

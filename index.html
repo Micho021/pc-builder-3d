@@ -1240,7 +1240,9 @@ function buildMouse(o){
 function buildHeadset(o){
   const g=new THREE.Group();g.position.set(o.x,F,o.z);groups.headset.add(g);
   const add=m=>{m.castShadow=m.receiveShadow=true;g.add(m);return m};
-  const shell=std(o.shell,.45,.2,{map:o.shell===0xffffff?null:matteTex}),pad=std(o.padColor!=null?o.padColor:0xffffff,.9,0,{map:fabricTex}),acc=std(o.accent,o.forkPlastic?.5:.35,o.metal?.8:o.forkPlastic?.05:.2,o.forkPlastic?{map:matteTex}:undefined),fork=std(o.fork||0x9aa0a8,o.forkPlastic?.55:.3,o.forkPlastic?.1:.9,o.forkPlastic?{map:matteTex}:undefined);
+  // claro:true (6/12/2026, Arctis Nova 7 blanca): sin la textura mate, que es oscura y apagaría el blanco
+  const mate=o.claro?undefined:{map:matteTex};
+  const shell=std(o.shell,.45,.2,{map:o.shell===0xffffff||o.claro?null:matteTex}),pad=std(o.padColor!=null?o.padColor:0xffffff,.9,0,o.claro?undefined:{map:fabricTex}),acc=std(o.accent,o.forkPlastic?.5:.35,o.metal?.8:o.forkPlastic?.05:.2,o.forkPlastic?mate:undefined),fork=std(o.fork||0x9aa0a8,o.forkPlastic?.55:.3,o.forkPlastic?.1:.9,o.forkPlastic?mate:undefined);
   const CZ0=70,CYc=52;
   [-1,1].forEach(sd=>{
     const c=add(new THREE.Mesh(new THREE.CylinderGeometry(1,1,24,56),shell));c.rotation.x=Math.PI/2;c.scale.set(36,1,46);c.position.set(0,CYc,sd*(CZ0+5));
@@ -1257,9 +1259,9 @@ function buildHeadset(o){
     const m=add(new THREE.Mesh(new THREE.BoxGeometry(w,th,Math.hypot(z1-z0,y1-y0)+.8),mat));m.position.set(0,(y0+y1)/2,(z0+z1)/2);m.rotation.x=Math.atan2(-(y1-y0),z1-z0)}};
   arc(78,86,108,o.strap?14:30,o.strap?4:7,o.strap?fork:pad);
   if(o.bandPad!=null)arc(74.5,82.5,108,26,2.5,std(o.bandPad,.9,0,{map:fabricTex}));   // cara de abajo de la banda de color (H120: roja)
-  if(o.strap)arc(72,72,108,32,2.5,std(o.strapColor||0x2a2c31,.9,0,{map:fabricTex}));
-  if(o.mic){add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-20,26,-(CZ0+14)),V(-60,16,-(CZ0+10)),V(-104,20,-52)]),40,2.3,8,false),std(0x16171a,.5,.1)));
-    add(new THREE.Mesh(new THREE.SphereGeometry(o.foam?10:5,20,14),o.foam?pad:std(0x16171a,.5,.1))).position.set(-108,20,-50);}
+  if(o.strap)arc(72,72,108,32,2.5,std(o.strapColor||0x2a2c31,.9,0,o.claro?undefined:{map:fabricTex}));
+  if(o.mic){add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-20,26,-(CZ0+14)),V(-60,16,-(CZ0+10)),V(-104,20,-52)]),40,2.3,8,false),std(o.micColor!=null?o.micColor:0x16171a,.5,.1)));
+    add(new THREE.Mesh(new THREE.SphereGeometry(o.foam?10:5,20,14),o.foam?pad:std(o.micColor!=null?o.micColor:0x16171a,.5,.1))).position.set(-108,20,-50);}
   if(o.cable)extra('headset',deskCable([[8,12,-(CZ0+12)],[40,1,-(CZ0+30)],[120,1,-60],[200,1,60],[260,1,300]],1.4),g.position);}
 
 // ── Monitor 16:9: pantalla calculada de la diagonal; marco, base y cuello aproximados

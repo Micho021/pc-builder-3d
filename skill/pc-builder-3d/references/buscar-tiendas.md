@@ -20,7 +20,7 @@ Para cada tienda, probar en este orden y anotar el resultado:
 4. **Si ninguna tienda grande se deja leer** (pasó en México): no rendirse ni inventar. Leer producto por producto en las que abran; para las bloqueadas, usar el navegador de la persona si está conectado (Claude in Chrome) o pedirle capturas de las 2 o 3 piezas más caras. Decirle desde el principio que en su país la búsqueda será más lenta.
 5. Si no: leer la página de producto (schema.org `offers.price` y existencias). Si también se bloquea, la tienda queda como «no se lee»: pedirle a la persona una captura solo si esa tienda es importante.
 
-Después de importar las que se leen, correr `node herramientas/comparar-tiendas.mjs` (mismo modelo más barato con existencias, por encargo y variantes). Revisar el nombre exacto de cada coincidencia antes de proponer un cambio.
+Después de importar las que se leen, correr `node herramientas/comparar-tiendas.mjs` (mismo modelo más barato con existencias, por encargo y variantes). Revisar el nombre exacto de cada coincidencia antes de proponer un cambio. Solo compara tiendas de la misma moneda que la opción (desde el 6/12/2026): un «ahorro» entre países o monedas distintas no es real y nunca se propone.
 
 ## 3. ¿Es confiable? (señales que se pueden comprobar)
 Las reseñas automáticas casi nunca están: Trustpilot, Google Maps y los perfiles de vendedor de los marketplaces suelen bloquear la lectura, y la búsqueda de reseñas devuelve otras empresas con nombres parecidos. Por eso se miran señales que sí se pueden leer en la propia página, y se dice qué se encontró:

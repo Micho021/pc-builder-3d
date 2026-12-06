@@ -2,34 +2,86 @@
 
 *[Read in English](README.md)*
 
-### ▶ [Abrir la página en línea](https://micho021.github.io/pc-builder-3d/)
+**Una herramienta gratuita y de código abierto para tiendas de computadores: mándale a cada cliente una cotización que puede ver en 3D.**
 
-Páginas interactivas que muestran un PC de escritorio pieza por pieza, con **precios reales de tiendas reales**, un **modelo 3D de cada pieza** y lo que de verdad necesita quien compra: compatibilidad, consumo y costo de la luz, rendimiento PassMark, lista de compras, guía de conexiones y primer encendido.
+En vez de una lista de piezas y precios, tu cliente recibe una página interactiva con **su PC armado pieza por pieza en 3D**, tu **logo, tus colores y tu contacto**, un botón **«Pedir esta cotización por WhatsApp»** (o por correo) y otro de **«Descargar PDF»** con la cotización lista para imprimir o enviar. La página también responde lo que los clientes suelen llamar a preguntar: si todo es compatible, cuánta luz gasta, qué tan rápido es, para qué sirve cada pieza.
+
+### ▶ [Ver un ejemplo en línea](https://micho021.github.io/pc-builder-3d/)
 
 ![Demostración de PC Builder 3D](docs/pc-builder-3d.gif)
 
 El video completo (90 s) está en la sección [Releases](../../releases).
 
-## Cómo abrirlo
+## Por qué le sirve a una tienda
 
-**En línea:** [micho021.github.io/pc-builder-3d](https://micho021.github.io/pc-builder-3d/), sin instalar nada.
+- **Vender con confianza:** el cliente ve el gabinete, la tarjeta gráfica, la RAM y el monitor exactos que va a comprar, armados en 3D, antes de pagar. Menos devoluciones de «no era lo que esperaba».
+- **Tu marca en cada cotización:** logo, color principal, WhatsApp, correo, número de cotización, días de validez, formas de pago, garantía, armado y envío.
+- **Responde antes de que el cliente pregunte:** revisión de compatibilidad (zócalo, DDR4/DDR5, largo de la gráfica frente al gabinete, fuente, disipador), consumo y costo mensual de la luz, rendimiento PassMark, guía de conexiones y del primer encendido.
+- **Solo tus productos:** las cotizaciones se arman con tu catálogo y tus existencias. Si te falta algo para un buen equipo, te lo dice («no tienes ninguna fuente de 650 W con existencias») en vez de mandar al cliente a otra tienda.
+- **Tú decides qué ve tu cliente:** oculta las funciones que no quieras mostrar (PassMark, costo de la luz, reseñas, «Pregúntale a Claude», habitación, recorrido de cámara, ensamblado, medidas, foto para compartir…). Los datos no cambian, solo se ocultan.
+- **Funciona en el celular**, donde la mayoría de clientes abrirá el enlace: diseño propio para celular, controles táctiles y un botón de calidad para teléfonos más lentos.
+- **Gratis y de código abierto** ([MIT](LICENSE)): sin suscripción ni cobro por cotización. La página es un solo archivo HTML que puedes enviar, poner en tu sitio web o abrir sin internet.
 
-**En tu computador:** abre `index.html`. Es toda la página, en un solo archivo. Para tenerla: botón verde **Code** → **Download ZIP**, descomprime y haz doble clic en `index.html`.
+## Cómo funciona para una tienda
 
-## Qué hay en este repositorio
+1. **Carga tu catálogo una vez.** Sirve cualquiera de estas:
+   - la plantilla de Excel [`motor/tiendas/plantilla-catalogo.xlsx`](motor/tiendas/plantilla-catalogo.xlsx) (una hoja con los datos de tu tienda y otra con tus productos);
+   - tu propio Excel o CSV, con las columnas que ya tengas;
+   - la dirección de tu tienda en línea, si usa **WooCommerce o Shopify** (su catálogo público se lee solo);
+   - una lista de enlaces de productos.
+   
+   O usa el **[panel de la tienda](https://micho021.github.io/pc-builder-3d/motor/tiendas/panel-tienda.html)**: llenas tus datos con vista previa, subes tu Excel o CSV, corriges lo que falte, marcas las funciones que quieres ocultar y descargas un solo archivo con todo. No se sube nada a ninguna parte: el panel funciona en tu navegador.
+2. **Cotiza un PC.** Con Claude (más abajo), escribe `/pc-builder-3d-store` y describe al cliente: para qué lo va a usar, cuánto quiere gastar, qué ya tiene. Claude elige piezas **solo de tu catálogo**, revisa la compatibilidad y arma la página en 3D con tu marca.
+3. **Envíala.** Comparte la página o su PDF. El cliente la abre, explora el PC y toca «Pedir esta cotización por WhatsApp» (o te escribe por correo). Si la cotización ya venció, el botón pide una actualizada.
 
-| | Qué es | ¿Lo necesitas? |
+Tu catálogo y los datos de tu tienda se quedan en tu computador: el motor los deja fuera de git.
+
+## Úsalo con Claude (skills)
+
+Las cotizaciones se hacen con [Claude Code](https://claude.com/claude-code) (terminal, app de escritorio o VS Code) y dos skills incluidas en `skill/`:
+
+| Skill | Comando | Para |
 |---|---|---|
-| `index.html` | **La página** | **Sí: abre este** |
-| `README.md`, `README.es.md` | Este texto | — |
-| `docs/` | El GIF de arriba | No |
-| `skill/` | Una skill de Claude que arma la página de un PC nuevo de punta a punta: cuestionario, búsqueda en tiendas, revisión de precios, control de calidad, escena 3D y página | Solo si usas Claude |
-| `motor/` | El motor que arma la página: datos, biblioteca de piezas 3D, herramientas y pruebas ([cómo funciona](motor/README.md)) | Solo para armar la página de tu propio PC |
-| `LICENSE` | Licencia MIT | — |
+| `skill/pc-builder-3d-store/` | `/pc-builder-3d-store` | **Tiendas:** carga tu catálogo y tu marca, te pregunta qué funciones no quieres que vean tus clientes y cotiza solo con tus productos |
+| `skill/pc-builder-3d/` | `/pc-builder-3d` | Cualquier persona: arma la página de un PC buscando en tiendas reales de un país, con cada precio revisado |
 
-## El PC de ejemplo
+**Para instalarlas**, pega esto en Claude Code:
 
-Un PC para Estados Unidos: **PC para jugar en 1080p con monitor y periféricos, US$1.392,18** antes de impuestos y envío, todo nuevo y todo en Newegg (precios consultados el 2 de diciembre de 2026). La página está en inglés.
+> Clona https://github.com/Micho021/pc-builder-3d en una carpeta que elijas e instala las skills de sus carpetas skill/pc-builder-3d y skill/pc-builder-3d-store como skills personales (~/.claude/skills/pc-builder-3d y ~/.claude/skills/pc-builder-3d-store).
+
+**Qué necesitas:**
+- [Claude Code](https://claude.com/claude-code), [Node.js](https://nodejs.org/) y Git.
+- Google Chrome, para probar las páginas.
+- **[Claude in Chrome](https://claude.com/chrome)** (extensión de Chrome), recomendada cuando se busca en otras tiendas: muchas bloquean la lectura automática y Claude solo puede leer sus precios a través de tu navegador. Una tienda que cotiza con su propio catálogo no la necesita.
+
+Las instrucciones de las skills están en español, pero responden en tu idioma. La página se puede armar en español, inglés o francés.
+
+### Modelos 3D: rápidos o exactos
+
+La biblioteca de [`motor/componentes/`](motor/componentes/) ya tiene más de 90 piezas modeladas desde fotos reales: gabinetes, boards, procesadores, disipadores, RAM, discos, tarjetas gráficas, fuentes, monitores, teclados, mouse, audífonos, pads y adaptadores Wi-Fi. Para las piezas que todavía no están, Claude pregunta:
+
+- **Rápidos (recomendado):** usa el modelo más parecido de la biblioteca y la página lo marca como «modelo 3D aproximado». Los precios, medidas y datos siguen siendo reales y con fuente.
+- **Exactos:** modela cada pieza nueva desde cero con sus fotos y la agrega a la biblioteca para las próximas cotizaciones.
+
+> ⚠️ **Modelar desde cero puede gastar bastante de tu uso de Claude.** Por cada pieza nueva, Claude busca fotos y fichas, la modela dos veces (escena y visor de detalle), la compara con las fotos y la prueba. Un PC con 9 piezas nuevas gastó cerca del 7 % del uso semanal de un plan. Cuando una pieza ya está en la biblioteca, las siguientes cotizaciones que la usan ya no tienen ese costo.
+
+## Qué trae la página
+
+- Escena 3D (three.js r128): girar, despiece, recorrido cinematográfico, ensamblado paso a paso, flujo de aire, guía de conexiones y una vista de habitación con escritorio.
+- Niveles de calidad (básica / media / alta) y cuatro estilos visuales (neón, minimalista, plano técnico, vidrio).
+- Revisión de compatibilidad con fuentes, consumo y costo mensual de la luz, rendimiento **solo de PassMark** (CPU Mark, Single Thread, G3D Mark).
+- Reseñas debajo de cada pieza, con enlaces.
+- Lista de compras, «¿Cabe en tu escritorio?», foto para compartir y guía del primer encendido.
+- Varias opciones en una sola página: un menú para pasar de una a otra y **Comparar opciones** (precios, piezas, PassMark, consumo, existencias y los gabinetes lado a lado a escala, también en 3D). Sirve para ofrecerle a un cliente dos o tres presupuestos a la vez.
+- «Pregúntale a Claude sobre esta opción»: solo aparece cuando la página se abre como artefacto dentro de Claude, y cada pregunta usa la cuenta de Claude de quien la hace. No está disponible en GitHub Pages.
+
+## La regla de los datos
+
+**Ningún dato inventado.** Cada precio, existencia, medida, consumo y puntaje sale de una página citada (o del catálogo de la propia tienda), con la fecha en que se consultó. Lo que no se pudo verificar lo dice («no encontrado», «aproximado»). Si dos fuentes se contradicen, se muestran las dos. Los modelos 3D se hacen con fotos reales del producto; lo que no se pudo confirmar con una foto se marca como aproximado.
+
+## El ejemplo de este sitio
+
+La [página en línea](https://micho021.github.io/pc-builder-3d/) es un PC para Estados Unidos hecho con la skill general (no en modo tienda): **PC para jugar en 1080p con monitor y periféricos, US$1.392,18** antes de impuestos y envío, todo nuevo y todo en Newegg (precios consultados el 2 de diciembre de 2026). La página está en inglés.
 
 | Pieza | Precio |
 |---|---|
@@ -47,57 +99,26 @@ Un PC para Estados Unidos: **PC para jugar en 1080p con monitor y periféricos, 
 
 Seis de estas piezas las venden vendedores del Marketplace de Newegg; la página dice cuáles. Los precios cambian cada semana: mira la fecha junto a cada uno antes de comprar. El GIF de demostración se grabó con otro PC armado con el mismo motor.
 
-## Qué hace la página
+**Para abrirla en tu computador:** botón verde **Code** → **Download ZIP**, descomprime y haz doble clic en `index.html`. Es toda la página, en un solo archivo.
 
-- Escena 3D (three.js r128): girar, despiece, recorrido cinematográfico, ensamblado paso a paso, flujo de aire, guía de conexiones.
-- Niveles de calidad (básica / media / alta) y cuatro estilos (neón, minimalista, plano técnico, vidrio).
-- **Funciona en el celular:** diseño propio para pantallas pequeñas, controles táctiles (arrastrar para girar, pellizcar para acercar) y el botón de calidad siempre a la mano para celulares más lentos.
-- Revisión de compatibilidad (socket, DDR4/DDR5, largo de la gráfica frente al gabinete, fuente, disipador…), con fuentes.
-- Consumo eléctrico y costo de la luz al mes.
-- Rendimiento **solo de PassMark** (CPU Mark, Single Thread, G3D Mark).
-- Reseñas bajo cada pieza (control de calidad), con enlaces a las reseñas.
-- Lista de compras con enlaces, «¿Cabe en tu escritorio?», foto para compartir y guía del primer encendido.
-- Varias opciones en una página: un menú para pasar de una a otra y **Comparar opciones** (precios, piezas, PassMark, consumo, existencias, los gabinetes dibujados a escala y las torres completas en 3D, lado a lado y a escala real).
-- Modo tienda: una tienda de computadores puede poner su logo, sus colores y su contacto, y sacar la cotización en PDF.
-- La interfaz se puede armar en inglés, español o francés (esta página está en inglés).
-- «Pregúntale a Claude sobre esta opción»: **no está disponible en este sitio.** Solo aparece cuando la página se abre como artefacto dentro de Claude, y ahí cada pregunta usa la cuenta de Claude de quien pregunta.
+## Qué hay en este repositorio
 
-## La regla de los datos
-
-**No se inventa ningún dato.** Cada precio, existencia, medida, consumo o puntaje sale de una página citada, con enlace y fecha de consulta. Lo que no se pudo verificar se dice («no encontrado», «aproximado»). Si dos fuentes se contradicen, se muestran las dos. Los modelos 3D se hacen a partir de fotos reales del producto; en el código está de dónde sale cada forma y medida, y lo que no se confirmó con foto queda marcado como aproximado.
-
-## Que Claude te arme uno (skill)
-
-`skill/pc-builder-3d/` es una skill para [Claude Code](https://claude.com/claude-code) (terminal, app de escritorio o VS Code). Para instalarla, pega esto en Claude Code:
-
-> Clona https://github.com/Micho021/pc-builder-3d en la carpeta que prefieras e instala la skill de su carpeta skill/pc-builder-3d como skill personal (~/.claude/skills/pc-builder-3d).
-
-Después pide un PC, por ejemplo: *«Ármame un PC para jugar por unos 4 millones con tiendas de Colombia»*. Claude hace unas preguntas, busca en tiendas reales, revisa cada precio y arma la página 3D con el motor de `motor/`.
-
-**Lo que necesitas:**
-- [Claude Code](https://claude.com/claude-code), [Node.js](https://nodejs.org/) y Git.
-- Google Chrome, para probar las páginas.
-- **[Claude in Chrome](https://claude.com/chrome)** (extensión de Chrome), **muy recomendada**: muchas tiendas bloquean la lectura automática (Newegg, la tienda de este ejemplo, es una de ellas) y Claude solo puede leer sus precios a través de tu navegador. Sin ella, Claude te pedirá capturas de pantalla de esas páginas.
-
-**Para tiendas de computadores:** `skill/pc-builder-3d-store/` es la misma skill, que se llama con `/pc-builder-3d-store` (se instala igual, en `~/.claude/skills/pc-builder-3d-store`, junto a la principal). La tienda carga su catálogo y su marca una vez, elige qué funciones de la página no quiere que vea su cliente (PassMark, costo de la luz, reseñas, «Pregúntale a Claude», habitación, recorrido…) y cotiza solo con sus productos, con su logo, su contacto y la cotización en PDF. El panel de la tienda (`motor/tiendas/panel-tienda.html`) trae las mismas casillas.
-
-### Modelos 3D: rápidos o exactos
-
-La biblioteca de [`motor/componentes/`](motor/componentes/) ya trae más de 90 piezas modeladas a partir de fotos reales: gabinetes, tarjetas madre, procesadores, disipadores, memorias, discos, tarjetas gráficas, fuentes, monitores, teclados, mouse, audífonos, pads y adaptadores WiFi. Cuando Claude te arma un PC, te pregunta cómo hacer las piezas que todavía no están:
-
-- **Rápidos (recomendado):** usa el modelo más parecido de la biblioteca y la página lo marca como «modelo 3D aproximado». Precios, medidas y datos siguen siendo reales y con fuente.
-- **Exactos:** modela cada pieza nueva desde cero con sus fotos, y queda en la biblioteca para la próxima vez.
-
-> ⚠️ **Modelar desde cero puede consumir mucho de tu uso de Claude.** Por cada pieza nueva, Claude busca fotos y fichas, la modela en dos versiones (escena y visor de detalle), la compara con las fotos y la prueba. Un PC con 9 piezas nuevas gastó cerca del 7 % del uso semanal de un plan. Elige «exactos» solo si de verdad importa que se vean idénticas a las reales.
+| | Qué es |
+|---|---|
+| `index.html` | La página de ejemplo |
+| `skill/` | Las dos skills de Claude: para tiendas (`pc-builder-3d-store`) y general (`pc-builder-3d`) |
+| `motor/` | El motor: importación de catálogos, panel de la tienda y plantilla de Excel (`motor/tiendas/`), biblioteca de piezas 3D, plantilla de la página, herramientas y pruebas ([cómo funciona](motor/README.md)) |
+| `docs/` | El GIF y la imagen de vista previa |
+| `LICENSE` | Licencia MIT |
 
 ## Arma el tuyo
 
-Todo lo necesario está en [`motor/`](motor/README.md): ahí se explica cada carpeta y los comandos (Node.js + bash, sin dependencias).
+Todo lo necesario está en [`motor/`](motor/README.md): explica cada carpeta y los comandos (Node.js + bash, sin dependencias). Los comentarios del código están casi todos en español.
 
-## Cómo aportar
+## Contribuir
 
-Los pull requests son bienvenidos: piezas nuevas para la biblioteca 3D, traducciones o PCs para otros países y presupuestos. Por favor respeta la regla de los datos: cada número necesita enlace y fecha.
+Los pull requests son bienvenidos: piezas nuevas para la biblioteca 3D, traducciones, formatos de catálogo de otras plataformas de tiendas o PCs para otros países. Por favor mantén la regla de los datos: cada número necesita una fuente y una fecha.
 
 ## Licencia
 
-[MIT](LICENSE). Los nombres de productos y las marcas son de sus dueños. Los precios y las especificaciones se citan de las páginas enlazadas de tiendas y fabricantes; los puntajes PassMark son © PassMark Software.
+[MIT](LICENSE): libre de usar, también con fines comerciales, en tu tienda. Los nombres de productos y las marcas pertenecen a sus dueños. Los precios y fichas se citan de las páginas de las tiendas y fabricantes enlazadas; los puntajes PassMark son © PassMark Software.
