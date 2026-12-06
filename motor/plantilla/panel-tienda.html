@@ -68,6 +68,8 @@ td .x{border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer;
 ul.lista{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px}ul.lista li{display:flex;gap:10px;align-items:flex-start}
 ul.lista li i{font-style:normal;font-weight:800;width:22px;text-align:center}ul.lista li.ok i{color:var(--ok)}ul.lista li.falta i{color:var(--bad)}ul.lista li.opcional i{color:var(--warn)}
 .nota{font-size:13px;color:var(--muted)}.msg{min-height:1.5em;font-weight:600}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}header>h1,header>p{flex:1 1 100%}header>h1{flex:1 1 auto}
+header .idioma{display:flex;align-items:center;gap:8px;font-size:14px;color:#c9ced6;order:-1;margin-left:auto}header>h1{order:-2}header .idioma select{padding:5px 8px}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:10px}
 .campo.ancho{grid-column:1/-1}fieldset.campo{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}fieldset.campo legend{font-weight:600;font-size:14px;padding:0}fieldset.campo small{color:var(--muted)}
 .funciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 14px;margin:4px 0}
@@ -150,7 +152,130 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:10px}
 
 <script>
 /*@@comun@@*/
+// ── idiomas del panel (6/12/2026): español, inglés, francés y portugués. Cada fila: [español, English, français, português].
+//    Lo guardado (nombres de los campos, tipos de pieza, Sí/No) sigue en español: así lo entiende catalogo-importar.mjs. Solo cambia lo que se ve.
+const IDIOMAS={es:'Español',en:'English',fr:'Français',pt:'Português'};
+const FRASES=[
+ ['Panel de la tienda · cotizaciones con modelo 3D','Store panel · quotes with a 3D model','Panneau du magasin · devis avec modèle 3D','Painel da loja · orçamentos com modelo 3D'],
+ ['Panel de la tienda','Store panel','Panneau du magasin','Painel da loja'],
+ ['Prepara los datos de tu tienda y tu catálogo para las cotizaciones con el computador en 3D. Todo queda en este computador hasta que descargues el archivo.','Prepare your store details and catalog for quotes with the computer in 3D. Everything stays on this computer until you download the file.','Préparez les informations de votre magasin et votre catalogue pour les devis avec l’ordinateur en 3D. Tout reste sur cet ordinateur jusqu’à ce que vous téléchargiez le fichier.','Prepare os dados da sua loja e o seu catálogo para os orçamentos com o computador em 3D. Tudo fica neste computador até você baixar o arquivo.'],
+ ['Idioma','Language','Langue','Idioma'],
+ ['Pasos','Steps','Étapes','Etapas'],
+ ['Tu tienda','Your store','Votre magasin','Sua loja'],
+ ['Tu catálogo','Your catalog','Votre catalogue','Seu catálogo'],
+ ['Revisar','Review','Vérifier','Revisar'],
+ ['Listo','Done','Terminé','Pronto'],
+ ['Datos de tu tienda','Your store details','Informations de votre magasin','Dados da sua loja'],
+ ['Así aparece tu tienda en la página que recibe tu cliente y en el PDF de la cotización. A la derecha ves cómo queda.','This is how your store appears on the page your customer receives and in the quote PDF. You can see how it looks on the right.','Voici comment votre magasin apparaît sur la page que reçoit votre client et dans le PDF du devis. Le résultat s’affiche à droite.','É assim que sua loja aparece na página que seu cliente recebe e no PDF do orçamento. À direita você vê como fica.'],
+ ['Vista previa (con un equipo de ejemplo)','Preview (with an example PC)','Aperçu (avec un PC d’exemple)','Pré-visualização (com um PC de exemplo)'],
+ ['Siguiente: tu catálogo →','Next: your catalog →','Suivant : votre catalogue →','Próximo: seu catálogo →'],
+ ['Arrastra aquí tu lista de productos: la plantilla de Excel, tu propio Excel o un CSV. No importa cómo se llamen tus columnas («Valor», «PVP», «Stock», «Referencia»…): el panel las reconoce. Si tu archivo trae la hoja «Tienda», también llena tus datos.','Drop your product list here: the Excel template, your own Excel file or a CSV. Your column names don’t matter (“Price”, “Stock”, “SKU”, “Brand”…): the panel recognizes them, in English, Spanish, French or Portuguese. If your file has a “Tienda” sheet, it also fills in your store details.','Déposez ici votre liste de produits : le modèle Excel, votre propre fichier Excel ou un CSV. Le nom de vos colonnes n’a pas d’importance (« Prix », « Stock », « Référence », « Marque »…) : le panneau les reconnaît, en français, anglais, espagnol ou portugais. Si votre fichier contient la feuille « Tienda », il remplit aussi vos informations.','Arraste aqui a sua lista de produtos: o modelo de Excel, o seu próprio Excel ou um CSV. Não importa o nome das suas colunas («Preço», «Estoque», «SKU», «Marca»…): o painel as reconhece, em português, inglês, espanhol ou francês. Se o seu arquivo tiver a planilha «Tienda», ele também preenche os dados da loja.'],
+ ['Elegir archivo del catálogo','Choose the catalog file','Choisir le fichier du catalogue','Escolher o arquivo do catálogo'],
+ ['Arrastra tu archivo aquí','Drop your file here','Déposez votre fichier ici','Arraste seu arquivo aqui'],
+ ['o haz clic para elegirlo (.xlsx o .csv)','or click to choose it (.xlsx or .csv)','ou cliquez pour le choisir (.xlsx ou .csv)','ou clique para escolhê-lo (.xlsx ou .csv)'],
+ ['Empezar una lista desde cero','Start a list from scratch','Commencer une liste vide','Começar uma lista do zero'],
+ ['Descargar plantilla CSV','Download CSV template','Télécharger le modèle CSV','Baixar modelo CSV'],
+ ['¿Vendes en línea con WooCommerce o Shopify? No hace falta archivo: basta con el enlace de tu tienda, y quien te hace las cotizaciones la lee directamente. ¿Tienes la lista en PDF o en fotos? Envíala tal cual y se transcribe.','Do you sell online with WooCommerce or Shopify? No file needed: the link to your store is enough, and whoever makes your quotes reads it directly. Is your list a PDF or photos? Send it as it is and it will be transcribed.','Vous vendez en ligne avec WooCommerce ou Shopify ? Pas besoin de fichier : le lien de votre boutique suffit, et la personne qui prépare vos devis la lit directement. Votre liste est en PDF ou en photos ? Envoyez-la telle quelle, elle sera retranscrite.','Vende on-line com WooCommerce ou Shopify? Não precisa de arquivo: basta o link da sua loja, e quem faz seus orçamentos a lê diretamente. Sua lista está em PDF ou em fotos? Envie do jeito que está e ela será transcrita.'],
+ ['← Tu tienda','← Your store','← Votre magasin','← Sua loja'],
+ ['Siguiente: revisar →','Next: review →','Suivant : vérifier →','Próximo: revisar →'],
+ ['Revisa tu catálogo','Review your catalog','Vérifiez votre catalogue','Revise seu catálogo'],
+ ['Solo hace falta corregir lo marcado. Lo que no completes no se inventa: en la cotización aparece como «no indicado por la tienda».','You only need to fix what is marked. Nothing you leave blank is made up: the quote shows it as “not provided by the store”.','Il suffit de corriger ce qui est signalé. Rien de ce que vous laissez vide n’est inventé : le devis l’affiche comme « non indiqué par le magasin ».','Só é preciso corrigir o que está marcado. O que você não preencher não é inventado: no orçamento aparece como «não informado pela loja».'],
+ ['Buscar por nombre, marca o modelo','Search by name, brand or model','Rechercher par nom, marque ou modèle','Buscar por nome, marca ou modelo'],
+ ['Buscar productos','Search products','Rechercher des produits','Buscar produtos'],
+ ['+ Agregar producto','+ Add product','+ Ajouter un produit','+ Adicionar produto'],
+ ['Agregar producto','Add product','Ajouter un produit','Adicionar produto'],
+ ['Tipo','Type','Type','Tipo'],['Marca','Brand','Marque','Marca'],['Modelo','Model','Modèle','Modelo'],['Nombre','Name','Nom','Nome'],['Precio','Price','Prix','Preço'],
+ ['Existencias','Stock','Stock','Estoque'],['Enlace del producto','Product link','Lien du produit','Link do produto'],['Estado','Status','État','Situação'],['Quitar','Remove','Retirer','Remover'],
+ ['← Tu catálogo','← Your catalog','← Votre catalogue','← Seu catálogo'],
+ ['Siguiente: listo →','Next: done →','Suivant : terminé →','Próximo: pronto →'],
+ ['Listo para enviar','Ready to send','Prêt à envoyer','Pronto para enviar'],
+ ['Revisa la lista y descarga el archivo. Envíaselo a quien te hace las cotizaciones (o arrástralo al chat con Claude). Cuando cambien tus precios o existencias, vuelve a abrir este panel, actualiza y descarga de nuevo.','Check the list and download the file. Send it to whoever makes your quotes (or drop it into the chat with Claude). When your prices or stock change, open this panel again, update and download again.','Vérifiez la liste et téléchargez le fichier. Envoyez-le à la personne qui prépare vos devis (ou glissez-le dans la conversation avec Claude). Quand vos prix ou votre stock changent, rouvrez ce panneau, mettez à jour et téléchargez de nouveau.','Revise a lista e baixe o arquivo. Envie para quem faz seus orçamentos (ou arraste para o chat com o Claude). Quando seus preços ou estoque mudarem, abra este painel de novo, atualize e baixe outra vez.'],
+ ['Descargar archivo para las cotizaciones','Download file for quotes','Télécharger le fichier pour les devis','Baixar arquivo para os orçamentos'],
+ ['Tus datos en este computador','Your data on this computer','Vos données sur cet ordinateur','Seus dados neste computador'],
+ ['El panel recuerda lo que llenaste en este navegador para la próxima vez. Nada se sube a internet.','The panel remembers what you filled in, in this browser, for next time. Nothing is uploaded to the internet.','Le panneau garde ce que vous avez rempli dans ce navigateur pour la prochaine fois. Rien n’est envoyé sur internet.','O painel lembra o que você preencheu neste navegador para a próxima vez. Nada é enviado para a internet.'],
+ ['Borrar todo y empezar de nuevo','Delete everything and start over','Tout effacer et recommencer','Apagar tudo e começar de novo'],
+ ['← Revisar','← Review','← Vérifier','← Revisar'],
+ ['Panel de la tienda · los datos se guardan solo en este navegador','Store panel · data is saved only in this browser','Panneau du magasin · les données sont enregistrées uniquement dans ce navigateur','Painel da loja · os dados ficam salvos só neste navegador'],
+ // campos
+ ['Nombre de la tienda','Store name','Nom du magasin','Nome da loja'],['Como debe aparecer en la cotización','As it should appear on the quote','Tel qu’il doit apparaître sur le devis','Como deve aparecer no orçamento'],
+ ['Ciudad','City','Ville','Cidade'],['País','Country','Pays','País'],['Moneda','Currency','Devise','Moeda'],['COP, MXN, PEN…','USD, EUR, MXN…','EUR, CAD, CHF…','BRL, EUR, USD…'],
+ ['WhatsApp','WhatsApp','WhatsApp','WhatsApp'],['Con indicativo del país, solo números (ej.: 573001234567)','With country code, digits only (e.g. 15551234567)','Avec l’indicatif du pays, chiffres uniquement (ex. : 33612345678)','Com o código do país, só números (ex.: 5511912345678)'],
+ ['Correo','Email','E-mail','E-mail'],['Página web','Website','Site web','Site'],['Si tienes tienda en línea (https://…)','If you have an online store (https://…)','Si vous avez une boutique en ligne (https://…)','Se você tem loja on-line (https://…)'],
+ ['Logo','Logo','Logo','Logo'],['PNG o JPG; se ajusta solo','PNG or JPG; resized automatically','PNG ou JPG ; redimensionné automatiquement','PNG ou JPG; o tamanho se ajusta sozinho'],
+ ['Color principal','Main color','Couleur principale','Cor principal'],['El de tu marca','Your brand’s color','Celle de votre marque','A da sua marca'],
+ ['Validez de la cotización (días)','Quote validity (days)','Validité du devis (jours)','Validade do orçamento (dias)'],['Cuántos días respetas los precios','How many days you honor the prices','Pendant combien de jours vous garantissez les prix','Por quantos dias você mantém os preços'],
+ ['Formas de pago','Payment methods','Moyens de paiement','Formas de pagamento'],['Ej.: efectivo, transferencia, tarjeta','E.g. cash, bank transfer, card','Ex. : espèces, virement, carte','Ex.: dinheiro, transferência, cartão'],
+ ['¿El precio cambia con tarjeta?','Does the price change with a card?','Le prix change-t-il par carte ?','O preço muda no cartão?'],['Sí','Yes','Oui','Sim'],['No','No','Non','Não'],
+ ['Garantía','Warranty','Garantie','Garantia'],['Ej.: 1 año en piezas','E.g. 1 year on parts','Ex. : 1 an sur les pièces','Ex.: 1 ano nas peças'],
+ ['Armado y envío','Assembly and shipping','Montage et livraison','Montagem e envio'],['Si armas el equipo, si envías y cuánto cuesta','Whether you assemble the PC, whether you ship and how much it costs','Si vous montez le PC, si vous livrez et combien cela coûte','Se você monta o PC, se envia e quanto custa'],
+ ['Funciones ocultas','Hidden features','Fonctions masquées','Funções ocultas'],['Marca lo que NO quieres que vea tu cliente en la página. Lo demás queda como siempre.','Tick what you do NOT want your customer to see on the page. Everything else stays as usual.','Cochez ce que votre client ne doit PAS voir sur la page. Le reste ne change pas.','Marque o que você NÃO quer que seu cliente veja na página. O resto continua como sempre.'],
+ // funciones que se pueden ocultar
+ ['Puntajes de rendimiento (PassMark)','Performance scores (PassMark)','Scores de performance (PassMark)','Pontuações de desempenho (PassMark)'],['Consumo y costo de la luz','Power use and electricity cost','Consommation et coût de l’électricité','Consumo e custo de energia'],
+ ['Reseñas de cada pieza','Reviews of each part','Avis sur chaque pièce','Avaliações de cada peça'],['«Pregúntale a Claude»','“Ask Claude”','« Demandez à Claude »','«Pergunte ao Claude»'],
+ ['Revisión de compatibilidad','Compatibility check','Vérification de compatibilité','Verificação de compatibilidade'],['Guía del primer encendido','First boot guide','Guide du premier démarrage','Guia da primeira inicialização'],
+ ['«¿Cabe en tu escritorio?»','“Does it fit on your desk?”','« Ça tient sur votre bureau ? »','«Cabe na sua mesa?»'],['Lista de compras (marcar lo comprado)','Shopping list (tick what was bought)','Liste d’achats (cocher ce qui est acheté)','Lista de compras (marcar o que foi comprado)'],
+ ['Habitación (cuarto con ventana)','Room view (room with a window)','Pièce (chambre avec fenêtre)','Quarto (cômodo com janela)'],['Medidas en 3D','Measurements in 3D','Mesures en 3D','Medidas em 3D'],['Flujo de aire','Airflow','Flux d’air','Fluxo de ar'],['Guía de conexiones','Cabling guide','Guide des branchements','Guia de conexões'],
+ ['Recorrido de cámara','Camera tour','Visite caméra','Passeio de câmera'],['Ensamblado paso a paso','Step-by-step assembly','Montage pas à pas','Montagem passo a passo'],['Pieza en detalle','Part in detail','Pièce en détail','Peça em detalhe'],
+ ['Foto para compartir','Shareable photo','Photo à partager','Foto para compartilhar'],['Colores de la iluminación RGB','RGB lighting colors','Couleurs de l’éclairage RGB','Cores da iluminação RGB'],
+ // mensajes
+ ['El navegador no dejó guardar (catálogo muy grande): descarga el archivo para no perderlo.','The browser could not save (catalog too large): download the file so you don’t lose it.','Le navigateur n’a pas pu enregistrer (catalogue trop grand) : téléchargez le fichier pour ne pas le perdre.','O navegador não conseguiu salvar (catálogo muito grande): baixe o arquivo para não perdê-lo.'],
+ ['El logo debe ser PNG, JPG o WEBP.','The logo must be PNG, JPG or WEBP.','Le logo doit être en PNG, JPG ou WEBP.','O logo deve ser PNG, JPG ou WEBP.'],
+ ['No se pudo leer esa imagen.','That image could not be read.','Impossible de lire cette image.','Não foi possível ler essa imagem.'],
+ ['Nombre de tu tienda','Your store name','Nom de votre magasin','Nome da sua loja'],['Ciudad, país','City, country','Ville, pays','Cidade, país'],
+ ['Cotización','Quote','Devis','Orçamento'],[' · válida {n} días',' · valid {n} days',' · valable {n} jours',' · válido por {n} dias'],['Total de esta cotización','Total of this quote','Total de ce devis','Total deste orçamento'],
+ ['Aquí aparecen tus formas de pago, garantía y armado.','Your payment methods, warranty and assembly appear here.','Vos moyens de paiement, garantie et montage apparaissent ici.','Aqui aparecem suas formas de pagamento, garantia e montagem.'],
+ ['Pedir esta cotización por WhatsApp','Order this quote on WhatsApp','Commander ce devis sur WhatsApp','Pedir este orçamento pelo WhatsApp'],['Escribir por correo','Write by email','Écrire par e-mail','Escrever por e-mail'],
+ ['Falta WhatsApp o correo','WhatsApp or email missing','WhatsApp ou e-mail manquant','Falta WhatsApp ou e-mail'],['Tu contacto','Your contact','Votre contact','Seu contato'],
+ ['PDF de la cotización: foto del equipo en 3D, tabla de precios, total y condiciones.','Quote PDF: 3D picture of the PC, price table, total and terms.','PDF du devis : image du PC en 3D, tableau des prix, total et conditions.','PDF do orçamento: imagem do PC em 3D, tabela de preços, total e condições.'],
+ ['Leyendo {f}…','Reading {f}…','Lecture de {f}…','Lendo {f}…'],
+ ['no es un Excel (.xlsx) válido','it is not a valid Excel (.xlsx) file','ce n’est pas un fichier Excel (.xlsx) valide','não é um Excel (.xlsx) válido'],
+ ['ese tipo de archivo no se puede leer aquí (usa .xlsx o .csv)','that file type cannot be read here (use .xlsx or .csv)','ce type de fichier ne peut pas être lu ici (utilisez .xlsx ou .csv)','esse tipo de arquivo não pode ser lido aqui (use .xlsx ou .csv)'],
+ ['No encontré productos: el archivo necesita una fila de títulos con al menos «Nombre» (o «Modelo») y «Precio».','No products found: the file needs a header row with at least “Name” (or “Model”) and “Price”.','Aucun produit trouvé : le fichier doit avoir une ligne de titres avec au moins « Nom » (ou « Modèle ») et « Prix ».','Nenhum produto encontrado: o arquivo precisa de uma linha de títulos com pelo menos «Nome» (ou «Modelo») e «Preço».'],
+ ['Ya tienes {n} productos. ¿Reemplazarlos por los {m} de {f}?','You already have {n} products. Replace them with the {m} in {f}?','Vous avez déjà {n} produits. Les remplacer par les {m} de {f} ?','Você já tem {n} produtos. Substituí-los pelos {m} de {f}?'],
+ ['No se cambió nada.','Nothing was changed.','Rien n’a été modifié.','Nada foi alterado.'],['Listo: {n} productos de {f}.','Done: {n} products from {f}.','Terminé : {n} produits de {f}.','Pronto: {n} produtos de {f}.'],
+ ['No se pudo leer el archivo: ','The file could not be read: ','Impossible de lire le fichier : ','Não foi possível ler o arquivo: '],
+ ['¿Borrar la lista actual y empezar una vacía?','Delete the current list and start an empty one?','Effacer la liste actuelle et en commencer une vide ?','Apagar a lista atual e começar uma vazia?'],
+ ['Todos','All','Tous','Todos'],['Completos','Complete','Complets','Completos'],['Tipo por confirmar','Type to confirm','Type à confirmer','Tipo a confirmar'],['Sin precio','No price','Sans prix','Sem preço'],
+ ['Sin existencias','No stock','Sans stock','Sem estoque'],['Sin enlace ni modelo','No link or model','Sans lien ni modèle','Sem link nem modelo'],
+ ['Falta el tipo','Type missing','Type manquant','Falta o tipo'],['¿Es {x}? Confírmalo','Is it {x}? Confirm it','Est-ce {x} ? Confirmez-le','É {x}? Confirme'],['Falta el precio','Price missing','Prix manquant','Falta o preço'],
+ ['Falta el nombre','Name missing','Nom manquant','Falta o nome'],['Sin enlace: pon marca y modelo','No link: add brand and model','Pas de lien : indiquez marque et modèle','Sem link: informe marca e modelo'],['✓ Completo','✓ Complete','✓ Complet','✓ Completo'],
+ ['— elegir —','— choose —','— choisir —','— escolher —'],['producto','product','produit','produto'],['{k} de {n}','{k} of {n}','{k} de {n}','{k} de {n}'],['Tipo de {n}','Type of {n}','Type de {n}','Tipo de {n}'],['Quitar {n}','Remove {n}','Retirer {n}','Remover {n}'],
+ ['Nada con este filtro.','Nothing with this filter.','Rien avec ce filtre.','Nada com este filtro.'],
+ ['Todavía no hay productos: vuelve al paso 2 o usa «Agregar producto».','No products yet: go back to step 2 or use “Add product”.','Aucun produit pour l’instant : revenez à l’étape 2 ou utilisez « Ajouter un produit ».','Ainda não há produtos: volte à etapa 2 ou use «Adicionar produto».'],
+ ['← Anteriores','← Previous','← Précédents','← Anteriores'],['Página {a} de {b}','Page {a} of {b}','Page {a} sur {b}','Página {a} de {b}'],['Siguientes →','Next →','Suivants →','Próximos →'],
+ ['WhatsApp o correo (para que el cliente pida la cotización)','WhatsApp or email (so the customer can order the quote)','WhatsApp ou e-mail (pour que le client commande le devis)','WhatsApp ou e-mail (para o cliente pedir o orçamento)'],
+ ['Productos con nombre y precio: {n}','Products with name and price: {n}','Produits avec nom et prix : {n}','Produtos com nome e preço: {n}'],
+ ['{n} productos con algo por corregir (sin tipo o sin precio): no entran en las cotizaciones hasta corregirlos','{n} products need a fix (no type or no price): they are left out of quotes until fixed','{n} produits à corriger (sans type ou sans prix) : ils n’entrent pas dans les devis tant qu’ils ne sont pas corrigés','{n} produtos com algo a corrigir (sem tipo ou sem preço): não entram nos orçamentos até serem corrigidos'],
+ ['Todos los productos tienen tipo y precio','All products have a type and a price','Tous les produits ont un type et un prix','Todos os produtos têm tipo e preço'],
+ ['Logo (opcional, pero se ve mucho mejor)','Logo (optional, but it looks much better)','Logo (facultatif, mais c’est bien plus joli)','Logo (opcional, mas fica muito melhor)'],
+ ['Validez de la cotización (opcional)','Quote validity (optional)','Validité du devis (facultatif)','Validade do orçamento (opcional)'],['Formas de pago (opcional)','Payment methods (optional)','Moyens de paiement (facultatif)','Formas de pagamento (opcional)'],
+ ['falta','missing','manquant','falta'],
+ ['Archivo descargado con {n} productos. Envíalo a quien te hace las cotizaciones.','File downloaded with {n} products. Send it to whoever makes your quotes.','Fichier téléchargé avec {n} produits. Envoyez-le à la personne qui prépare vos devis.','Arquivo baixado com {n} produtos. Envie para quem faz seus orçamentos.'],
+ ['¿Borrar los datos de la tienda y el catálogo de este navegador?','Delete the store details and catalog from this browser?','Effacer les informations du magasin et le catalogue de ce navigateur ?','Apagar os dados da loja e o catálogo deste navegador?'],
+ // tipos de pieza (se guardan en español; se muestran traducidos)
+ ['procesador','processor','processeur','processador'],['board','motherboard','carte mère','placa-mãe'],['memoria RAM','RAM memory','mémoire RAM','memória RAM'],['disco SSD','SSD','SSD','SSD'],
+ ['tarjeta gráfica','graphics card','carte graphique','placa de vídeo'],['fuente','power supply','alimentation','fonte'],['gabinete','case','boîtier','gabinete'],['disipador','CPU cooler','ventirad','cooler'],
+ ['monitor','monitor','écran','monitor'],['teclado','keyboard','clavier','teclado'],['mouse','mouse','souris','mouse'],['audífonos','headset','casque','fone de ouvido'],['mousepad','mouse pad','tapis de souris','mousepad'],['WiFi','Wi-Fi','Wi-Fi','Wi-Fi'],['otro','other','autre','outro'],
+ // plantilla CSV (encabezados que catalogo-comun.js reconoce en cada idioma)
+ ['Tipo;Marca;Modelo;Nombre;Precio;Precio con tarjeta;Existencias;Enlace del producto;Foto;Notas\nprocesador;AMD;100-100000927BOX;AMD Ryzen 5 5600;590000;;5;https://…;;\n',
+  'Type;Brand;Model;Name;Price;Card price;Stock;Product link;Photo;Notes\nprocessor;AMD;100-100000927BOX;AMD Ryzen 5 5600;136.99;;5;https://…;;\n',
+  'Type;Marque;Modèle;Nom;Prix;Prix carte;Quantité;Lien;Photo;Remarques\nprocesseur;AMD;100-100000927BOX;AMD Ryzen 5 5600;129,99;;5;https://…;;\n',
+  'Tipo;Marca;Modelo;Nome;Preço;Preço cartão;Estoque;Link;Foto;Observações\nprocessador;AMD;100-100000927BOX;AMD Ryzen 5 5600;799,90;;5;https://…;;\n'],
+];
+const LANG=(()=>{let l='';try{l=localStorage.getItem('panel-tienda-idioma')||''}catch(e){}
+  if(!IDIOMAS[l])l=String((navigator.languages&&navigator.languages[0])||navigator.language||'es').slice(0,2).toLowerCase();return IDIOMAS[l]?l:'es'})();
+const DIC={};{const c=Object.keys(IDIOMAS).indexOf(LANG);if(c>0)for(const f of FRASES)DIC[f[0]]=f[c]}
+const t=(s,v)=>{let r=DIC[s]??s;if(v)r=r.replace(/\{(\w+)\}/g,(m,k)=>v[k]??m);return r};
+// textos fijos de la página: se traduce cada texto y cada atributo que coincida exacto con una frase
+function traducirPagina(){document.documentElement.lang=LANG;document.title=t(document.title);if(LANG==='es')return;
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;(n=w.nextNode());){if(n.parentNode.closest('script,style'))continue;const s=n.nodeValue.trim();if(s&&DIC[s]!==undefined)n.nodeValue=n.nodeValue.replace(s,DIC[s])}
+  document.querySelectorAll('[placeholder],[aria-label],[title]').forEach(e=>{for(const a of ['placeholder','aria-label','title']){const v=e.getAttribute(a);if(v&&DIC[v]!==undefined)e.setAttribute(a,DIC[v])}})}
+// selector de idioma en la cabecera
+function ponerSelectorIdioma(){const h=document.querySelector('header');if(!h)return;const L=document.createElement('label');L.className='idioma';
+  L.innerHTML=`<span>${t('Idioma')}</span><select>${Object.entries(IDIOMAS).map(([k,v])=>`<option value="${k}"${k===LANG?' selected':''}>${v}</option>`).join('')}</select>`;
+  L.querySelector('select').onchange=e=>{try{localStorage.setItem('panel-tienda-idioma',e.target.value)}catch(x){}location.reload()};h.appendChild(L)}
 (()=>{
+traducirPagina();ponerSelectorIdioma();
 const $=s=>document.querySelector(s),esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CLAVE='panel-tienda-v1';
 // campos de la hoja «Tienda» de la plantilla (mismos nombres: el importador los reconoce)
@@ -167,7 +292,7 @@ const FUNCIONES=[['passmark','Puntajes de rendimiento (PassMark)'],['consumo','C
  ['recorrido','Recorrido de cámara'],['ensamblado','Ensamblado paso a paso'],['detalle','Pieza en detalle'],['foto','Foto para compartir'],['rgb','Colores de la iluminación RGB']];
 let E={perfil:{'Color principal':'#2f62c9','Moneda':''},productos:[],archivo:''};
 try{const g=JSON.parse(localStorage.getItem(CLAVE)||'null');if(g&&g.perfil&&Array.isArray(g.productos))E=g}catch(e){}
-let guardarT=0;const guardar=()=>{clearTimeout(guardarT);guardarT=setTimeout(()=>{try{localStorage.setItem(CLAVE,JSON.stringify(E))}catch(e){$('#msg4').textContent='El navegador no dejó guardar (catálogo muy grande): descarga el archivo para no perderlo.'}},300)};
+let guardarT=0;const guardar=()=>{clearTimeout(guardarT);guardarT=setTimeout(()=>{try{localStorage.setItem(CLAVE,JSON.stringify(E))}catch(e){$('#msg4').textContent=t('El navegador no dejó guardar (catálogo muy grande): descarga el archivo para no perderlo.')}},300)};
 
 // ── pasos
 function ir(n){document.querySelectorAll('section.paso').forEach(s=>s.classList.toggle('activo',s.id==='p'+n));
@@ -180,37 +305,37 @@ function marcarHechos(){const P=E.perfil,ok1=!!(P['Nombre de la tienda']&&(P.Wha
 // ── paso 1: datos de la tienda con vista previa
 const cont=$('#campos');
 CAMPOS.forEach(([k,ayuda,tipo,obl,ancho],i)=>{const id='c'+i,L=document.createElement('label');L.className='campo'+(ancho||tipo==='logo'?' ancho':'');L.htmlFor=id;
- L.innerHTML=`<span class="${obl?'obligatorio':''}">${esc(k)}</span>`;
+ L.innerHTML=`<span class="${obl?'obligatorio':''}">${esc(t(k))}</span>`;
  let el;
- if(tipo==='funciones'){const F=document.createElement('fieldset');F.className='campo ancho';F.innerHTML=`<legend>${esc(k)}</legend>`;const f=document.createElement('div');f.className='funciones';f.id=id;
+ if(tipo==='funciones'){const F=document.createElement('fieldset');F.className='campo ancho';F.innerHTML=`<legend>${esc(t(k))}</legend>`;const f=document.createElement('div');f.className='funciones';f.id=id;
    const marcadas=()=>new Set(String(E.perfil[k]||'').split(',').map(x=>x.trim()).filter(Boolean));
-   f.innerHTML=FUNCIONES.map(([v,t])=>`<label class="fn"><input type="checkbox" value="${v}"${marcadas().has(v)?' checked':''}> ${esc(t)}</label>`).join('');
+   f.innerHTML=FUNCIONES.map(([v,x])=>`<label class="fn"><input type="checkbox" value="${v}"${marcadas().has(v)?' checked':''}> ${esc(t(x))}</label>`).join('');
    f.onchange=()=>{E.perfil[k]=[...f.querySelectorAll('input:checked')].map(x=>x.value).join(', ');guardar();previa()};
-   if(ayuda)F.insertAdjacentHTML('beforeend',`<small>${esc(ayuda)}</small>`);F.appendChild(f);cont.appendChild(F);return}
- if(tipo==='sino'){el=document.createElement('select');el.innerHTML='<option value="">—</option><option>Sí</option><option>No</option>'}
- else if(tipo==='logo'){const f=document.createElement('div');f.className='logo-fila';f.innerHTML=`<img alt="" id="logoVer" hidden><input type="file" id="${id}" accept="image/png,image/jpeg,image/webp"><button type="button" class="b" id="logoQuitar" hidden>Quitar</button>`;L.appendChild(f);
-   if(ayuda)L.insertAdjacentHTML('beforeend',`<small>${esc(ayuda)}</small>`);cont.appendChild(L);return}
+   if(ayuda)F.insertAdjacentHTML('beforeend',`<small>${esc(t(ayuda))}</small>`);F.appendChild(f);cont.appendChild(F);return}
+ if(tipo==='sino'){el=document.createElement('select');el.innerHTML=`<option value="">—</option><option value="Sí">${t('Sí')}</option><option value="No">${t('No')}</option>`}
+ else if(tipo==='logo'){const f=document.createElement('div');f.className='logo-fila';f.innerHTML=`<img alt="" id="logoVer" hidden><input type="file" id="${id}" accept="image/png,image/jpeg,image/webp"><button type="button" class="b" id="logoQuitar" hidden>${t('Quitar')}</button>`;L.appendChild(f);
+   if(ayuda)L.insertAdjacentHTML('beforeend',`<small>${esc(t(ayuda))}</small>`);cont.appendChild(L);return}
  else{el=document.createElement('input');el.type=tipo;if(tipo==='number'){el.min=1;el.max=90}}
  el.id=id;el.value=E.perfil[k]??'';el.oninput=()=>{E.perfil[k]=el.value.trim();guardar();previa();marcarHechos()};
- L.appendChild(el);if(ayuda)L.insertAdjacentHTML('beforeend',`<small>${esc(ayuda)}</small>`);cont.appendChild(L)});
+ L.appendChild(el);if(ayuda)L.insertAdjacentHTML('beforeend',`<small>${esc(t(ayuda))}</small>`);cont.appendChild(L)});
 // logo: se vuelve a dibujar en un lienzo y se guarda como PNG pequeño (máx. 400 px): así pesa poco y no lleva nada más que la imagen
 const iLogo=document.querySelector('#logoVer').parentNode.querySelector('input[type=file]');
-iLogo.onchange=()=>{const f=iLogo.files[0];if(!f)return;if(!/^image\/(png|jpeg|webp)$/.test(f.type)){alert('El logo debe ser PNG, JPG o WEBP.');return}
+iLogo.onchange=()=>{const f=iLogo.files[0];if(!f)return;if(!/^image\/(png|jpeg|webp)$/.test(f.type)){alert(t('El logo debe ser PNG, JPG o WEBP.'));return}
  const im=new Image();im.onload=()=>{const k=Math.min(1,400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
    c.getContext('2d').drawImage(im,0,0,c.width,c.height);E.perfil.Logo=c.toDataURL('image/png');URL.revokeObjectURL(im.src);guardar();verLogo();previa()};
- im.onerror=()=>alert('No se pudo leer esa imagen.');im.src=URL.createObjectURL(f)};
+ im.onerror=()=>alert(t('No se pudo leer esa imagen.'));im.src=URL.createObjectURL(f)};
 $('#logoQuitar').onclick=()=>{delete E.perfil.Logo;iLogo.value='';guardar();verLogo();previa()};
 function verLogo(){const v=$('#logoVer'),q=$('#logoQuitar'),ok=/^data:image\//.test(E.perfil.Logo||'');v.hidden=q.hidden=!ok;if(ok)v.src=E.perfil.Logo}
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 function previa(){const P=E.perfil,hex=/^#[0-9a-f]{6}$/i.test(P['Color principal']||'')?P['Color principal']:'#2f62c9',sobre=(1.05/(lum(hex)+.05))>((lum(hex)+.05)/.05)?'#ffffff':'#111111';
- const logo=/^data:image\//.test(P.Logo||'')?`<img src="${esc(P.Logo)}" alt="">`:'',nombre=esc(P['Nombre de la tienda']||'Nombre de tu tienda'),lugar=esc([P.Ciudad,P['País']].filter(Boolean).join(', ')||'Ciudad, país');
+ const logo=/^data:image\//.test(P.Logo||'')?`<img src="${esc(P.Logo)}" alt="">`:'',nombre=esc(P['Nombre de la tienda']||t('Nombre de tu tienda')),lugar=esc([P.Ciudad,P['País']].filter(Boolean).join(', ')||t('Ciudad, país'));
  const bar=$('#pvBar');bar.style.background=hex;bar.style.color=sobre;bar.innerHTML=`${logo}<div><b>${nombre}</b><small>${lugar}</small></div>`;
- const dias=parseInt(P['Validez de la cotización (días)'])||0,cond=[['Formas de pago',P['Formas de pago']],['Garantía',P['Garantía']],['Armado y envío',P['Armado y envío']]].filter(x=>x[1]);
+ const dias=parseInt(P['Validez de la cotización (días)'])||0,cond=[[t('Formas de pago'),P['Formas de pago']],[t('Garantía'),P['Garantía']],[t('Armado y envío'),P['Armado y envío']]].filter(x=>x[1]);
  const cot=$('#pvCot');cot.style.borderColor=hex;
- cot.innerHTML=`<div class="n">Cotización<b>${esc((P['Nombre de la tienda']||'TIE').slice(0,3).toUpperCase())}-0001${dias?` · válida ${dias} días`:''}</b></div><p class="t">Total de esta cotización<b>$ 0.000.000</b></p>`+
-  (cond.length?`<ul>${cond.map(([a,b])=>`<li>✓ <b>${esc(a)}:</b> ${esc(b)}</li>`).join('')}</ul>`:'<ul><li style="color:#9aa3b0">Aquí aparecen tus formas de pago, garantía y armado.</li></ul>')+
-  `<button class="wa" type="button" tabindex="-1" style="background:${hex};color:${sobre}">${P.WhatsApp?'Pedir esta cotización por WhatsApp':P.Correo?'Escribir por correo':'Falta WhatsApp o correo'}</button>`;
- const pdf=$('#pvPdf');pdf.innerHTML=`<div class="cab" style="background:${hex};color:${sobre}">${logo}<div><b>${nombre}</b><div>${esc([P.WhatsApp?'WhatsApp +'+P.WhatsApp.replace(/\D/g,''):'',P.Correo].filter(Boolean).join(' · ')||'Tu contacto')}</div></div></div><div class="cuerpo">PDF de la cotización: foto del equipo en 3D, tabla de precios, total y condiciones.</div>`}
+ cot.innerHTML=`<div class="n">${t('Cotización')}<b>${esc((P['Nombre de la tienda']||'TIE').slice(0,3).toUpperCase())}-0001${dias?t(' · válida {n} días',{n:dias}):''}</b></div><p class="t">${t('Total de esta cotización')}<b>$ 0.000.000</b></p>`+
+  (cond.length?`<ul>${cond.map(([a,b])=>`<li>✓ <b>${esc(a)}:</b> ${esc(b)}</li>`).join('')}</ul>`:`<ul><li style="color:#9aa3b0">${t('Aquí aparecen tus formas de pago, garantía y armado.')}</li></ul>`)+
+  `<button class="wa" type="button" tabindex="-1" style="background:${hex};color:${sobre}">${t(P.WhatsApp?'Pedir esta cotización por WhatsApp':P.Correo?'Escribir por correo':'Falta WhatsApp o correo')}</button>`;
+ const pdf=$('#pvPdf');pdf.innerHTML=`<div class="cab" style="background:${hex};color:${sobre}">${logo}<div><b>${nombre}</b><div>${esc([P.WhatsApp?'WhatsApp +'+P.WhatsApp.replace(/\D/g,''):'',P.Correo].filter(Boolean).join(' · ')||t('Tu contacto'))}</div></div></div><div class="cuerpo">${t('PDF de la cotización: foto del equipo en 3D, tabla de precios, total y condiciones.')}</div>`}
 verLogo();previa();
 
 // ── paso 2: leer el catálogo (Excel o CSV) en el navegador
@@ -219,7 +344,7 @@ soltar.onclick=()=>arch.click();soltar.onkeydown=e=>{if(e.key==='Enter'||e.key==
 ['dragenter','dragover'].forEach(t=>soltar.addEventListener(t,e=>{e.preventDefault();soltar.classList.add('encima')}));
 ['dragleave','drop'].forEach(t=>soltar.addEventListener(t,e=>{e.preventDefault();soltar.classList.remove('encima')}));
 soltar.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)leer(f)});arch.onchange=()=>{if(arch.files[0])leer(arch.files[0])};
-async function unzip(buf){const d=new DataView(buf),u8=new Uint8Array(buf);let e=buf.byteLength-22;while(e>=0&&d.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('no es un Excel (.xlsx) válido');
+async function unzip(buf){const d=new DataView(buf),u8=new Uint8Array(buf);let e=buf.byteLength-22;while(e>=0&&d.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error(t('no es un Excel (.xlsx) válido'));
  const n=d.getUint16(e+10,true);let p=d.getUint32(e+16,true);const out=new Map(),td=new TextDecoder();
  for(let i=0;i<n;i++){const met=d.getUint16(p+10,true),csz=d.getUint32(p+20,true),nl=d.getUint16(p+28,true),xl=d.getUint16(p+30,true),cl=d.getUint16(p+32,true),lo=d.getUint32(p+42,true);
   const ruta=td.decode(u8.subarray(p+46,p+46+nl)),d0=lo+30+d.getUint16(lo+26,true)+d.getUint16(lo+28,true),raw=u8.slice(d0,d0+csz);
@@ -239,24 +364,24 @@ async function leerXlsx(buf){const Z=await unzip(buf),xml=t=>new DOMParser().par
   return {nombre:sh.getAttribute('name')||'',filas}})}
 const CRUDO=['tipo','marca','modelo','nombre','precio','precioTarjeta','existencias','enlace','foto','notas'];
 const limpio=p=>{const q={};CRUDO.forEach(k=>{if(p[k]!==undefined&&p[k]!=='')q[k]=typeof p[k]==='number'?p[k]:String(p[k]).trim()});return q};
-async function leer(f){const m=$('#msg2');m.textContent='Leyendo '+f.name+'…';
+async function leer(f){const m=$('#msg2');m.textContent=t('Leyendo {f}…',{f:f.name});
  try{let prods=[],perfil=null;
   if(/\.xlsx$/i.test(f.name)){for(const h of await leerXlsx(await f.arrayBuffer())){const n=norm(h.nombre);
-    if(n==='tienda'){perfil={};for(const r of h.filas.slice(1))if(r[0]&&r[1]!==''&&r[1]!==undefined)perfil[r[0]]=r[1];continue}
+    if(n==='tienda'||n==='store'||n==='boutique'||n==='loja'){perfil={};for(const r of h.filas.slice(1))if(r[0]&&r[1]!==''&&r[1]!==undefined)perfil[r[0]]=r[1];continue}
     if(n==='instrucciones')continue;prods.push(...tablaAProductos(h.filas,{}))}}
   else if(/\.csv$/i.test(f.name))prods=tablaAProductos(csv((await f.text()).replace(/^﻿/,'')),{});
-  else throw new Error('ese tipo de archivo no se puede leer aquí (usa .xlsx o .csv)');
+  else throw new Error(t('ese tipo de archivo no se puede leer aquí (usa .xlsx o .csv)'));
   prods=prods.map(limpio);
-  if(!prods.length){m.textContent='No encontré productos: el archivo necesita una fila de títulos con al menos «Nombre» (o «Modelo») y «Precio».';return}
-  if(E.productos.length&&!confirm(`Ya tienes ${E.productos.length} productos. ¿Reemplazarlos por los ${prods.length} de ${f.name}?`)){m.textContent='No se cambió nada.';return}
+  if(!prods.length){m.textContent=t('No encontré productos: el archivo necesita una fila de títulos con al menos «Nombre» (o «Modelo») y «Precio».');return}
+  if(E.productos.length&&!confirm(t('Ya tienes {n} productos. ¿Reemplazarlos por los {m} de {f}?',{n:E.productos.length,m:prods.length,f:f.name}))){m.textContent=t('No se cambió nada.');return}
   E.productos=prods;E.archivo=f.name;
   if(perfil){let n=0;for(const [k,v] of Object.entries(perfil)){const c=CAMPOS.find(x=>norm(x[0])===norm(k));if(c&&c[2]!=='logo'&&!E.perfil[c[0]]){E.perfil[c[0]]=String(v).trim();n++}}
    if(n){recargarCampos();previa()}}
-  guardar();marcarHechos();m.textContent=`Listo: ${prods.length} productos de ${f.name}.`;pagina=0;filtro='todos';setTimeout(()=>ir(3),500)}
- catch(e){m.textContent='No se pudo leer el archivo: '+e.message}}
+  guardar();marcarHechos();m.textContent=t('Listo: {n} productos de {f}.',{n:prods.length,f:f.name});pagina=0;filtro='todos';setTimeout(()=>ir(3),500)}
+ catch(e){m.textContent=t('No se pudo leer el archivo: ')+e.message}}
 function recargarCampos(){CAMPOS.forEach(([k,,tipo],i)=>{if(tipo==='logo')return;const el=$('#c'+i);if(el)el.value=E.perfil[k]??''})}
-$('#vacio').onclick=()=>{if(E.productos.length&&!confirm('¿Borrar la lista actual y empezar una vacía?'))return;E.productos=[{}];E.archivo='';guardar();ir(3)};
-$('#csvPlantilla').onclick=()=>bajar('plantilla-catalogo.csv','﻿Tipo;Marca;Modelo;Nombre;Precio;Precio con tarjeta;Existencias;Enlace del producto;Foto;Notas\nprocesador;AMD;100-100000927BOX;AMD Ryzen 5 5600;590000;;5;https://…;;\n','text/csv');
+$('#vacio').onclick=()=>{if(E.productos.length&&!confirm(t('¿Borrar la lista actual y empezar una vacía?')))return;E.productos=[{}];E.archivo='';guardar();ir(3)};
+$('#csvPlantilla').onclick=()=>bajar('plantilla-catalogo.csv','﻿'+t('Tipo;Marca;Modelo;Nombre;Precio;Precio con tarjeta;Existencias;Enlace del producto;Foto;Notas\nprocesador;AMD;100-100000927BOX;AMD Ryzen 5 5600;590000;;5;https://…;;\n'),'text/csv');
 
 // ── paso 3: revisar y corregir
 let filtro='todos',pagina=0,busca='';const POR=50;
@@ -267,23 +392,24 @@ function pintarResumen(){const L=E.productos.map(estado),c={todos:L.length,
   tipo:L.filter(q=>!q.tipoPieza||q.tipoAdivinado).length,precio:L.filter(q=>q.falta.includes('precio')).length,
   exist:L.filter(q=>q.falta.includes('existencias')).length,enlace:L.filter(q=>q.falta.some(k=>k==='enlace'||k.startsWith('marca'))).length};
  const B=[['todos','Todos','',c.todos],['listos','Completos','ok',c.listos],['tipo','Tipo por confirmar','aviso',c.tipo],['precio','Sin precio','mal',c.precio],['exist','Sin existencias','aviso',c.exist],['enlace','Sin enlace ni modelo','aviso',c.enlace]];
- $('#resumen').innerHTML=B.map(([k,t,cl,n])=>`<button class="${cl}" data-f="${k}" aria-pressed="${filtro===k}"><b>${n}</b>${t}</button>`).join('')}
+ $('#resumen').innerHTML=B.map(([k,x,cl,n])=>`<button class="${cl}" data-f="${k}" aria-pressed="${filtro===k}"><b>${n}</b>${t(x)}</button>`).join('')}
 $('#resumen').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;filtro=b.dataset.f;pagina=0;pintarTabla()};
 $('#buscar').oninput=e=>{busca=norm(e.target.value);pagina=0;pintarTabla()};
 const pasa=(p,q)=>{if(busca&&!norm([p.nombre,p.marca,p.modelo].join(' ')).includes(busca))return false;
  return filtro==='todos'||(filtro==='listos'&&q.tipoPieza&&!q.tipoAdivinado&&!q.falta.length)||(filtro==='tipo'&&(!q.tipoPieza||q.tipoAdivinado))||(filtro==='precio'&&q.falta.includes('precio'))||(filtro==='exist'&&q.falta.includes('existencias'))||(filtro==='enlace'&&q.falta.some(k=>k==='enlace'||k.startsWith('marca')))};
+const COLNOM={marca:'Marca',modelo:'Modelo',nombre:'Nombre',precio:'Precio',existencias:'Existencias',enlace:'Enlace del producto'};
 const TIPO_DE_PIEZA=Object.fromEntries(TIPOS.map(t=>[TIPO_TXT[norm(t)],t]));
 function pintarTabla(){pintarResumen();const idx=E.productos.map((p,i)=>[p,i,estado(p)]).filter(([p,,q])=>pasa(p,q)),pags=Math.max(1,Math.ceil(idx.length/POR));pagina=Math.min(pagina,pags-1);
  $('#filas').innerHTML=idx.slice(pagina*POR,pagina*POR+POR).map(([p,i,q])=>{const sel=p.tipo&&TIPO_TXT[norm(p.tipo)]?TIPO_DE_PIEZA[TIPO_TXT[norm(p.tipo)]]:'';const adiv=!sel&&q.tipoPieza?TIPO_DE_PIEZA[q.tipoPieza]:'';
-  const est=[];if(!q.tipoPieza)est.push('<span class="mal">Falta el tipo</span>');else if(!sel)est.push(`<span class="aviso">¿Es ${esc(adiv)}? Confírmalo</span>`);
-  if(q.falta.includes('precio'))est.push('<span class="mal">Falta el precio</span>');if(q.falta.includes('nombre'))est.push('<span class="mal">Falta el nombre</span>');
-  if(q.falta.includes('existencias'))est.push('<span class="aviso">Sin existencias</span>');if(q.falta.some(k=>k.startsWith('marca')))est.push('<span class="aviso">Sin enlace: pon marca y modelo</span>');
-  if(!est.length)est.push('<span class="ok">✓ Completo</span>');
-  const opts=`<option value="">${adiv?'¿'+esc(adiv)+'?':'— elegir —'}</option>`+TIPOS.map(t=>`<option${t===sel?' selected':''}>${esc(t)}</option>`).join('');
-  const inp=(k,cl='')=>`<td class="${cl}"><input data-i="${i}" data-k="${k}" value="${esc(p[k]??'')}" aria-label="${k} de ${esc(p.nombre||'producto')}"></td>`;
-  return `<tr class="${!q.tipoPieza||q.falta.includes('precio')?'problema':!sel?'adivinado':''}"><td><select data-i="${i}" data-k="tipo" aria-label="Tipo de ${esc(p.nombre||'producto')}">${opts}</select></td>${inp('marca')}${inp('modelo')}${inp('nombre')}${inp('precio','num')}${inp('existencias')}${inp('enlace')}<td class="estado">${est.join('<br>')}</td><td><button class="x" data-quitar="${i}" title="Quitar" aria-label="Quitar ${esc(p.nombre||'producto')}">×</button></td></tr>`}).join('')||
-  `<tr><td colspan="9" style="padding:18px;color:var(--muted)">${E.productos.length?'Nada con este filtro.':'Todavía no hay productos: vuelve al paso 2 o usa «Agregar producto».'}</td></tr>`;
- $('#paginas').innerHTML=pags>1?`<button class="b" ${pagina?'':'disabled'} data-pag="-1">← Anteriores</button> Página ${pagina+1} de ${pags} <button class="b" ${pagina<pags-1?'':'disabled'} data-pag="1">Siguientes →</button>`:''}
+  const est=[];if(!q.tipoPieza)est.push(`<span class="mal">${t('Falta el tipo')}</span>`);else if(!sel)est.push(`<span class="aviso">${esc(t('¿Es {x}? Confírmalo',{x:t(adiv)}))}</span>`);
+  if(q.falta.includes('precio'))est.push(`<span class="mal">${t('Falta el precio')}</span>`);if(q.falta.includes('nombre'))est.push(`<span class="mal">${t('Falta el nombre')}</span>`);
+  if(q.falta.includes('existencias'))est.push(`<span class="aviso">${t('Sin existencias')}</span>`);if(q.falta.some(k=>k.startsWith('marca')))est.push(`<span class="aviso">${t('Sin enlace: pon marca y modelo')}</span>`);
+  if(!est.length)est.push(`<span class="ok">${t('✓ Completo')}</span>`);
+  const opts=`<option value="">${adiv?(LANG==='es'?'¿':'')+esc(t(adiv))+'?':t('— elegir —')}</option>`+TIPOS.map(x=>`<option value="${esc(x)}"${x===sel?' selected':''}>${esc(t(x))}</option>`).join('');
+  const inp=(k,cl='')=>`<td class="${cl}"><input data-i="${i}" data-k="${k}" value="${esc(p[k]??'')}" aria-label="${esc(t('{k} de {n}',{k:t(COLNOM[k]),n:p.nombre||t('producto')}))}"></td>`;
+  return `<tr class="${!q.tipoPieza||q.falta.includes('precio')?'problema':!sel?'adivinado':''}"><td><select data-i="${i}" data-k="tipo" aria-label="${esc(t('Tipo de {n}',{n:p.nombre||t('producto')}))}">${opts}</select></td>${inp('marca')}${inp('modelo')}${inp('nombre')}${inp('precio','num')}${inp('existencias')}${inp('enlace')}<td class="estado">${est.join('<br>')}</td><td><button class="x" data-quitar="${i}" title="${t('Quitar')}" aria-label="${esc(t('Quitar {n}',{n:p.nombre||t('producto')}))}">×</button></td></tr>`}).join('')||
+  `<tr><td colspan="9" style="padding:18px;color:var(--muted)">${t(E.productos.length?'Nada con este filtro.':'Todavía no hay productos: vuelve al paso 2 o usa «Agregar producto».')}</td></tr>`;
+ $('#paginas').innerHTML=pags>1?`<button class="b" ${pagina?'':'disabled'} data-pag="-1">${t('← Anteriores')}</button> ${t('Página {a} de {b}',{a:pagina+1,b:pags})} <button class="b" ${pagina<pags-1?'':'disabled'} data-pag="1">${t('Siguientes →')}</button>`:''}
 $('#paginas').onclick=e=>{const b=e.target.closest('[data-pag]');if(b){pagina+=+b.dataset.pag;pintarTabla()}};
 // editar: se guarda al escribir; el estado y los contadores se actualizan al salir de la casilla (para no perder el foco)
 $('#filas').addEventListener('input',e=>{const el=e.target;if(!el.dataset.k)return;const p=E.productos[+el.dataset.i];const v=el.value.trim();if(v)p[el.dataset.k]=v;else delete p[el.dataset.k];guardar();marcarHechos();if(el.tagName==='SELECT')pintarTabla()});
@@ -293,18 +419,18 @@ $('#agregar').onclick=()=>{E.productos.unshift({});filtro='todos';busca='';$('#b
 
 // ── paso 4: revisar y descargar
 function pintarChequeo(){const P=E.perfil,L=E.productos.map(estado),con=L.filter(q=>q.nombre&&q.precio).length,pr=problemas().length;
- const it=[[P['Nombre de la tienda'],'falta','Nombre de la tienda'],[P.WhatsApp||P.Correo,'falta','WhatsApp o correo (para que el cliente pida la cotización)'],
-  [con,'falta',`Productos con nombre y precio: ${con}`],[!pr,'opcional',pr?`${pr} productos con algo por corregir (sin tipo o sin precio): no entran en las cotizaciones hasta corregirlos`:'Todos los productos tienen tipo y precio'],
-  [/^data:image\//.test(P.Logo||''),'opcional','Logo (opcional, pero se ve mucho mejor)'],[P['Validez de la cotización (días)'],'opcional','Validez de la cotización (opcional)'],[P['Formas de pago'],'opcional','Formas de pago (opcional)']];
- $('#chequeo').innerHTML=it.map(([ok,tipo,t])=>`<li class="${ok?'ok':tipo}"><i aria-hidden="true">${ok?'✓':tipo==='falta'?'✕':'!'}</i><span>${esc(t)}${ok?'':tipo==='falta'?' — <b>falta</b>':''}</span></li>`).join('');
+ const it=[[P['Nombre de la tienda'],'falta',t('Nombre de la tienda')],[P.WhatsApp||P.Correo,'falta',t('WhatsApp o correo (para que el cliente pida la cotización)')],
+  [con,'falta',t('Productos con nombre y precio: {n}',{n:con})],[!pr,'opcional',pr?t('{n} productos con algo por corregir (sin tipo o sin precio): no entran en las cotizaciones hasta corregirlos',{n:pr}):t('Todos los productos tienen tipo y precio')],
+  [/^data:image\//.test(P.Logo||''),'opcional',t('Logo (opcional, pero se ve mucho mejor)')],[P['Validez de la cotización (días)'],'opcional',t('Validez de la cotización (opcional)')],[P['Formas de pago'],'opcional',t('Formas de pago (opcional)')]];
+ $('#chequeo').innerHTML=it.map(([ok,tipo,x])=>`<li class="${ok?'ok':tipo}"><i aria-hidden="true">${ok?'✓':tipo==='falta'?'✕':'!'}</i><span>${esc(x)}${ok?'':tipo==='falta'?` — <b>${t('falta')}</b>`:''}</span></li>`).join('');
  $('#descargar').disabled=!(P['Nombre de la tienda']&&(P.WhatsApp||P.Correo)&&con)}
 function bajar(nombre,datos,tipo){const u=URL.createObjectURL(new Blob([datos],{type:tipo})),a=document.createElement('a');a.href=u;a.download=nombre;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 $('#descargar').onclick=()=>{const P=E.perfil,slug=norm(P['Nombre de la tienda']||'tienda').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'tienda';
  const hoy=new Date(),iso=`${hoy.getFullYear()}-${String(hoy.getMonth()+1).padStart(2,'0')}-${String(hoy.getDate()).padStart(2,'0')}`;
  const perfil={};for(const [k] of CAMPOS)if(P[k])perfil[k]=k==='WhatsApp'?String(P[k]).replace(/\D/g,''):P[k];
  const datos={formato:'panel-tienda',version:1,generado:iso,archivoOriginal:E.archivo||undefined,perfil,productos:E.productos.filter(p=>p.nombre||p.modelo).map(limpio)};
- bajar(`${slug}-para-cotizaciones-${iso}.json`,JSON.stringify(datos,null,1),'application/json');$('#msg4').textContent=`Archivo descargado con ${datos.productos.length} productos. Envíalo a quien te hace las cotizaciones.`};
-$('#borrar').onclick=()=>{if(!confirm('¿Borrar los datos de la tienda y el catálogo de este navegador?'))return;localStorage.removeItem(CLAVE);location.reload()};
+ bajar(`${slug}-para-cotizaciones-${iso}.json`,JSON.stringify(datos,null,1),'application/json');$('#msg4').textContent=t('Archivo descargado con {n} productos. Envíalo a quien te hace las cotizaciones.',{n:datos.productos.length})};
+$('#borrar').onclick=()=>{if(!confirm(t('¿Borrar los datos de la tienda y el catálogo de este navegador?')))return;localStorage.removeItem(CLAVE);location.reload()};
 marcarHechos();
 })();
 </script>

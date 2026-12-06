@@ -6,7 +6,7 @@
 
 Each build becomes an interactive page with **the PC assembled part by part in 3D**, **real prices with their source and date**, and the checks that matter before paying: compatibility, power use and electricity cost, PassMark performance, shopping list, cabling guide and first boot.
 
-### ▶ [See a live example](https://micho021.github.io/pc-builder-3d/)
+### ▶ [See a live example](https://micho021.github.io/pc-builder-3d/) · [See it as a store quote](https://micho021.github.io/pc-builder-3d/store-demo.html)
 
 ![PC Builder 3D demo](docs/pc-builder-3d.gif)
 
@@ -24,11 +24,13 @@ The full video (90 s) is in the [Releases](../../releases) section.
 
 ### 🏪 If you have a computer store
 
+**[See what your customer receives](https://micho021.github.io/pc-builder-3d/store-demo.html):** the same example PC as a quote from a fictitious store, with logo, quote number, terms, WhatsApp button and PDF.
+
 - **Quotes your customers can see in 3D**, with your **logo, colors and contact**, an **"Order this quote on WhatsApp"** button (or email) and a **"Download PDF"** button.
 - **Only your products:** load your catalog once (the Excel template [`motor/tiendas/plantilla-catalogo.xlsx`](motor/tiendas/plantilla-catalogo.xlsx), your own Excel or CSV, your **WooCommerce or Shopify** store address, or a list of product links). Quotes use only your catalog and stock; if something is missing for a good build, it tells you instead of sending the customer elsewhere.
 - **Your terms on every quote:** quote number, validity in days (an expired quote asks for an updated one), payment methods, warranty, assembly and delivery.
 - **You decide what customers see:** hide any feature (PassMark, power cost, reviews, "Ask Claude", room view, tour, assembly…). The data is not changed, only hidden.
-- **[Store panel](https://micho021.github.io/pc-builder-3d/motor/tiendas/panel-tienda.html):** fill in your details with a live preview, upload your catalog, tick what to hide and download one file with everything. It works in your browser; nothing is uploaded. Your catalog stays on your computer.
+- **[Store panel](https://micho021.github.io/pc-builder-3d/motor/tiendas/panel-tienda.html):** fill in your details with a live preview, upload your catalog, tick what to hide and download one file with everything. Available in **English, Spanish, French and Portuguese**. It works in your browser; nothing is uploaded. Your catalog stays on your computer.
 - Quote with the `/pc-builder-3d-store` command (below).
 
 **For both:** it works on phones (own layout, touch controls, quality button), the page is a single HTML file you can send, host or open offline, and it is free and open source ([MIT](LICENSE)).
@@ -102,6 +104,7 @@ Six of these are sold by Newegg Marketplace sellers; the page says which ones. P
 | | What it is |
 |---|---|
 | `index.html` | The example page |
+| `store-demo.html` | The same example as a store quote (fictitious store) |
 | `skill/` | The two Claude skills: to build your PC (`pc-builder-3d`) and for stores (`pc-builder-3d-store`) |
 | `motor/` | The engine: catalog import, store panel and Excel template (`motor/tiendas/`), 3D parts library, page template, tools and tests ([how it works](motor/README.md)) |
 | `docs/` | The GIF and preview image |

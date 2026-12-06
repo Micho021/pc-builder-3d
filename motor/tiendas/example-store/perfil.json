@@ -1,0 +1,15 @@
+{
+ "tienda": "Example Store",
+ "Nombre de la tienda": "Example PC Store (fictitious)",
+ "País": "United States",
+ "Ciudad": "Demo",
+ "Moneda": "USD",
+ "WhatsApp": "10000000000",
+ "Correo": "sales@example.com",
+ "Logo": "logo.svg",
+ "Color principal": "#0f766e",
+ "Formas de pago": "example: cash, card and bank transfer",
+ "¿El precio cambia con tarjeta?": "No",
+ "Garantía": "example: 1 year on parts",
+ "Armado y envío": "example: assembly included, shipping quoted separately"
+}

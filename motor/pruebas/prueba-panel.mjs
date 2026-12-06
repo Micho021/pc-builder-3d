@@ -17,7 +17,7 @@ escribirXlsx(`${tmp}/catalogo.xlsx`, [
 const xlsx64 = fs.readFileSync(`${tmp}/catalogo.xlsx`).toString('base64');
 const panel = fs.readFileSync('tiendas/panel-tienda.html', 'utf8');
 const paso = (n, js) => {
-  const inj = `<script>localStorage.clear();URL.createObjectURL=b=>{window.__blob=b;return 'about:blank'};HTMLAnchorElement.prototype.click=function(){window.__bajado=this.download};window.confirm=()=>true;</script>`;
+  const inj = `<script>localStorage.clear();localStorage.setItem('panel-tienda-idioma','es');URL.createObjectURL=b=>{window.__blob=b;return 'about:blank'};HTMLAnchorElement.prototype.click=function(){window.__bajado=this.download};window.confirm=()=>true;</script>`;
   const fin = `<script>addEventListener('load',()=>setTimeout(async()=>{try{${js}}catch(e){document.title='ERROR '+e.message}},300));</script>`;
   fs.writeFileSync(`${tmp}/p${n}.html`, inj + panel.replace('</body>', fin + '</body>'));
   const dom = execFileSync(CHROME, ['--headless=new', '--hide-scrollbars', '--window-size=1280,1000', '--virtual-time-budget=8000', `--screenshot=${capt}/paso${n}.png`, `file:///${cwd}/${tmp}/p${n}.html`], { stdio: ['ignore', 'pipe', 'ignore'] });

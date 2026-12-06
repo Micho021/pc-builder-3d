@@ -9,4 +9,5 @@ motor/pc-opcion-*.html
 # catálogos de cada tienda (privados): solo se publican la plantilla y la tienda de ejemplo
 motor/tiendas/*/
 !motor/tiendas/tienda-de-ejemplo/
+!motor/tiendas/example-store/
 node_modules/

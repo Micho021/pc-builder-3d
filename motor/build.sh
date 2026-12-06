@@ -10,5 +10,8 @@ node --check .chk.js || { echo "Error de sintaxis en pc-opcion-1.html"; exit 1; 
 rm -f .chk.js
 cp pc-opcion-1.html ../index.html
 node herramientas/portada.mjs 1 > /dev/null   # vista previa del enlace (Discord, WhatsApp…): docs/vista-previa.png
+# demostración del modo tienda: el mismo PC con la marca de una tienda ficticia (tiendas/example-store)
+node herramientas/generar.mjs 1 --idioma en --tienda example-store --cotizacion EX-1001 --salida ../store-demo.html > /dev/null
+node herramientas/portada.mjs 1 ../store-demo.html > /dev/null
 node herramientas/panel-tienda.mjs > /dev/null   # panel de la tienda (modo tienda): tiendas/panel-tienda.html
 echo "Listo: index.html"

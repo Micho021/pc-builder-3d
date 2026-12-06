@@ -6,7 +6,7 @@
 
 Cada PC se convierte en una página interactiva con **el equipo armado pieza por pieza en 3D**, **precios reales con su fuente y fecha**, y lo que importa antes de pagar: compatibilidad, consumo y costo de la luz, rendimiento PassMark, lista de compras, guía de conexiones y primer encendido.
 
-### ▶ [Ver un ejemplo en línea](https://micho021.github.io/pc-builder-3d/)
+### ▶ [Ver un ejemplo en línea](https://micho021.github.io/pc-builder-3d/) · [Verlo como cotización de tienda](https://micho021.github.io/pc-builder-3d/store-demo.html)
 
 ![Demostración de PC Builder 3D](docs/pc-builder-3d.gif)
 
@@ -24,11 +24,13 @@ El video completo (90 s) está en la sección [Releases](../../releases).
 
 ### 🏪 Si tienes una tienda de computadores
 
+**[Mira lo que recibe tu cliente](https://micho021.github.io/pc-builder-3d/store-demo.html):** el mismo PC de ejemplo como cotización de una tienda ficticia, con logo, número de cotización, condiciones, botón de WhatsApp y PDF (la página está en inglés).
+
 - **Cotizaciones que tu cliente puede ver en 3D**, con tu **logo, tus colores y tu contacto**, un botón **«Pedir esta cotización por WhatsApp»** (o por correo) y otro de **«Descargar PDF»**.
 - **Solo tus productos:** cargas tu catálogo una vez (la plantilla de Excel [`motor/tiendas/plantilla-catalogo.xlsx`](motor/tiendas/plantilla-catalogo.xlsx), tu propio Excel o CSV, la dirección de tu tienda **WooCommerce o Shopify**, o una lista de enlaces de productos). Las cotizaciones usan solo tu catálogo y tus existencias; si te falta algo para un buen equipo, te lo dice en vez de mandar al cliente a otra tienda.
 - **Tus condiciones en cada cotización:** número de cotización, días de validez (si vence, el botón pide una actualizada), formas de pago, garantía, armado y envío.
 - **Tú decides qué ve tu cliente:** oculta cualquier función (PassMark, costo de la luz, reseñas, «Pregúntale a Claude», habitación, recorrido, ensamblado…). Los datos no cambian, solo se ocultan.
-- **[Panel de la tienda](https://micho021.github.io/pc-builder-3d/motor/tiendas/panel-tienda.html):** llenas tus datos con vista previa, subes tu catálogo, marcas lo que quieres ocultar y descargas un solo archivo con todo. Funciona en tu navegador; no se sube nada. Tu catálogo se queda en tu computador.
+- **[Panel de la tienda](https://micho021.github.io/pc-builder-3d/motor/tiendas/panel-tienda.html):** llenas tus datos con vista previa, subes tu catálogo, marcas lo que quieres ocultar y descargas un solo archivo con todo. Está en **español, inglés, francés y portugués**. Funciona en tu navegador; no se sube nada. Tu catálogo se queda en tu computador.
 - Se cotiza con el comando `/pc-builder-3d-store` (más abajo).
 
 **Para los dos:** funciona en el celular (diseño propio, controles táctiles y botón de calidad), la página es un solo archivo HTML que puedes enviar, poner en un sitio web o abrir sin internet, y es gratis y de código abierto ([MIT](LICENSE)).
@@ -102,6 +104,7 @@ Seis de estas piezas las venden vendedores del Marketplace de Newegg; la página
 | | Qué es |
 |---|---|
 | `index.html` | La página de ejemplo |
+| `store-demo.html` | El mismo ejemplo como cotización de tienda (tienda ficticia) |
 | `skill/` | Las dos skills de Claude: para armar tu PC (`pc-builder-3d`) y para tiendas (`pc-builder-3d-store`) |
 | `motor/` | El motor: importación de catálogos, panel de la tienda y plantilla de Excel (`motor/tiendas/`), biblioteca de piezas 3D, plantilla de la página, herramientas y pruebas ([cómo funciona](motor/README.md)) |
 | `docs/` | El GIF y la imagen de vista previa |

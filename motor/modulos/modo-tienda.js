@@ -6,7 +6,8 @@ try{document.documentElement.lang=IDIOMA}catch(e){}
 (()=>{if(!TIENDA)return;const T=TIENDA,aside=document.querySelector('aside');if(!aside)return;
   const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const fechaTxt=iso=>{if(!iso)return'';const [y,m,d]=iso.split('-').map(Number);return new Date(Date.UTC(y,m-1,d)).toLocaleDateString(IDIOMA,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})};
-  const money=n=>'$'+Math.round(n).toLocaleString('es-CO');
+  // mismo formato que el resto de la página (fmt de la plantilla; en otro país datos-lib cambia es-CO por su locale y conserva los centavos)
+  const money=n=>typeof fmt==='function'?fmt(Math.round(n*100)/100):'$'+Math.round(n).toLocaleString('es-CO');
   // color de la marca y un texto que se lea encima (negro o blanco, el de más contraste)
   const hex=/^#?[0-9a-f]{6}$/i.test(T.color||'')?('#'+T.color.replace('#','')):'#2f62c9';
   const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
@@ -53,7 +54,7 @@ try{document.documentElement.lang=IDIOMA}catch(e){}
   document.title=(T.nombre?T.nombre+' · ':'')+document.title;
   // barra con la marca
   const bar=document.createElement('div');bar.className='tienda-bar';
-  bar.innerHTML=(T.logo?`<img src="${esc(T.logo)}" alt="Logo de ${esc(T.nombre)}">`:'')+`<div><b>${esc(T.nombre)}</b><small>${esc([T.ciudad,T.pais].filter(Boolean).join(', '))}</small></div>`;
+  bar.innerHTML=(T.logo?`<img src="${esc(T.logo)}" alt="${esc(T.nombre)}">`:'')+`<div><b>${esc(T.nombre)}</b><small>${esc([T.ciudad,T.pais].filter(Boolean).join(', '))}</small></div>`;
   aside.insertBefore(bar,aside.firstChild);
   // piezas que cuentan (las mismas reglas que la lista de compras: periféricos encendidos)
   const items=()=>PARTS.filter(p=>p.name&&p.price>0&&p.on!==false&&p.cat!=='hide'&&(p.cat!=='per'||typeof enabled==='undefined'||enabled[p.id]!==false));

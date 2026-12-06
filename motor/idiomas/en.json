@@ -486,7 +486,16 @@
   "fondo ${c.fondo} mm": "depth ${c.fondo} mm",
   "alto ${c.alto} mm": "height ${c.alto} mm",
   "Habitación": "Room",
-  "Pone el PC sobre un escritorio, en un cuarto con una ventana por la que entra el sol": "Places the PC on a desk, in a room with a window letting in sunlight"
+  "Pone el PC sobre un escritorio, en un cuarto con una ventana por la que entra el sol": "Places the PC on a desk, in a room with a window letting in sunlight",
+  "Disipador del procesador (Intel Laminar RM1, incluido)": "CPU cooler (Intel Laminar RM1, included)",
+  "El mouse va directo sobre el escritorio": "The mouse goes straight on the desk",
+  "En LGA1700 también se abre el marco metálico.": "On LGA1700 the metal frame is opened too.",
+  "Puedes agregar uno aparte": "You can add one separately",
+  "Se alinean los 4 pines de empuje del disipador con los agujeros de la board alrededor del zócalo y se presionan de a dos, en diagonal, hasta oír el clic. Después su cable va al conector CPU_FAN de la board.": "Line up the cooler's 4 push pins with the holes in the motherboard around the socket and press them two at a time, diagonally, until they click. Then plug its cable into the motherboard's CPU_FAN header.",
+  "Se levanta la palanca del zócalo LGA1700 y se abre su marco metálico. Los pines están en el zócalo, no en el procesador: no se tocan. Se alinean las muescas del procesador con las del zócalo (y el triángulo dorado con su marca) y se apoya sin deslizarlo. Luego se cierra el marco y se baja la palanca; la tapa de plástico del zócalo sale sola.": "Lift the LGA1700 socket lever and open its metal frame. The pins are in the socket, not on the processor: don't touch them. Line up the processor's notches with the socket's (and the gold triangle with its mark) and set it down without sliding it. Then close the frame and lower the lever; the socket's plastic cover pops off by itself.",
+  "Se pone una gota de pasta térmica del tamaño de un grano de arroz en el centro del procesador; al apretar el disipador se reparte sola. Si el disipador ya trae pasta en su base, este paso se salta.": "Put a rice-grain-sized drop of thermal paste in the center of the processor; pressing the cooler down spreads it. If the cooler already has paste on its base, skip this step.",
+  "Sin pad: esta opción no lo incluye": "No mouse pad: this option doesn't include one",
+  "Tapa": "Cover"
  },
- "actualizado": "2026-12-02"
+ "actualizado": "2026-12-06"
 }
